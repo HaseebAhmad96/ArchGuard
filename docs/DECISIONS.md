@@ -13,6 +13,15 @@
 | D-007 | Use a card-free, free-only service policy. | Avoids financial exposure. Enforce hard usage limits and show unavailable or example reports when quotas run out. |
 | D-008 | Offer sample and quota-limited custom audits publicly. | Recruiters can experience the app even during quota exhaustion. Persistent user accounts and audit history require further justification. |
 | D-009 | Maintain supervised development and meaningful Git history. | Major features and critical decisions need approval; review, test, document and commit substantial work. GitHub connection is deferred by the user. |
+| D-010 | Keep separate backend and frontend project roots within one repository. | Each uses its native package manager and lockfile. Independent builds simplify deployment and CI, while interface changes remain in the same Git history. |
+| D-011 | Version REST routes under `/api/v1` and use a same-origin development proxy. | The browser can use relative API paths with minimal local setup. The health endpoint is process liveness; service readiness and production routing will be defined later. |
+| D-012 | Use Pydantic Settings for backend environment configuration and Ruff/Pytest plus ESLint/TypeScript for quality checks. | Typed settings and repeatable checks catch common configuration and code errors early. Provider-specific settings and dependencies are added only with their features. |
+
+## Phase 2 dependency verification
+
+The locally installed runtime is Python 3.12.14 and Node.js 24.22.1. The backend and frontend lockfiles record the resolved versions and package sources. Verified license metadata for the direct dependencies includes MIT (FastAPI, Pydantic, Pydantic Settings, Pytest, Ruff, React, Vite, ESLint and associated frontend tooling), BSD-3-Clause (Uvicorn and HTTPX) and Apache-2.0 (TypeScript). These are freely usable dependencies with applicable notice obligations. No account or paid API is needed for the scaffold. Dependency installation reported zero npm audit vulnerabilities at the time of installation.
+
+ESLint was changed to the active v10 release during scaffolding after the first install warned that v9 had reached end of life. See [ESLint version support](https://eslint.org/version-support/) and [TypeScript ESLint compatibility](https://typescript-eslint.io/users/dependency-versions/). npm warned about an esbuild installation script pending an explicit allow-list entry; the Vite build succeeded using the installed native package, without granting further script permissions.
 
 ## External service candidates
 

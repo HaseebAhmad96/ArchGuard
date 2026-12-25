@@ -33,6 +33,14 @@ flowchart TD
 
 The backend is a modular monolith. The API handles transport and validation, audit services coordinate business logic, provider adapters isolate model APIs, and retrieval services manage evidence access. The frontend presents proposal forms, progress and reports.
 
+## Phase 2 foundation
+
+`backend/app/main.py` assembles FastAPI and registers API routers. `backend/app/api/routes/` owns HTTP endpoints and `backend/app/core/config.py` owns validated environment settings. The first route, `GET /api/v1/health`, returns a typed liveness response. It requires no database or provider and measures only the API's ability to respond. Tests exercise the HTTP contract and generated API documentation.
+
+`frontend/src/` contains the React and TypeScript shell. The Vite development proxy forwards relative `/api` requests to `http://127.0.0.1:8000`. The health screen validates the response, handles failures and times out after five seconds. The production routing design will be finalized with deployment.
+
+Backend dependencies are declared in `backend/pyproject.toml`, with Python 3.12 selected in `backend/.python-version`. The frontend uses Node 24 and npm. Each project has its own lockfile. New domain modules and their dependencies will be introduced during approved feature phases.
+
 ## Audit workflow
 
 1. Validate input and capture incomplete requirements as unknowns. Enforce request and token budgets before reserving capacity for an audit.

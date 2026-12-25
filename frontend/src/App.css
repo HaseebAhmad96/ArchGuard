@@ -1,0 +1,23 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #e1e8ed;
+  background: #101b23;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { min-height: 100vh; display: grid; align-items: center; padding: 24px; }
+.shell { width: min(100%, 640px); margin: 0 auto; padding: clamp(24px, 6vw, 56px); border: 1px solid #30434c; border-radius: 16px; background: #172630; }
+.wordmark { color: #83dbbd; font-weight: 700; letter-spacing: .03em; margin: 0 0 40px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 0; letter-spacing: -.04em; }
+.intro { color: #b3c3cd; line-height: 1.6; margin: 20px 0 32px; }
+.connection { display: flex; align-items: center; gap: 10px; padding: 16px 0; border-top: 1px solid #30434c; }
+.indicator { width: 10px; height: 10px; border-radius: 50%; background: #aebbc3; }
+.indicator.connected { background: #83dbbd; }
+.indicator.unavailable { background: #f6a988; }
+.hint { color: #b3c3cd; font-size: 14px; }
+button { background: #83dbbd; color: #10251f; border: 0; border-radius: 7px; font: inherit; font-weight: 600; padding: 11px 16px; cursor: pointer; margin-top: 12px; }
+button:disabled { opacity: .55; cursor: wait; }
+button:focus-visible { outline: 3px solid #e1e8ed; outline-offset: 3px; }

@@ -19,11 +19,49 @@ The MVP focuses on web applications, REST APIs and database-backed systems. A su
 
 Python 3.12, uv, FastAPI, Pydantic, LangChain, LangGraph, React, TypeScript, Vite, PostgreSQL, pgvector, BM25, SQLAlchemy/Alembic where justified, Pytest, Ruff, Docker and GitHub Actions. Model and service candidates are recorded in [Decisions](docs/DECISIONS.md).
 
-## Setup status
+## Local development
 
-The repository is in the planning phase. Application code and dependency manifests will be created after the scaffolding plan is approved. The local machine has Git, Python 3.15, Node.js 24.22.1, uv and Docker installed. Python 3.12 is the intended project runtime.
+Prerequisites are Git, uv and Node.js 24 with npm. uv manages the Python 3.12 interpreter and isolated environment. Docker will be needed for local database development in a later phase.
 
-Configuration names are listed in [`.env.example`](.env.example). Actual credentials belong in a private `.env` file or deployment environment settings. GitHub connection is pending repository creation and authorization.
+Start the backend from the repository root in PowerShell:
+
+```powershell
+cd backend
+uv sync --locked
+uv run --locked uvicorn app.main:app --reload
+```
+
+Open [API health](http://127.0.0.1:8000/api/v1/health) or [interactive API documentation](http://127.0.0.1:8000/docs).
+
+In a second terminal at the repository root, start the frontend:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [the local frontend](http://localhost:5173). It requests the health endpoint through the Vite development proxy and displays the connection status.
+
+### Quality checks
+
+Run these commands from `backend/`:
+
+```powershell
+uv run --locked pytest
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+```
+
+Run these commands from `frontend/`:
+
+```powershell
+npm run typecheck
+npm run lint
+npm run build
+```
+
+GitHub Actions is configured to run equivalent checks when the repository is connected. Configuration names are listed in [`.env.example`](.env.example); the scaffold runs without credentials. Actual credentials belong in a private root `.env` file or server-side deployment settings. Keep frontend configuration public-safe.
 
 ## Project documentation
 
