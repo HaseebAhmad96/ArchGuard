@@ -1,0 +1,19 @@
+# Roadmap
+
+Each implementation phase requires a purpose, approach, alternatives, planned file changes, acceptance criteria and approval. Afterward run relevant checks, document decisions and commit meaningful work.
+
+| Phase | Deliverable | Exit criteria |
+| --- | --- | --- |
+| 1 | Requirements and project documentation | Approved scope, constraints, persistent docs and local Git repository. |
+| 2 | Architecture refinement and scaffolding | Pinned Python environment, package layout, API health endpoint, frontend shell and a working test/lint workflow. |
+| 3 | Single-LLM baseline | Provider interface, validated reports, bounded calls, mocked failure tests and recorded live smoke test when a free key is available. |
+| 4 | Basic RAG | Licensed corpus, reproducible ingestion, stable chunk IDs, dense retrieval, citation validation and initial retrieval measurements. |
+| 5 | Multi-agent workflow | Three specialized reviewers, aggregation, partial failure behavior and request accounting through LangGraph. |
+| 6 | Advanced retrieval and evidence verification | BM25, RRF, reranking and metadata filtering evaluated individually; semantic citation support checked and measured. |
+| 7 | Revision comparison | Validated classification of resolved, unresolved, new and changed findings on paired proposals. |
+| 8 | Portfolio frontend | Accessible proposal form, examples, understandable reports and clear progress, error and quota states. |
+| 9 | Evaluation and optimization | Reproducible benchmark of three configurations, retrieval ablations, performance/error analysis and documented actual results. |
+| 10 | Deployment and portfolio documentation | Card-free, zero-cost deployment verified with live smoke tests, CI and a public demonstration; publish a meaningful milestone release. |
+| Later | AI/ML system support and optional features | Dedicated corpus and benchmark cases; authenticate users or persist audits only upon justified benefits and approved scope. |
+
+GitHub setup will occur once the user provides and authorizes the repository. Use feature branches for major implementations and version tags/releases for major milestones after verification.

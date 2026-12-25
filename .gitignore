@@ -1,0 +1,45 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Python environments and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Node and frontend build output
+node_modules/
+.vite/
+coverage/
+
+# Local databases, runtime files and logs
+*.sqlite
+*.sqlite3
+*.log
+*.pid
+.cache/
+
+# Local model weights and downloaded corpus cache
+models/cache/
+data/cache/
+
+# Deployment and editor files
+.vercel/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
