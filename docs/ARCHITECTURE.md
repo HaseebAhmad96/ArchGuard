@@ -1,6 +1,6 @@
 # System architecture
 
-Status is proposed and approved in principle. Implementation-specific decisions require the relevant phase approval.
+The API, health screen and single-LLM baseline are implemented. The diagram includes planned retrieval, orchestration and verification components.
 
 ## Component overview
 
@@ -14,7 +14,7 @@ flowchart TD
     GRAPH --> SEC[Security reviewer]
     GRAPH --> SCALE[Scalability and database reviewer]
     GRAPH --> REL[Reliability and cost reviewer]
-    BASE --> RET[Retrieval service]
+    BASE -. RAG mode only .-> RET[Retrieval service]
     SEC --> RET
     SCALE --> RET
     REL --> RET
@@ -23,7 +23,8 @@ flowchart TD
     SEC --> LLM
     SCALE --> LLM
     REL --> LLM
-    BASE --> AGG[Finding aggregation]
+    BASE -->|No retrieval| REPORT[Structured report]
+    BASE -. RAG mode only .-> AGG[Finding aggregation]
     SEC --> AGG
     SCALE --> AGG
     REL --> AGG
@@ -41,7 +42,17 @@ The backend is a modular monolith. The API handles transport and validation, aud
 
 Backend dependencies are declared in `backend/pyproject.toml`, with Python 3.12 selected in `backend/.python-version`. The frontend uses Node 24 and npm. Each project has its own lockfile. New domain modules and their dependencies will be introduced during approved feature phases.
 
-## Audit workflow
+## Phase 3 single-LLM baseline
+
+1. FastAPI routes `POST /api/v1/audits` to `api/routes/audits.py`. Pydantic rejects extra fields, invalid ranges and empty descriptions. The 6,000-character description limit and a separate 4,000-token estimate both apply. The estimate includes the prompt and schema. Non-ASCII text and large requirements may reach it earlier.
+2. At startup `main.py` creates one shared async HTTPX client only when live reviews are enabled and a key is configured. The route injects the provider, so tests can supply a fake. `providers/base.py` defines the contract. `providers/groq.py` owns authentication, model parameters, strict JSON Schema requests and translation of upstream errors.
+3. `services/audit_service.py` sends separate system instructions and untrusted proposal JSON. The model has no tools, retrieval or database access. One call normally produces a draft. A connection failure or upstream 500, 502, 503 or 504 permits one retry after 500 ms within a 30-second total deadline. A provider 429 starts a cooldown. Invalid reports and read timeouts end the audit.
+4. `schemas/audit.py` validates the draft. Each observation must occur verbatim in the description. The service sorts up to five findings from critical to low and returns up to five open questions. The server sets empty citations and `unverified` evidence status. Exact text matching cannot verify the model's interpretation, arithmetic or severity.
+5. The response includes provider, model, prompt version, elapsed service time, attempt count and reported token usage. Logs record the outcome and metrics without proposal bodies, credentials or model output. Failed requests can lack usage data. No audit history is persisted.
+
+`core/rate_limits.py` allows one in-flight review, ten attempts per rolling minute and thirty per rolling 24 hours. Each retry consumes capacity. Output is capped at 2,500 tokens. The input estimate is a heuristic. Groq can still reject requests under its organization-wide token limits. Local counters reset on restart and are independent across processes. Public use requires shared quotas and abuse controls.
+
+## Planned audit workflow
 
 1. Validate input and capture incomplete requirements as unknowns. Enforce request and token budgets before reserving capacity for an audit.
 2. For the baseline, use one reviewer with or without retrieval. For the multi-review workflow, dispatch three reviews within provider quotas and a shared deadline.
@@ -64,7 +75,7 @@ Embedding providers require consistent query and corpus models, dimensions and p
 
 ## Data and contracts
 
-Planned schemas include `ArchitectureProposal`, `ArchitectureRequirements`, `Finding`, `EvidenceReference`, `AuditReport` and `AuditRunMetrics`. Evidence refers to stable chunk IDs and resolvable source metadata. A finding includes category, severity, rationale, impact, recommendation, trade-offs and evidence status. Audit runs capture model identity, mode, status, latency, token counts when available and request attempts.
+`ArchitectureProposal` accepts a description and optional `ArchitectureRequirements`. `AuditReport` contains a summary, prioritized `Finding` objects, open questions and `AuditRunMetrics`. Each finding includes category, severity, rationale, impact, recommendation, trade-offs and evidence status. The planned `EvidenceReference` will resolve stable chunk IDs to source metadata.
 
 PostgreSQL stores the corpus and evaluation metadata as needed. Live proposals should be transient initially. Revision comparison may store revisions only after its persistence and privacy design is approved.
 

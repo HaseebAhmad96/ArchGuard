@@ -23,4 +23,4 @@ ArchGuard is an independently designed AI architecture audit platform for a Comp
 
 ## Current phase
 
-Initial planning and Phase 2 application scaffolding are complete and published to the authorized GitHub repository `HaseebAhmad96/ArchGuard`. Phase 3 (single-LLM baseline) requires a separate approval.
+Phase 3 is complete on `feat/single-llm-baseline` in the authorized repository `HaseebAhmad96/ArchGuard`. Live audits default to off. Keep Pytest and CI offline. Only Groq Free with `openai/gpt-oss-120b` is approved for live use. Read the limitations in `docs/EVALUATION.md`. Phase 4 (basic RAG) requires separate approval.

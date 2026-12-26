@@ -1,6 +1,6 @@
 # ArchGuard — AI Architecture Audit Platform
 
-ArchGuard is a planned evidence-based application for reviewing software architecture proposals against technical practices and business requirements. It will help developers identify architectural weaknesses, understand their impact and prioritize improvements supported by relevant technical documentation.
+ArchGuard reviews web architecture proposals against business requirements. The current FastAPI baseline uses one model to flag design risks, explain trade-offs and ask about missing details. Findings are **unverified**. Retrieval and external citations are planned.
 
 ## Project scope
 
@@ -8,8 +8,7 @@ The MVP focuses on web applications, REST APIs and database-backed systems. A su
 
 ## Planned capabilities
 
-- Context-aware architecture assessment with structured reports.
-- Single-LLM baseline and evidence-grounded RAG baseline.
+- Evidence-grounded RAG baseline for comparison with the single-LLM reviewer.
 - LangGraph workflow with specialized architecture reviewers.
 - Hybrid retrieval, reranking, citation validation and revision comparison.
 - Reproducible evaluation of audit quality, retrieval quality, latency, token consumption and failure recovery.
@@ -43,6 +42,33 @@ npm run dev
 
 Open [the local frontend](http://localhost:5173). It requests the health endpoint through the Vite development proxy and displays the connection status.
 
+### Try a live audit locally
+
+Health checks, Swagger and Pytest work without credentials. Live audits send the proposal and requirements to Groq. Use only synthetic or non-sensitive data. Keep the server on localhost.
+
+1. Confirm the organization is on Groq Free with no payment method. Create a [Groq key](https://console.groq.com/keys). If the root `.env` is missing, copy [`.env.example`](.env.example) to `.env`. Set `GROQ_API_KEY` there and keep the file private.
+2. From `backend/` in a fresh PowerShell terminal, run the following commands to enable live reviews for this session. Stop any previous backend on port 8000 first.
+
+```powershell
+$env:LIVE_AUDITS_ENABLED = "true"
+uv run --locked uvicorn app.main:app
+```
+
+3. Open [Swagger](http://127.0.0.1:8000/docs), select **POST /api/v1/audits** and **Try it out**, then execute this sample.
+
+```json
+{
+  "description": "One application server handles all traffic. Recovery takes four hours.",
+  "requirements": {"expected_users": 50000, "availability_percent": 99.99}
+}
+```
+
+4. Check the prioritized findings, original text excerpts, open questions and usage metrics. An excerpt shows what the proposal said. It cannot establish that a recommendation is correct. Close the terminal after stopping the server to clear its session setting.
+
+For a repeatable live check, use the same session setting and run `uv run --locked python -m scripts.smoke_audits` from `backend/`. This runs the endpoint in process, prints reports for three synthetic cases and uses real Free quota. See [measured results and failures](docs/EVALUATION.md#phase-3-live-smoke-checks).
+
+An invalid or oversized proposal returns 422. On 429, respect `Retry-After`. A 502 means the provider rejected the request or the report failed validation. A 503 indicates missing configuration or provider unavailability. A 504 indicates a timeout. [Local limits](docs/ARCHITECTURE.md#phase-3-single-llm-baseline) reset on restart.
+
 ### Quality checks
 
 Run these commands from `backend/`:
@@ -73,4 +99,4 @@ GitHub Actions runs equivalent checks on pushes and pull requests in the [ArchGu
 - [Technical decisions](docs/DECISIONS.md)
 - [Evaluation methodology](docs/EVALUATION.md)
 
-ArchGuard is planned as a decision-support tool. Its reports require engineering judgment and review of the cited sources.
+ArchGuard assists engineering decisions. Review each finding before acting on it.

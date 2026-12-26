@@ -23,13 +23,22 @@ The locally installed runtime is Python 3.12.14 and Node.js 24.22.1. The backend
 
 ESLint was changed to the active v10 release during scaffolding after the first install warned that v9 had reached end of life. See [ESLint version support](https://eslint.org/version-support/) and [TypeScript ESLint compatibility](https://typescript-eslint.io/users/dependency-versions/). npm warned about an esbuild installation script pending an explicit allow-list entry; the Vite build succeeded using the installed native package, without granting further script permissions.
 
+## Phase 3 decisions
+
+**D-013. Use Groq Free with `openai/gpt-oss-120b` for the baseline.** The project owner confirmed Free access and supplied a private API key. Live requests succeeded. The [model release](https://openai.com/index/introducing-gpt-oss/) identifies the Apache 2.0 license and usage policy. Hosted use also follows the [Groq agreement](https://console.groq.com/docs/legal/services-agreement), including account eligibility and minimum age. ArchGuard runs hosted inference and distributes no weights.
+
+At adoption the [published Free limits](https://console.groq.com/docs/rate-limits) were 10 requests/minute, 100 requests/day, 8,000 tokens/minute and 200,000 tokens/day. Check the organization console for actual limits. Keep the account on [Free](https://console.groq.com/docs/billing-faqs) with no payment method. The client cannot detect a billing plan change. There is no secondary provider, paid fallback or automatic upgrade. Use non-sensitive inputs only. [Groq data controls](https://console.groq.com/docs/your-data) describe possible temporary retention for abuse monitoring and reliability, including exceptions up to 30 days. Zero data retention is not assumed.
+
+**D-014. Keep a small provider contract and validate model output twice.** HTTPX (BSD-3-Clause) moved from development to runtime with the same locked version. Groq [structured outputs](https://console.groq.com/docs/structured-outputs) constrain JSON shape. Local Pydantic checks and exact excerpt matching catch additional failures. A rejected draft costs an attempt and yields no report. No repair call, fabricated citations or automatic model switching. A second adapter requires separate approval and free-tier verification.
+
+**D-015. Use process-local limits during development.** This avoids a database dependency for one local process. Restarting or scaling out resets or duplicates the allowance. Revisit shared enforcement before deployment.
+
 ## External service candidates
 
 The following official sources were reviewed during initial planning. Limits can change. These are proposed choices, pending account-specific verification of payment requirements, model licenses, provider terms and quotas before use.
 
 | Candidate | Published free-tier details | Decision |
 | --- | --- | --- |
-| [Groq](https://console.groq.com/docs/rate-limits) | Free tier, model-specific request/token caps; [paid upgrade requires payment](https://console.groq.com/docs/billing-faqs). [Data controls](https://console.groq.com/docs/your-data) are available. | Primary LLM candidate. Verify model availability, account requirements and data settings. |
 | [OpenRouter](https://openrouter.ai/collections/free-models) | Free variants without purchased credits have 20 RPM and 50 RPD; free model availability changes. | Secondary candidate. Pin free model IDs for experiments and allow only explicitly approved free variants. |
 | [Gemini](https://ai.google.dev/gemini-api/docs/billing) | Free access to selected models for eligible projects with billing disabled; model-specific [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits). Free content may be used to improve products per [pricing](https://ai.google.dev/gemini-api/docs/pricing). | Candidate for LLM or embeddings. Require unbilled project and non-sensitive input. |
 | [Neon](https://neon.com/pricing) | No credit card required, $0 tier with 1 GB Postgres storage, 100 CU-hours/month and 5 GB egress/project; [pgvector supported](https://neon.com/docs/extensions/pgvector). Free compute scales to zero after inactivity per [plan docs](https://neon.com/docs/introduction/plans). | Preferred database candidate. Use pooling and account for cold starts and storage limits. |
@@ -46,4 +55,4 @@ Render is deferred unless card-free deployment is established and Vercel proves 
 - [OWASP Cheat Sheet Series](https://owasp.org/projects/cheat-sheet-series), CC BY-SA 4.0. Retain provenance, attribution and required notices, and comply with applicable share-alike terms.
 - [PostgreSQL documentation](https://www.postgresql.org/about/licence/), PostgreSQL License. Preserve the required notices in copies. Record document version and section.
 
-No provider or model is locked in yet. Verify third-party dependency licenses and selected model terms before installation or redistribution; record the outcomes here in the associated implementation phase.
+Groq and GPT-OSS 120B are the only approved live baseline configuration. Verify other third-party licenses and terms before adoption and record the outcomes here.
