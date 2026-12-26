@@ -1,0 +1,164 @@
+[
+  {
+    "id": "owasp-authorization",
+    "title": "Authorization",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/e26f3cfd2131f36621a594f626fcba6ab6babfe3/cheatsheets/Authorization_Cheat_Sheet.md",
+    "license": "CC BY-SA 4.0",
+    "sha256": "c62e4740261fb026be4d1f7ab87698b970e3ea1522c2e9c6f624018e79b2ed6d",
+    "version": "e26f3cfd2131f36621a594f626fcba6ab6babfe3",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "owasp-authentication",
+    "title": "Authentication",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/e26f3cfd2131f36621a594f626fcba6ab6babfe3/cheatsheets/Authentication_Cheat_Sheet.md",
+    "license": "CC BY-SA 4.0",
+    "sha256": "5a77b43879e1b14dde056298e2c55405fd566f4fd619a14894d3fdc1ac421d72",
+    "version": "e26f3cfd2131f36621a594f626fcba6ab6babfe3",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "owasp-rest-security",
+    "title": "Rest Security",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/e26f3cfd2131f36621a594f626fcba6ab6babfe3/cheatsheets/REST_Security_Cheat_Sheet.md",
+    "license": "CC BY-SA 4.0",
+    "sha256": "411fe65ae01866eda2b9897a98e0054f28c6938ed71d874976c7dc22a06d9d72",
+    "version": "e26f3cfd2131f36621a594f626fcba6ab6babfe3",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "owasp-secrets-management",
+    "title": "Secrets Management",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/e26f3cfd2131f36621a594f626fcba6ab6babfe3/cheatsheets/Secrets_Management_Cheat_Sheet.md",
+    "license": "CC BY-SA 4.0",
+    "sha256": "37f30e586cb31d061c414ad8213694a6a392659a34b0aeb7168ba0ed714ed072",
+    "version": "e26f3cfd2131f36621a594f626fcba6ab6babfe3",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "owasp-session-management",
+    "title": "Session Management",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/e26f3cfd2131f36621a594f626fcba6ab6babfe3/cheatsheets/Session_Management_Cheat_Sheet.md",
+    "license": "CC BY-SA 4.0",
+    "sha256": "1018bc5674515576c302f9576da3e9e65e0cc8c22ead94853bb05b2b642a1831",
+    "version": "e26f3cfd2131f36621a594f626fcba6ab6babfe3",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "owasp-sql-injection-prevention",
+    "title": "Sql Injection Prevention",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/e26f3cfd2131f36621a594f626fcba6ab6babfe3/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+    "license": "CC BY-SA 4.0",
+    "sha256": "6c377eef95804d03ed29c27b8002a1d714ced833dfc651e1ee69ccf4abdadd6b",
+    "version": "e26f3cfd2131f36621a594f626fcba6ab6babfe3",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "pg-backup-dump",
+    "title": "Backup Dump",
+    "url": "https://www.postgresql.org/docs/17/backup-dump.html",
+    "license": "PostgreSQL",
+    "sha256": "0f56b96241453d5b7041b2acc6b3677a8748a98bb7b31476bb45c66eb01a2e96",
+    "version": "17",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "pg-continuous-archiving",
+    "title": "Continuous Archiving",
+    "url": "https://www.postgresql.org/docs/17/continuous-archiving.html",
+    "license": "PostgreSQL",
+    "sha256": "7d3ff23a09a2f2b097a8c37fbc7c4512e8175b124d857473458dfd6f800eb90e",
+    "version": "17",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "pg-warm-standby",
+    "title": "Warm Standby",
+    "url": "https://www.postgresql.org/docs/17/warm-standby.html",
+    "license": "PostgreSQL",
+    "sha256": "35cf6095d5b85623acc60d4a184b0d0b6ebd8504beefca7aa76a8a8b4029d81a",
+    "version": "17",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "pg-high-availability",
+    "title": "High Availability",
+    "url": "https://www.postgresql.org/docs/17/high-availability.html",
+    "license": "PostgreSQL",
+    "sha256": "686fc75dd0d5b7e4a47d99f4830564304310f99f32a0bba35c0b3ec5a17dc6fb",
+    "version": "17",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "pg-indexes-intro",
+    "title": "Indexes Intro",
+    "url": "https://www.postgresql.org/docs/17/indexes-intro.html",
+    "license": "PostgreSQL",
+    "sha256": "ee44ba1a18e36b08d127ea57479da99955aefaa4e02da0cc962c71b7827a042f",
+    "version": "17",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "pg-runtime-config-connection",
+    "title": "Runtime Config Connection",
+    "url": "https://www.postgresql.org/docs/17/runtime-config-connection.html",
+    "license": "PostgreSQL",
+    "sha256": "8628dbfba3f98a12fb9903d23a4932f7149efae094e374aea484f4e392a1aa54",
+    "version": "17",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "k8s-disruptions",
+    "title": "Disruptions",
+    "url": "https://raw.githubusercontent.com/kubernetes/website/0efa660f0f281d34ef268eb54c2d8bd5d333a4dd/content/en/docs/concepts/workloads/pods/disruptions.md",
+    "license": "CC BY 4.0",
+    "sha256": "634e642d1e884fba5cc420cb5d7b8e1160c88dfbecabd501fff6d54429722ca8",
+    "version": "0efa660f0f281d34ef268eb54c2d8bd5d333a4dd",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "k8s-pod-lifecycle",
+    "title": "Pod Lifecycle",
+    "url": "https://raw.githubusercontent.com/kubernetes/website/0efa660f0f281d34ef268eb54c2d8bd5d333a4dd/content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+    "license": "CC BY 4.0",
+    "sha256": "b46ac9426048eefb47980bf4cd9faf9c90febc7bb4058e21c2307f488c140324",
+    "version": "0efa660f0f281d34ef268eb54c2d8bd5d333a4dd",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "k8s-horizontal-pod-autoscale",
+    "title": "Horizontal Pod Autoscale",
+    "url": "https://raw.githubusercontent.com/kubernetes/website/0efa660f0f281d34ef268eb54c2d8bd5d333a4dd/content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+    "license": "CC BY 4.0",
+    "sha256": "5fed3771caf8e7abf27d1db06dfbada8e7adb2d10d21c7d24cce1be881b42d7e",
+    "version": "0efa660f0f281d34ef268eb54c2d8bd5d333a4dd",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "k8s-manage-resources-containers",
+    "title": "Manage Resources Containers",
+    "url": "https://raw.githubusercontent.com/kubernetes/website/0efa660f0f281d34ef268eb54c2d8bd5d333a4dd/content/en/docs/concepts/configuration/manage-resources-containers.md",
+    "license": "CC BY 4.0",
+    "sha256": "3b08814314fcb3017f422617f86d803fc3c34f177025c80a011df4dbc4266a81",
+    "version": "0efa660f0f281d34ef268eb54c2d8bd5d333a4dd",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "k8s-service",
+    "title": "Service",
+    "url": "https://raw.githubusercontent.com/kubernetes/website/0efa660f0f281d34ef268eb54c2d8bd5d333a4dd/content/en/docs/concepts/services-networking/service.md",
+    "license": "CC BY 4.0",
+    "sha256": "27f1b1597aacbebce496b3f7d35318b894c1258882286f6483638392d9383260",
+    "version": "0efa660f0f281d34ef268eb54c2d8bd5d333a4dd",
+    "retrieved": "2026-12-27"
+  },
+  {
+    "id": "k8s-liveness-readiness-startup-probes",
+    "title": "Liveness Readiness Startup Probes",
+    "url": "https://raw.githubusercontent.com/kubernetes/website/0efa660f0f281d34ef268eb54c2d8bd5d333a4dd/content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+    "license": "CC BY 4.0",
+    "sha256": "1c1c02ecee1c125bc8d963aa5a73ca07624d3172b8cb1f02f92b7e529d9e8df7",
+    "version": "0efa660f0f281d34ef268eb54c2d8bd5d333a4dd",
+    "retrieved": "2026-12-27"
+  }
+]

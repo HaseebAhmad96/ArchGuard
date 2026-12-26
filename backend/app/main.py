@@ -34,6 +34,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="ArchGuard API", version="0.1.0", lifespan=lifespan)
 app.state.provider = None
+app.state.embedding_model = settings.embedding_model
 app.state.audit_limits = AuditLimits()
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(audits_router, prefix="/api/v1")

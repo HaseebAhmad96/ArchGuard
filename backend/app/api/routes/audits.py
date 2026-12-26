@@ -31,4 +31,6 @@ async def audit(
     """Review a non-sensitive proposal with Groq. Findings lack external verification."""
     if provider is None:
         raise AuditError(503, "live_audits_unavailable")
-    return await run_audit(proposal, provider, request.app.state.audit_limits)
+    return await run_audit(
+        proposal, provider, request.app.state.audit_limits, request.app.state.embedding_model
+    )

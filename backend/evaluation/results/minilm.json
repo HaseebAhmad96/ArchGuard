@@ -1,0 +1,476 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "load_ms": 223.46,
+  "peak_mib": 218.02,
+  "rss_mib": 180.11,
+  "first_encode_ms": 8.035,
+  "median_encode_ms": 4.906,
+  "median_search_ms": 4.535,
+  "recall_1": 0.9722,
+  "recall_3": 1.0,
+  "recall_5": 1.0,
+  "rr": 1.0,
+  "context_recall": 1.0,
+  "cases": [
+    {
+      "query": "Users can change the account ID in an API route to see someone else's invoice.",
+      "ranked": [
+        "owasp-authorization",
+        "owasp-authentication",
+        "owasp-session-management",
+        "owasp-authorization",
+        "owasp-session-management"
+      ],
+      "chosen": [
+        "owasp-authorization",
+        "owasp-authentication",
+        "owasp-session-management"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 8.035,
+      "search_ms": 9.218
+    },
+    {
+      "query": "How should a service check user identity when logging into an account?",
+      "ranked": [
+        "owasp-authentication",
+        "owasp-authentication",
+        "owasp-session-management",
+        "owasp-session-management",
+        "owasp-authentication"
+      ],
+      "chosen": [
+        "owasp-authentication",
+        "owasp-authentication",
+        "owasp-session-management"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 5.495,
+      "search_ms": 5.246
+    },
+    {
+      "query": "We expose HTTP endpoints that accept arbitrary verbs and content types.",
+      "ranked": [
+        "owasp-rest-security",
+        "owasp-rest-security",
+        "owasp-rest-security",
+        "owasp-rest-security",
+        "owasp-rest-security"
+      ],
+      "chosen": [
+        "owasp-rest-security",
+        "owasp-rest-security",
+        "owasp-rest-security"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 4.669,
+      "search_ms": 5.045
+    },
+    {
+      "query": "API keys are copied into source control and never rotated.",
+      "ranked": [
+        "owasp-secrets-management",
+        "owasp-secrets-management",
+        "owasp-rest-security",
+        "owasp-secrets-management",
+        "owasp-secrets-management"
+      ],
+      "chosen": [
+        "owasp-secrets-management",
+        "owasp-secrets-management"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 6.069,
+      "search_ms": 5.023
+    },
+    {
+      "query": "Our web login cookie is accessible to scripts and has no expiration.",
+      "ranked": [
+        "owasp-session-management",
+        "owasp-session-management",
+        "owasp-session-management",
+        "owasp-session-management",
+        "owasp-session-management"
+      ],
+      "chosen": [
+        "owasp-session-management",
+        "owasp-session-management"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 4.906,
+      "search_ms": 5.985
+    },
+    {
+      "query": "User input is concatenated into a database query instead of using parameters.",
+      "ranked": [
+        "owasp-sql-injection-prevention",
+        "owasp-sql-injection-prevention",
+        "owasp-sql-injection-prevention",
+        "owasp-sql-injection-prevention",
+        "owasp-sql-injection-prevention"
+      ],
+      "chosen": [
+        "owasp-sql-injection-prevention",
+        "owasp-sql-injection-prevention",
+        "owasp-sql-injection-prevention"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 4.727,
+      "search_ms": 5.733
+    },
+    {
+      "query": "How do we restore a PostgreSQL database exported with pg_dump?",
+      "ranked": [
+        "pg-backup-dump",
+        "pg-backup-dump",
+        "pg-backup-dump",
+        "pg-backup-dump",
+        "pg-backup-dump"
+      ],
+      "chosen": [
+        "pg-backup-dump",
+        "pg-backup-dump"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 7.07,
+      "search_ms": 4.32
+    },
+    {
+      "query": "We must recover a database to the moment just before accidental changes.",
+      "ranked": [
+        "pg-continuous-archiving",
+        "pg-continuous-archiving",
+        "pg-continuous-archiving",
+        "pg-continuous-archiving",
+        "pg-backup-dump"
+      ],
+      "chosen": [
+        "pg-continuous-archiving",
+        "pg-continuous-archiving"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 4.567,
+      "search_ms": 5.177
+    },
+    {
+      "query": "Postgres has a read replica. How can we promote it if the primary fails?",
+      "ranked": [
+        "pg-warm-standby",
+        "pg-warm-standby",
+        "pg-warm-standby",
+        "pg-continuous-archiving",
+        "pg-warm-standby"
+      ],
+      "chosen": [
+        "pg-warm-standby",
+        "pg-warm-standby"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 5.63,
+      "search_ms": 4.29
+    },
+    {
+      "query": "How should we choose between synchronous and asynchronous replication for availability?",
+      "ranked": [
+        "pg-warm-standby",
+        "pg-warm-standby",
+        "pg-high-availability",
+        "pg-high-availability",
+        "pg-warm-standby"
+      ],
+      "chosen": [
+        "pg-warm-standby",
+        "pg-high-availability"
+      ],
+      "metrics": {
+        "recall_1": 0.5,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 7.091,
+      "search_ms": 4.358
+    },
+    {
+      "query": "A large table is scanned for every lookup of an order number.",
+      "ranked": [
+        "pg-indexes-intro",
+        "pg-indexes-intro",
+        "owasp-authorization",
+        "pg-indexes-intro",
+        "owasp-authorization"
+      ],
+      "chosen": [
+        "pg-indexes-intro",
+        "pg-indexes-intro",
+        "owasp-authorization"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 4.664,
+      "search_ms": 5.748
+    },
+    {
+      "query": "Which PostgreSQL setting limits simultaneous client connections?",
+      "ranked": [
+        "pg-runtime-config-connection",
+        "pg-runtime-config-connection",
+        "pg-runtime-config-connection",
+        "pg-runtime-config-connection",
+        "pg-runtime-config-connection"
+      ],
+      "chosen": [
+        "pg-runtime-config-connection",
+        "pg-runtime-config-connection"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 6.265,
+      "search_ms": 4.082
+    },
+    {
+      "query": "We drain cluster nodes for maintenance and want some pods to stay available.",
+      "ranked": [
+        "k8s-disruptions",
+        "k8s-disruptions",
+        "k8s-disruptions",
+        "k8s-disruptions",
+        "k8s-disruptions"
+      ],
+      "chosen": [
+        "k8s-disruptions",
+        "k8s-disruptions",
+        "k8s-disruptions"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 6.224,
+      "search_ms": 3.929
+    },
+    {
+      "query": "How are failed containers restarted inside a pod?",
+      "ranked": [
+        "k8s-pod-lifecycle",
+        "k8s-pod-lifecycle",
+        "k8s-pod-lifecycle",
+        "k8s-pod-lifecycle",
+        "k8s-pod-lifecycle"
+      ],
+      "chosen": [
+        "k8s-pod-lifecycle",
+        "k8s-pod-lifecycle",
+        "k8s-pod-lifecycle"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 5.112,
+      "search_ms": 4.164
+    },
+    {
+      "query": "How can the replica count follow CPU demand automatically?",
+      "ranked": [
+        "k8s-horizontal-pod-autoscale",
+        "k8s-horizontal-pod-autoscale",
+        "k8s-horizontal-pod-autoscale",
+        "k8s-horizontal-pod-autoscale",
+        "k8s-horizontal-pod-autoscale"
+      ],
+      "chosen": [
+        "k8s-horizontal-pod-autoscale",
+        "k8s-horizontal-pod-autoscale"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 4.394,
+      "search_ms": 3.858
+    },
+    {
+      "query": "Pods are scheduled without memory requests or CPU limits.",
+      "ranked": [
+        "k8s-manage-resources-containers",
+        "k8s-manage-resources-containers",
+        "k8s-manage-resources-containers",
+        "k8s-manage-resources-containers",
+        "k8s-manage-resources-containers"
+      ],
+      "chosen": [
+        "k8s-manage-resources-containers",
+        "k8s-manage-resources-containers"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 3.959,
+      "search_ms": 4.724
+    },
+    {
+      "query": "How can clients reach changing backend pod IP addresses through a stable network endpoint?",
+      "ranked": [
+        "k8s-service",
+        "k8s-service",
+        "k8s-service",
+        "k8s-service",
+        "k8s-disruptions"
+      ],
+      "chosen": [
+        "k8s-service",
+        "k8s-service",
+        "k8s-service"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 5.259,
+      "search_ms": 3.942
+    },
+    {
+      "query": "A container receives requests before startup has completed. Which probe gates traffic?",
+      "ranked": [
+        "k8s-liveness-readiness-startup-probes",
+        "k8s-pod-lifecycle",
+        "k8s-pod-lifecycle",
+        "k8s-liveness-readiness-startup-probes",
+        "k8s-pod-lifecycle"
+      ],
+      "chosen": [
+        "k8s-liveness-readiness-startup-probes",
+        "k8s-pod-lifecycle",
+        "k8s-pod-lifecycle"
+      ],
+      "metrics": {
+        "recall_1": 1.0,
+        "recall_3": 1.0,
+        "recall_5": 1.0,
+        "rr": 1.0,
+        "context_recall": 1.0
+      },
+      "encode_ms": 4.858,
+      "search_ms": 4.69
+    },
+    {
+      "query": "What are the current airline baggage fees?",
+      "ranked": [
+        "k8s-horizontal-pod-autoscale",
+        "k8s-service",
+        "k8s-manage-resources-containers",
+        "pg-runtime-config-connection",
+        "owasp-session-management"
+      ],
+      "chosen": [
+        "k8s-horizontal-pod-autoscale",
+        "k8s-service",
+        "k8s-manage-resources-containers"
+      ],
+      "metrics": null,
+      "encode_ms": 3.844,
+      "search_ms": 4.38
+    },
+    {
+      "query": "Which image generator has the best typography?",
+      "ranked": [
+        "owasp-secrets-management",
+        "k8s-horizontal-pod-autoscale",
+        "pg-continuous-archiving",
+        "owasp-authentication",
+        "owasp-authentication"
+      ],
+      "chosen": [
+        "owasp-secrets-management",
+        "k8s-horizontal-pod-autoscale",
+        "pg-continuous-archiving"
+      ],
+      "metrics": null,
+      "encode_ms": 4.077,
+      "search_ms": 4.262
+    }
+  ]
+}

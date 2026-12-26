@@ -1,0 +1,119 @@
+[
+  {
+    "description": "Users can change the account ID in an API route to see someone else's invoice.",
+    "documents": [
+      "owasp-authorization"
+    ]
+  },
+  {
+    "description": "How should a service check user identity when logging into an account?",
+    "documents": [
+      "owasp-authentication"
+    ]
+  },
+  {
+    "description": "We expose HTTP endpoints that accept arbitrary verbs and content types.",
+    "documents": [
+      "owasp-rest-security"
+    ]
+  },
+  {
+    "description": "API keys are copied into source control and never rotated.",
+    "documents": [
+      "owasp-secrets-management"
+    ]
+  },
+  {
+    "description": "Our web login cookie is accessible to scripts and has no expiration.",
+    "documents": [
+      "owasp-session-management"
+    ]
+  },
+  {
+    "description": "User input is concatenated into a database query instead of using parameters.",
+    "documents": [
+      "owasp-sql-injection-prevention"
+    ]
+  },
+  {
+    "description": "How do we restore a PostgreSQL database exported with pg_dump?",
+    "documents": [
+      "pg-backup-dump"
+    ]
+  },
+  {
+    "description": "We must recover a database to the moment just before accidental changes.",
+    "documents": [
+      "pg-continuous-archiving"
+    ]
+  },
+  {
+    "description": "Postgres has a read replica. How can we promote it if the primary fails?",
+    "documents": [
+      "pg-warm-standby"
+    ]
+  },
+  {
+    "description": "How should we choose between synchronous and asynchronous replication for availability?",
+    "documents": [
+      "pg-high-availability",
+      "pg-warm-standby"
+    ]
+  },
+  {
+    "description": "A large table is scanned for every lookup of an order number.",
+    "documents": [
+      "pg-indexes-intro"
+    ]
+  },
+  {
+    "description": "Which PostgreSQL setting limits simultaneous client connections?",
+    "documents": [
+      "pg-runtime-config-connection"
+    ]
+  },
+  {
+    "description": "We drain cluster nodes for maintenance and want some pods to stay available.",
+    "documents": [
+      "k8s-disruptions"
+    ]
+  },
+  {
+    "description": "How are failed containers restarted inside a pod?",
+    "documents": [
+      "k8s-pod-lifecycle"
+    ]
+  },
+  {
+    "description": "How can the replica count follow CPU demand automatically?",
+    "documents": [
+      "k8s-horizontal-pod-autoscale"
+    ]
+  },
+  {
+    "description": "Pods are scheduled without memory requests or CPU limits.",
+    "documents": [
+      "k8s-manage-resources-containers"
+    ]
+  },
+  {
+    "description": "How can clients reach changing backend pod IP addresses through a stable network endpoint?",
+    "documents": [
+      "k8s-service"
+    ]
+  },
+  {
+    "description": "A container receives requests before startup has completed. Which probe gates traffic?",
+    "documents": [
+      "k8s-liveness-readiness-startup-probes"
+    ]
+  },
+  {
+    "description": "What are the current airline baggage fees?",
+    "documents": []
+  },
+  {
+    "description": "Which image generator has the best typography?",
+    "documents": []
+  }
+]

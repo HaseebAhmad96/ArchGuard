@@ -2,6 +2,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
+from app.schemas.evidence import Citation
+
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
@@ -21,6 +23,7 @@ class ArchitectureRequirements(StrictModel):
 
 
 class ArchitectureProposal(StrictModel):
+    mode: Literal["single_llm", "single_llm_rag"] = "single_llm"
     description: str = Field(min_length=1, max_length=6000)
     requirements: ArchitectureRequirements | None = None
 
@@ -74,12 +77,24 @@ class ReviewDraft(StrictModel):
         return values
 
 
+class ReferencedFinding(ReviewFinding):
+    evidence_ids: list[str]
+
+
+class ReferencedDraft(ReviewDraft):
+    findings: list[ReferencedFinding]
+
+
 class Finding(ReviewFinding):
-    evidence_status: Literal["unverified"] = "unverified"
-    citations: list[str] = Field(default_factory=list, max_length=0)
+    evidence_status: Literal["unverified", "citation_validated"] = "unverified"
+    citations: list[Citation] = Field(default_factory=list, max_length=3)
 
 
 class AuditRunMetrics(StrictModel):
+    embedding_model: str | None = None
+    retrieval_ms: int | None = None
+    retrieved_count: int | None = None
+    included_count: int | None = None
     provider: str
     model: str
     prompt_version: str
@@ -90,7 +105,7 @@ class AuditRunMetrics(StrictModel):
 
 
 class AuditReport(StrictModel):
-    mode: Literal["single_llm"] = "single_llm"
+    mode: Literal["single_llm", "single_llm_rag"] = "single_llm"
     summary: str
     findings: list[Finding]
     open_questions: list[str]

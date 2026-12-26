@@ -11,6 +11,8 @@ from app.core.config import Settings
 from app.core.rate_limits import AuditLimits
 from app.main import app, settings
 from app.providers.base import AuditError, Completion
+from app.schemas.evidence import Passage
+from app.services import audit_service
 
 PATH = "/api/v1/audits"
 
@@ -142,6 +144,29 @@ def test_rate_limit_and_cooldown(mock_api, proposal):
     assert response.status_code == 429
     assert response.headers["Retry-After"] == "60"
     assert asyncio.run(post(proposal)).status_code == 429
+    assert len(mock_api.calls) == 1
+
+
+def test_rag_http_contract(mock_api, monkeypatch, proposal, draft):
+    source = Passage(
+        chunk_id="chunk-1",
+        document_id="example",
+        title="Example",
+        heading="Failover",
+        content="Provide a standby for outages.",
+        url="https://example.org/doc",
+        license="example",
+        version="v1",
+        sha256="0" * 64,
+    )
+    monkeypatch.setattr(audit_service, "retrieve", lambda *_: ([source], 3))
+    draft["findings"][0]["evidence_ids"] = ["E1"]
+    mock_api.outcomes = [Completion(json.dumps(draft))]
+    response = asyncio.run(post({**proposal, "mode": "single_llm_rag"}))
+    assert response.status_code == 200
+    assert response.json()["findings"][0]["citations"][0]["chunk_id"] == "chunk-1"
+    assert response.json()["metrics"]["retrieved_count"] == 1
+    assert asyncio.run(post({**proposal, "mode": "unknown"})).status_code == 422
     assert len(mock_api.calls) == 1
 
 
