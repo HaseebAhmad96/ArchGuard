@@ -1,6 +1,6 @@
 # ArchGuard — AI Architecture Audit Platform
 
-ArchGuard reviews web architecture proposals against business requirements. The current FastAPI baseline uses one model to flag design risks, explain trade-offs and ask about missing details. Findings are **unverified**. Retrieval and external citations are planned.
+ArchGuard reviews web architecture proposals against business requirements. Compare the original single-model review with a retrieval-assisted review using OWASP, PostgreSQL and Kubernetes documentation. A citation identifies a retrieved passage. An engineer still needs to check that it supports the finding.
 
 ## Project scope
 
@@ -8,7 +8,6 @@ The MVP focuses on web applications, REST APIs and database-backed systems. A su
 
 ## Planned capabilities
 
-- Evidence-grounded RAG baseline for comparison with the single-LLM reviewer.
 - LangGraph workflow with specialized architecture reviewers.
 - Hybrid retrieval, reranking, citation validation and revision comparison.
 - Reproducible evaluation of audit quality, retrieval quality, latency, token consumption and failure recovery.
@@ -20,7 +19,7 @@ Python 3.12, uv, FastAPI, Pydantic, LangChain, LangGraph, React, TypeScript, Vit
 
 ## Local development
 
-Prerequisites are Git, uv and Node.js 24 with npm. uv manages the Python 3.12 interpreter and isolated environment. Docker will be needed for local database development in a later phase.
+Prerequisites are Git, uv and Node.js 24 with npm. uv manages Python 3.12 and the isolated environment. Only the retrieval workflow requires Docker with Linux containers.
 
 Start the backend from the repository root in PowerShell:
 
@@ -68,6 +67,32 @@ uv run --locked uvicorn app.main:app
 For a repeatable live check, use the same session setting and run `uv run --locked python -m scripts.smoke_audits` from `backend/`. This runs the endpoint in process, prints reports for three synthetic cases and uses real Free quota. See [measured results and failures](docs/EVALUATION.md#phase-3-live-smoke-checks).
 
 An invalid or oversized proposal returns 422. On 429, respect `Retry-After`. A 502 means the provider rejected the request or the report failed validation. A 503 indicates missing configuration or provider unavailability. A 504 indicates a timeout. [Local limits](docs/ARCHITECTURE.md#phase-3-single-llm-baseline) reset on restart.
+
+### Set up local retrieval
+
+Start Docker Desktop. From `backend/`, run these steps after `uv sync --locked`. The first run pulls a database image, two [pinned models and tokenizers](knowledge/ATTRIBUTION.md) and 18 documents. No hosted database or embedding account is required.
+
+```powershell
+uv run --locked python -m scripts.setup_db
+uv run --locked python -m scripts.download_models
+uv run --locked python -m scripts.download_sources
+uv run --locked python -m ingestion.pipeline
+```
+
+PostgreSQL listens on `127.0.0.1:55432`. Keep the generated root `.cache/db.env` private and preserve it with the database volume. Leave `DATABASE_URL` unset for local use. A configured override directs the migration and ingestion to that database. The model and source downloads live in `backend/.cache/`. Repeat the commands to resume setup. A source checksum mismatch requires reviewing the upstream change before updating the manifest.
+
+Restart the backend after setup. In the live Swagger example, add `"mode": "single_llm_rag"` to the JSON object. Omit it for the original baseline. MiniLM is the default for retrieval. Set `EMBEDDING_MODEL=bge` before startup for longer proposals. The 256-token MiniLM or 512-token BGE limit includes requirements, special tokens and any query prefix. Longer inputs return 422. A missing model or index returns 503. Citation IDs outside the supplied context cause a 502. Findings without citations remain unverified.
+
+Run the following from `backend/` to compare retrieval without sending proposals to Groq. Each process writes its measurements to `.cache/<model>.json`.
+
+```powershell
+uv run --locked python -m evaluation.evaluate_retrieval bge
+uv run --locked python -m evaluation.evaluate_retrieval minilm
+$env:TEST_POSTGRES = "1"
+uv run --locked pytest
+```
+
+With live mode enabled, `uv run --locked python -m scripts.compare_audits` optionally sends three synthetic pairs to Groq. It spaces pairs by 61 seconds and consumes real quota. See [evaluation](docs/EVALUATION.md) for limits and results. To stop PostgreSQL while retaining data, run `docker compose --env-file .cache/db.env stop db` at the repository root.
 
 ### Quality checks
 

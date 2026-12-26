@@ -23,4 +23,4 @@ ArchGuard is an independently designed AI architecture audit platform for a Comp
 
 ## Current phase
 
-Phase 3 is complete on `feat/single-llm-baseline` in the authorized repository `HaseebAhmad96/ArchGuard`. Live audits default to off. Keep Pytest and CI offline. Only Groq Free with `openai/gpt-oss-120b` is approved for live use. Read the limitations in `docs/EVALUATION.md`. Phase 4 (basic RAG) requires separate approval.
+Phase 4 is on `feat/basic-rag` in the authorized repository `HaseebAhmad96/ArchGuard`. Keep the baseline default and live audits off by default. Only Groq Free with `openai/gpt-oss-120b` is approved for live generation. Pytest and CI use no live AI credentials. The local RAG stack uses Docker PostgreSQL, pgvector and MiniLM with optional BGE. Keep model weights, downloaded sources and generated database credentials in ignored caches. Read `docs/EVALUATION.md` before planning the next step. Phase 5 (multi-agent workflow) requires separate approval.

@@ -48,14 +48,26 @@ Implemented the approved single-LLM baseline on `feat/single-llm-baseline` in `1
 
 Live mode remains disabled by default. No key is required in CI. Before public use, replace local-only limits with shared controls and review data disclosure and provider terms again.
 
+## Phase 4 verification
+
+Implemented basic RAG on `feat/basic-rag` at `a99637c`, based on the verified Phase 3 branch. No merge or hosted deployment was performed.
+
+- Verified 18 source hashes and both ONNX models. Documented the licenses and retained the PostgreSQL notice. The first downloads encountered timeouts, a moved Kubernetes path and interrupted model transfers. The corrected downloader supports resumption and verifies model hashes.
+- Migrated local PostgreSQL 17 with pgvector 0.8.1. Indexed 678 chunks for both encoders. Re-ingestion added zero vectors. A database integration test checks replacement and stale-vector removal.
+- Added opt-in dense retrieval, evidence budgets, validated citations and explicit failures. The original endpoint defaults to the Phase 3 review.
+- Verified 63 tests including database integration, Ruff checks, locked environment consistency and installed package compatibility. Network delays required installing cached wheels verified against the lockfile.
+- Measured both encoders on 20 development cases. Selected MiniLM with BGE available for longer queries. Recorded local resource use and [retrieval limitations](EVALUATION.md#phase-4-retrieval-experiment).
+
+- All nine live synthetic requests succeeded. Eleven citations resolved to supplied passages. See [paired results](EVALUATION.md#phase-4-live-comparison) for costs and caveats.
+
 ## Pending
 
-- Select and verify the corpus, embedding model, storage and hosting during their relevant phases.
-- Build RAG, reviewers, verifier, revision comparison, frontend, evaluation and deployment as described in the roadmap.
+- Review shared rate limits, model packaging and free hosting before deployment.
+- Build reviewers, advanced retrieval, verifier, revision comparison, frontend and held-out evaluation as described in the roadmap.
 
 ## Next milestone
 
-Present the Phase 4 basic RAG plan for separate approval before implementing ingestion, retrieval or citation support.
+Present the Phase 5 multi-agent plan and obtain approval before implementation.
 
 ## Evaluation status
 

@@ -1,6 +1,6 @@
 # System architecture
 
-The API, health screen and single-LLM baseline are implemented. The diagram includes planned retrieval, orchestration and verification components.
+The API, health screen, single-LLM and dense retrieval baselines are implemented. The diagram also includes planned orchestration and semantic verification components.
 
 ## Component overview
 
@@ -51,6 +51,18 @@ Backend dependencies are declared in `backend/pyproject.toml`, with Python 3.12 
 5. The response includes provider, model, prompt version, elapsed service time, attempt count and reported token usage. Logs record the outcome and metrics without proposal bodies, credentials or model output. Failed requests can lack usage data. No audit history is persisted.
 
 `core/rate_limits.py` allows one in-flight review, ten attempts per rolling minute and thirty per rolling 24 hours. Each retry consumes capacity. Output is capped at 2,500 tokens. The input estimate is a heuristic. Groq can still reject requests under its organization-wide token limits. Local counters reset on restart and are independent across processes. Public use requires shared quotas and abuse controls.
+
+## Phase 4 dense retrieval
+
+The offline pipeline reads the reviewed JSON manifest and verifies the content hashes. PostgreSQL HTML and upstream Markdown are converted to prose by heading. Inline links become labels and fenced examples are excluded. Chunks stay within one heading. Long paragraphs use overlapping windows with a 40-token overlap. Short paragraphs share a chunk up to 240 tokens using the MiniLM tokenizer. Both encoders reject inputs beyond their own limits. A stable ID combines the source identifier with a hash of the heading and text.
+
+The ingestion command runs the versioned SQL, upserts source metadata, removes obsolete chunks within each refreshed document and inserts missing model vectors in one transaction. Foreign keys remove corresponding obsolete embeddings. Removing a source from the manifest alone does not purge its stored records. Review retirements separately. The three tables live in the `archguard` schema. Each embedding is keyed by chunk, model and revision.
+
+The optional `single_llm_rag` mode performs local embedding and database access on a worker thread within the audit deadline. Query text combines the proposal and supplied requirements. BGE uses a query instruction and CLS pooling. MiniLM uses mean pooling over one unpadded sequence. Both normalize 384-dimensional vectors. PostgreSQL ranks by exact cosine distance with a stable ID tie break. The baseline path skips retrieval entirely.
+
+The five nearest chunks compete for three evidence slots under a 900-token evidence estimate and the existing 4,000-token overall estimate. Oversized candidates are skipped. The API reports retrieved and included counts. A request without any fitting evidence fails explicitly. No similarity threshold is assumed to establish relevance.
+
+The model receives ephemeral IDs such as E1 and returns an array per finding. The server rejects duplicates and IDs outside that request's context. It resolves valid IDs to stored URLs, chunk IDs, source versions, hashes, headings and licenses. Empty lists produce `unverified`. The status `citation_validated` only confirms provenance. Without an approved semantic verifier, a plausible but unsupported claim can still pass. The model has no tools or database access.
 
 ## Planned audit workflow
 

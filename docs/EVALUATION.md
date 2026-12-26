@@ -42,6 +42,47 @@ Freeze evaluation fixtures, corpus snapshots, prompt versions, model IDs and inf
 
 Compare embeddings and rerankers by Recall@K, MRR, latency, resource consumption and deployment feasibility. Tune parameters with development data before running held-out experiments. Record unsuccessful experiments and performance costs as well as improvements.
 
+## Phase 4 retrieval experiment
+
+Local Windows run on 2026-12-27 with Python 3.12, two ONNX CPU threads per session, PostgreSQL 17 and pgvector 0.8.1. Reproduce with implementation `a99637c` and the [setup steps](../README.md#set-up-local-retrieval). The [18 sources](../knowledge/sources.json) yielded 678 chunks, maximum 240 tokens, and 1,356 embeddings. The embedding and insertion stages took 40.93 s for BGE and 19.99 s for MiniLM. Repeating ingestion generated zero new vectors. Total relation size including indexes after the repeat was 3,891,200 bytes.
+
+The [20 development queries](../backend/evaluation/retrieval_cases.json) were written and labeled against source topics before running retrieval. Eighteen have one or more expected document IDs. Compute per-query recall from the distinct expected IDs found among the first K **chunk** ranks, then average. MRR uses the first expected document within five chunks. Context recall uses the passages actually packed for generation. These labels measure document retrieval only. They do not adjudicate each passage or finding.
+
+| Measurement | [BGE Small](../backend/evaluation/results/bge.json) | [MiniLM](../backend/evaluation/results/minilm.json) |
+| --- | ---: | ---: |
+| Recall@1 | 0.9167 | 0.9722 |
+| Recall@3 | 1.0000 | 1.0000 |
+| Recall@5 | 1.0000 | 1.0000 |
+| MRR@5 | 0.9630 | 1.0000 |
+| Context recall | 0.9167 | 1.0000 |
+| Model initialization (ms) | 305.29 | 223.46 |
+| First query encoding (ms) | 15.083 | 8.035 |
+| Median warm encoding (ms) | 11.286 | 4.906 |
+| Median database lookup (ms) | 4.753 | 4.535 |
+| Peak process working set (MiB) | 260.44 | 218.02 |
+
+Each model ran once in its own process. The warm median covers 19 queries. Search covers all 20 on a reused local connection. Model initialization excludes Python imports. The development environment's installed packages occupied approximately 154.5 MiB, excluding the separately cached weights. Hosted runtime performance and bundle compatibility remain untested.
+
+The context budget excluded the expected secrets-management source and one replication source for BGE. Both models returned unrelated material for both out-of-scope questions about baggage fees and image generation. Those cases have no relevant documents and are excluded from recall and MRR. The small, topic-directed set is unsuitable for general accuracy claims. Test abstention and independent labels in later experiments.
+
+### Phase 4 live comparison
+
+The [paired script](../backend/scripts/compare_audits.py) submitted three synthetic development proposals using Groq Free, `openai/gpt-oss-120b`, temperature 0.2, low reasoning effort and 2,500 maximum completion tokens. The first process paired baseline-v4 with rag-v1 using BGE. A separate MiniLM process used `--rag-only` and reused the baseline observations. Each row used one provider attempt and returned HTTP 200. Timing is measured by the audit service. The first retrieval in each process includes initialization.
+
+| Case | Mode | Service ms | Retrieval ms | Input / output tokens | Findings | Citations |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Order ownership | Baseline | 2,156 | — | 713 / 287 | 1 | 0 |
+| Order ownership | BGE | 2,188 | 895 | 1,155 / 476 | 1 | 2 |
+| Order ownership | MiniLM | 3,125 | 752 | 1,234 / 467 | 1 | 2 |
+| Lost database | Baseline | 1,250 | — | 719 / 517 | 2 | 0 |
+| Lost database | BGE | 1,312 | 49 | 1,167 / 508 | 1 | 1 |
+| Lost database | MiniLM | 1,203 | 40 | 1,211 / 494 | 1 | 2 |
+| Pod readiness | Baseline | 1,094 | — | 717 / 369 | 1 | 0 |
+| Pod readiness | BGE | 1,047 | 46 | 1,277 / 449 | 1 | 2 |
+| Pod readiness | MiniLM | 1,141 | 44 | 1,174 / 397 | 1 | 2 |
+
+All three configurations flagged the intended concern in each case. Baseline split the database concern into two findings. The eleven RAG citations all resolved to supplied chunks. This tests provenance only. The reports have no independent semantic support scores. Total provider tokens were 3,322 for baseline, 5,032 for BGE and 4,977 for MiniLM. The default RAG run used about 50% more tokens. These nine requests provide no clear evidence of better issue detection.
+
 ## Phase 3 live smoke checks
 
 These are development examples used to tune the prompt. Exclude them from held-out quality measurements. No benchmark, citation evaluation or comparison with RAG has run.

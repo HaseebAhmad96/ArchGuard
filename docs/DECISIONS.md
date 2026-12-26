@@ -33,6 +33,18 @@ At adoption the [published Free limits](https://console.groq.com/docs/rate-limit
 
 **D-015. Use process-local limits during development.** This avoids a database dependency for one local process. Restarting or scaling out resets or duplicates the allowance. Revisit shared enforcement before deployment.
 
+## Phase 4 decisions
+
+**D-016. Keep retrieval local.** Use the [pgvector image](https://github.com/pgvector/pgvector) 0.8.1 with PostgreSQL 17 in Docker Compose, bound to loopback. Local [Docker Desktop](https://docs.docker.com/subscription/desktop-license/) is free for education and personal use. No Neon project, remote database or hosted embedding service was provisioned. Require a fresh review before hosted deployment. Exact cosine ranking avoids approximate-index tuning for the initial corpus.
+
+**D-017. Compare on shared text.** Use the same heading-aware chunks for both 384-dimensional models. The original 300-token target would exceed MiniLM's standard 256-token window. Target 240 tokens and reserve room for special tokens. Use 40 tokens of overlap only within oversized paragraphs. A JSON manifest supports structured source metadata without a YAML loader. See [attribution](../knowledge/ATTRIBUTION.md) for notices and changes.
+
+**D-018. Bound evidence and preserve a control.** The default request keeps the original prompt, model, generation settings and schema supplied to Groq. The RAG variant uses one additional local query embedding and exact database lookup. It restricts citations to the subset of retrieved passages actually sent. The input budget is heuristic. Long query representations fail visibly instead of discarding the end. A later evaluation can test multi-query retrieval and relevance filtering.
+
+**D-019. Keep the runtime small enough to measure.** Use Psycopg and one versioned SQL migration, with explicit connections for this single-audit process. The locked direct additions include Psycopg with binary support (LGPL-3.0-only), NumPy and psutil (BSD-3-Clause), Beautiful Soup and ONNX Runtime (MIT), and Hugging Face Tokenizers (Apache-2.0). No binaries or weights are vendored. Keep upstream notices with any redistributed binaries. Recheck runtime size and memory on the final deployment platform.
+
+**D-020. Select MiniLM as the initial RAG default.** On the [development queries](EVALUATION.md#phase-4-retrieval-experiment), MiniLM retained more labeled material under the evidence budget and used less memory and time. Its 256-token window limits longer proposals. BGE remains explicitly selectable with 512 tokens. Neither model automatically falls back to another model. Revisit the choice on a larger, independently labeled dataset with realistic long proposals.
+
 ## External service candidates
 
 The following official sources were reviewed during initial planning. Limits can change. These are proposed choices, pending account-specific verification of payment requirements, model licenses, provider terms and quotas before use.
