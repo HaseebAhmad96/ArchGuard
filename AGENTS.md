@@ -23,4 +23,4 @@ ArchGuard is an independently designed AI architecture audit platform for a Comp
 
 ## Current phase
 
-Initial planning and Phase 2 application scaffolding are complete. Phase 3 (single-LLM baseline) requires a separate approval. GitHub connection is deferred until the user creates and authorizes the repository.
+Initial planning and Phase 2 application scaffolding are complete and published to the authorized GitHub repository `HaseebAhmad96/ArchGuard`. Phase 3 (single-LLM baseline) requires a separate approval.

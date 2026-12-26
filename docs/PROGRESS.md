@@ -14,10 +14,12 @@
 - Added typed environment settings, a versioned health endpoint, API documentation, HTTP tests, a local Vite API proxy and a connection status screen.
 - Configured a GitHub Actions workflow for backend and frontend quality checks.
 - Verified the Phase 2 acceptance criteria locally.
+- Connected the authorized public [GitHub repository](https://github.com/HaseebAhmad96/ArchGuard), fast-forwarded `main` to include the project scaffold and pushed both original phase commits.
+- Verified the first remote [GitHub Actions run](https://github.com/HaseebAhmad96/ArchGuard/actions/runs/51948116628) on the scaffold commit `93fd70b`. Both jobs passed, including dependency installation, tests, linting, formatting, type checking and production build.
 
 ## Current session
 
-Phase 2 is complete locally on `feat/project-scaffolding`. The initial application starts without database credentials or AI API keys.
+Phase 2 is complete and published on `main`. The initial application starts without database credentials or AI API keys. The feature branch `feat/project-scaffolding` is preserved locally.
 
 | Verification | Result |
 | --- | --- |
@@ -30,11 +32,10 @@ Phase 2 is complete locally on `feat/project-scaffolding`. The initial applicati
 | Live FastAPI health and Swagger | HTTP 200 |
 | Live Vite frontend and API proxy | HTTP 200; expected health response |
 | npm dependency audit | 0 reported vulnerabilities at installation |
-| GitHub Actions | Workflow prepared; remote execution pending repository connection |
+| GitHub Actions | Backend and frontend jobs passed on GitHub |
 
 ## Pending
 
-- Connect an authorized GitHub repository after the user creates it. Push completed work following repository and permission confirmation.
 - Select and verify the provider/model, corpus and hosting during their relevant phases.
 - Build baselines, RAG, reviewers, verifier, revision comparison, frontend, evaluation and deployment as described in the roadmap.
 

@@ -61,7 +61,7 @@ npm run lint
 npm run build
 ```
 
-GitHub Actions is configured to run equivalent checks when the repository is connected. Configuration names are listed in [`.env.example`](.env.example); the scaffold runs without credentials. Actual credentials belong in a private root `.env` file or server-side deployment settings. Keep frontend configuration public-safe.
+GitHub Actions runs equivalent checks on pushes and pull requests in the [ArchGuard repository](https://github.com/HaseebAhmad96/ArchGuard). Configuration names are listed in [`.env.example`](.env.example); the scaffold runs without credentials. Actual credentials belong in a private root `.env` file or server-side deployment settings. Keep frontend configuration public-safe.
 
 ## Project documentation
 

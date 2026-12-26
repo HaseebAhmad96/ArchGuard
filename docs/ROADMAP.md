@@ -16,4 +16,4 @@ Each implementation phase requires a purpose, approach, alternatives, planned fi
 | 10 | Deployment and portfolio documentation | Card-free, zero-cost deployment verified with live smoke tests, CI and a public demonstration; publish a meaningful milestone release. |
 | Later | AI/ML system support and optional features | Dedicated corpus and benchmark cases; authenticate users or persist audits only upon justified benefits and approved scope. |
 
-GitHub setup will occur once the user provides and authorizes the repository. Use feature branches for major implementations and version tags/releases for major milestones after verification.
+GitHub is connected to the authorized `HaseebAhmad96/ArchGuard` repository. Use feature branches for major implementations and version tags/releases for major milestones after verification.
