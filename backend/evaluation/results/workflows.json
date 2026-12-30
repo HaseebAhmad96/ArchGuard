@@ -1,0 +1,499 @@
+{
+  "single_llm": [
+    {
+      "case": "sessions",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 3844,
+      "tokens": 1059,
+      "input_tokens": 716,
+      "output_tokens": 343,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Insecure session cookie handling",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "lookup",
+      "http": 502,
+      "status": "failed",
+      "attempts": 1,
+      "ms": null,
+      "tokens": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "errors": [
+        "provider_request_failed"
+      ],
+      "removed": 0,
+      "findings": []
+    },
+    {
+      "case": "failover",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 5797,
+      "tokens": 1147,
+      "input_tokens": 725,
+      "output_tokens": 422,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Single point of failure for API",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "combined",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 5625,
+      "tokens": 1417,
+      "input_tokens": 734,
+      "output_tokens": 683,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Logging raw passwords",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        },
+        {
+          "title": "Unindexed product search causing latency miss",
+          "reviewers": [],
+          "sources": [],
+          "label": 2
+        },
+        {
+          "title": "Orders stored only in RAM",
+          "reviewers": [],
+          "sources": [],
+          "label": 3
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 1782,
+      "tokens": 1147,
+      "input_tokens": 737,
+      "output_tokens": 410,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Budget overrun",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "control",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 2375,
+      "tokens": 1105,
+      "input_tokens": 750,
+      "output_tokens": 355,
+      "errors": [],
+      "removed": 0,
+      "findings": []
+    }
+  ],
+  "single_llm_rag": [
+    {
+      "case": "sessions",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 4000,
+      "tokens": 1707,
+      "input_tokens": 1267,
+      "output_tokens": 440,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Session cookies lack Secure flag and allow HTTP",
+          "reviewers": [],
+          "sources": [
+            "owasp-session-management-1a28a87001e50a7d0bacac7d",
+            "owasp-session-management-9960594f42d59547f689d42e"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "lookup",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 8532,
+      "tokens": 1791,
+      "input_tokens": 1300,
+      "output_tokens": 491,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Missing index on customer_id causes slow lookups",
+          "reviewers": [],
+          "sources": [
+            "pg-indexes-intro-a8a13bbda38e35a19d5b6bb9",
+            "pg-indexes-intro-839e4f69e62ec45105ba49c4"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "failover",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 5156,
+      "tokens": 1741,
+      "input_tokens": 1226,
+      "output_tokens": 515,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Single\u2011VM API creates extended outage",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "combined",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 1875,
+      "tokens": 1873,
+      "input_tokens": 1145,
+      "output_tokens": 728,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Logging raw customer passwords",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        },
+        {
+          "title": "Search latency misses due to missing index",
+          "reviewers": [],
+          "sources": [],
+          "label": 2
+        },
+        {
+          "title": "Orders lost on restart",
+          "reviewers": [],
+          "sources": [],
+          "label": 3
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 1516,
+      "tokens": 1547,
+      "input_tokens": 1063,
+      "output_tokens": 484,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Cost exceeds budget",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "control",
+      "http": 200,
+      "status": "completed",
+      "attempts": 1,
+      "ms": 1610,
+      "tokens": 1700,
+      "input_tokens": 1155,
+      "output_tokens": 545,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Potential cost or availability breach of free CDN tier",
+          "reviewers": [],
+          "sources": [],
+          "label": null
+        }
+      ]
+    }
+  ],
+  "multi_agent_rag": [
+    {
+      "case": "sessions",
+      "http": 200,
+      "status": "completed",
+      "attempts": 3,
+      "ms": 10031,
+      "tokens": 2471,
+      "input_tokens": 1882,
+      "output_tokens": 589,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Session cookies missing Secure flag",
+          "reviewers": [
+            "security"
+          ],
+          "sources": [
+            "owasp-session-management-64185849949deb7f4ea89d68"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "lookup",
+      "http": 200,
+      "status": "completed",
+      "attempts": 3,
+      "ms": 4969,
+      "tokens": 2833,
+      "input_tokens": 2087,
+      "output_tokens": 746,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Missing index on customer_id leads to slow lookups",
+          "reviewers": [
+            "scalability_database"
+          ],
+          "sources": [],
+          "label": 1
+        },
+        {
+          "title": "Missing index on customer_id leads to slow lookups",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [
+            "pg-indexes-intro-a8a13bbda38e35a19d5b6bb9"
+          ],
+          "label": 1
+        }
+      ]
+    },
+    {
+      "case": "failover",
+      "http": 429,
+      "status": "failed",
+      "attempts": 3,
+      "ms": null,
+      "tokens": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "errors": [
+        "audit_rate_limited"
+      ],
+      "removed": 0,
+      "findings": []
+    },
+    {
+      "case": "combined",
+      "http": 200,
+      "status": "completed",
+      "attempts": 3,
+      "ms": 8953,
+      "tokens": 3267,
+      "input_tokens": 2058,
+      "output_tokens": 1209,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Orders stored only in RAM",
+          "reviewers": [
+            "scalability_database"
+          ],
+          "sources": [],
+          "label": 3
+        },
+        {
+          "title": "Orders stored only in RAM",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [],
+          "label": 3
+        },
+        {
+          "title": "Logging raw customer passwords",
+          "reviewers": [
+            "security"
+          ],
+          "sources": [],
+          "label": 1
+        },
+        {
+          "title": "Search column lacks an index",
+          "reviewers": [
+            "scalability_database"
+          ],
+          "sources": [],
+          "label": 2
+        }
+      ]
+    },
+    {
+      "case": "budget",
+      "http": 200,
+      "status": "completed",
+      "attempts": 3,
+      "ms": 6984,
+      "tokens": 3571,
+      "input_tokens": 2219,
+      "output_tokens": 1352,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Budget Overrun",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [],
+          "label": 1
+        },
+        {
+          "title": "Missing Authentication and Authorization",
+          "reviewers": [
+            "security"
+          ],
+          "sources": [],
+          "label": null
+        },
+        {
+          "title": "Over-provisioned server prevents cost compliance",
+          "reviewers": [
+            "scalability_database"
+          ],
+          "sources": [],
+          "label": 1
+        },
+        {
+          "title": "No Failover or Backup",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [
+            "pg-high-availability-76cf5b0afe601537af21dc5c"
+          ],
+          "label": null
+        },
+        {
+          "title": "Insecure Session Management",
+          "reviewers": [
+            "security"
+          ],
+          "sources": [
+            "owasp-session-management-f625be0c60a2343664e2efc1"
+          ],
+          "label": null
+        }
+      ]
+    },
+    {
+      "case": "control",
+      "http": 200,
+      "status": "completed",
+      "attempts": 3,
+      "ms": 2375,
+      "tokens": 3375,
+      "input_tokens": 2029,
+      "output_tokens": 1346,
+      "errors": [],
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Signing key exposure risk",
+          "reviewers": [
+            "security"
+          ],
+          "sources": [
+            "owasp-secrets-management-3513eb5c01280a57e502acbf"
+          ],
+          "label": null
+        },
+        {
+          "title": "Potential CDN capacity limit",
+          "reviewers": [
+            "scalability_database"
+          ],
+          "sources": [],
+          "label": null
+        },
+        {
+          "title": "Potential service outage due to free CDN limits",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [],
+          "label": null
+        },
+        {
+          "title": "No database means no data\u2011driven scaling challenges",
+          "reviewers": [
+            "scalability_database"
+          ],
+          "sources": [],
+          "label": null
+        },
+        {
+          "title": "Insufficient backup strategy for static assets",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [
+            "pg-continuous-archiving-456aed037b0a4efdbc64f746"
+          ],
+          "label": null
+        }
+      ]
+    }
+  ]
+}

@@ -45,6 +45,14 @@ At adoption the [published Free limits](https://console.groq.com/docs/rate-limit
 
 **D-020. Select MiniLM as the initial RAG default.** On the [development queries](EVALUATION.md#phase-4-retrieval-experiment), MiniLM retained more labeled material under the evidence budget and used less memory and time. Its 256-token window limits longer proposals. BGE remains explicitly selectable with 512 tokens. Neither model automatically falls back to another model. Revisit the choice on a larger, independently labeled dataset with realistic long proposals.
 
+## Phase 5 decisions
+
+**D-021. Use three specialist nodes with a deterministic supervisor.** [LangGraph](https://github.com/langchain-ai/langgraph) 1.3.6 runs locally under MIT. We use its state graph and list reducer. The installed LangSmith client (MIT) is used only to disable tracing during graph execution. We do not provision hosted services. There are no supervisor, summarizer or verification generation requests. Shared prompts and parameters are centralized in the reviewer definitions to avoid drift.
+
+**D-022. Reserve capacity before generation.** The local [Groq Free](https://console.groq.com/docs/rate-limits) guard allows one audit, ten attempts per minute and thirty per day, with rolling estimates capped at 8,000 tokens per minute and 200,000 per day. Two reviewer slots permit overlap. The 1,200-token target may grow to 1,600 when no complete passage fits. Three maximum-size reservations including 1,000 output tokens each consume 7,800 estimated tokens. A retry requires fresh capacity. An account-wide limit can still be reached earlier. Process-local estimates do not replace a shared deployment quota.
+
+**D-023. Fail visibly and preserve dissent.** Retain completed reviews when peers time out or fail validation. Expose branch outcomes and provenance. Merge only whitespace-equivalent review fields. Similar wording with different implications remains visible. This favors traceability and can leave semantic duplicates.
+
 ## External service candidates
 
 The following official sources were reviewed during initial planning. Limits can change. These are proposed choices, pending account-specific verification of payment requirements, model licenses, provider terms and quotas before use.

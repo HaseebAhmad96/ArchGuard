@@ -60,14 +60,23 @@ Implemented basic RAG on `feat/basic-rag` at `a99637c`, based on the verified Ph
 
 - All nine live synthetic requests succeeded. Eleven citations resolved to supplied passages. See [paired results](EVALUATION.md#phase-4-live-comparison) for costs and caveats.
 
+## Phase 5 verification
+
+The `feat/multi-agent-review` branch builds on `feat/basic-rag`. It retains both original modes and adds three specialist nodes, reviewer-specific retrieval, provenance validation, conservative merging, partial reports and shared capacity reservations.
+
+- Committed the six synthetic cases and seven expected labels before inference in `199feb6`. Tested the graph against all six with local retrieval and a fake provider.
+- The live comparison used the original scheduling policy in `b3c814d`. During a provider failure a retry consumed capacity needed for an initial review. Commit `541c3ff` gives first attempts priority. Verified the change offline with competing failures and a three-attempt limit. No further live quota was spent on this correction.
+- The final local suite passed 83 tests including PostgreSQL integration. Ruff lint and formatting passed. Verified the locked environment and dependency compatibility.
+- The three modes used 30 provider attempts in total. Single-review RAG scored 0.933 F1 and specialists scored 0.500 under the [development rubric](EVALUATION.md#phase-5-specialist-comparison). No independent held-out benchmark has run.
+
 ## Pending
 
 - Review shared rate limits, model packaging and free hosting before deployment.
-- Build reviewers, advanced retrieval, verifier, revision comparison, frontend and held-out evaluation as described in the roadmap.
+- Build advanced retrieval, verifier, revision comparison, frontend and held-out evaluation as described in the roadmap.
 
 ## Next milestone
 
-Present the Phase 5 multi-agent plan and obtain approval before implementation.
+Present the Phase 6 advanced retrieval and evidence verification plan for approval before implementation.
 
 ## Evaluation status
 

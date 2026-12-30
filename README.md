@@ -1,6 +1,6 @@
 # ArchGuard — AI Architecture Audit Platform
 
-ArchGuard reviews web architecture proposals against business requirements. Compare the original single-model review with a retrieval-assisted review using OWASP, PostgreSQL and Kubernetes documentation. A citation identifies a retrieved passage. An engineer still needs to check that it supports the finding.
+ArchGuard reviews web architecture proposals against business requirements. Compare one reviewer, one reviewer with retrieval, and three specialist reviewers using OWASP, PostgreSQL and Kubernetes documentation. A citation identifies a retrieved passage. An engineer still needs to check that it supports the finding.
 
 ## Project scope
 
@@ -8,7 +8,6 @@ The MVP focuses on web applications, REST APIs and database-backed systems. A su
 
 ## Planned capabilities
 
-- LangGraph workflow with specialized architecture reviewers.
 - Hybrid retrieval, reranking, citation validation and revision comparison.
 - Reproducible evaluation of audit quality, retrieval quality, latency, token consumption and failure recovery.
 - Public portfolio demonstration with sample reports and bounded live audits.
@@ -93,6 +92,27 @@ uv run --locked pytest
 ```
 
 With live mode enabled, `uv run --locked python -m scripts.compare_audits` optionally sends three synthetic pairs to Groq. It spaces pairs by 61 seconds and consumes real quota. See [evaluation](docs/EVALUATION.md) for limits and results. To stop PostgreSQL while retaining data, run `docker compose --env-file .cache/db.env stop db` at the repository root.
+
+### Try the three reviewers
+
+Complete the local retrieval setup and enable live audits for the server process. In Swagger, submit a short synthetic proposal to `POST /api/v1/audits`.
+
+```json
+{
+  "mode": "multi_agent_rag",
+  "description": "The API logs raw customer passwords. Orders exist only in RAM and vanish on restart."
+}
+```
+
+| Mode | Retrieval | Normal generation requests |
+| --- | --- | ---: |
+| `single_llm` (default) | None | 1 |
+| `single_llm_rag` | Shared context | 1 |
+| `multi_agent_rag` | Separate query and source filters per reviewer | 3 |
+
+Check `status` before interpreting any HTTP 200 report. A `partial` report lists the omitted reviewers in its summary. Each entry in `reviewers` records its outcome, error code, elapsed time, usage and summary. Each finding lists its contributing reviewers. A failed review does not mean that area is safe. No usable reviews produces an HTTP error.
+
+The local application admits one audit at a time and reserves at most 30 provider attempts in a rolling day per process. A full six-case comparison can use the entire allowance. See [evaluation instructions and results](docs/EVALUATION.md#phase-5-specialist-comparison). No additional account is needed for LangGraph. Tracing is disabled.
 
 ### Quality checks
 

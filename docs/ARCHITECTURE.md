@@ -1,6 +1,6 @@
 # System architecture
 
-The API, health screen, single-LLM and dense retrieval baselines are implemented. The diagram also includes planned orchestration and semantic verification components.
+The API, health screen, single-LLM and dense retrieval baselines and specialist workflow are implemented. Semantic verification is planned.
 
 ## Component overview
 
@@ -28,11 +28,11 @@ flowchart TD
     SEC --> AGG
     SCALE --> AGG
     REL --> AGG
-    AGG --> VERIFY[Evidence verification]
+    AGG --> VERIFY[Citation provenance checks]
     VERIFY --> REPORT[Structured report]
 ```
 
-The backend is a modular monolith. The API handles transport and validation, audit services coordinate business logic, provider adapters isolate model APIs, and retrieval services manage evidence access. The frontend presents proposal forms, progress and reports.
+The backend is a modular monolith. The API handles transport and validation, audit services coordinate business logic, provider adapters isolate model APIs, and retrieval services manage evidence access. The frontend currently shows health only. Use Swagger for audits.
 
 ## Phase 2 foundation
 
@@ -64,7 +64,21 @@ The five nearest chunks compete for three evidence slots under a 900-token evide
 
 The model receives ephemeral IDs such as E1 and returns an array per finding. The server rejects duplicates and IDs outside that request's context. It resolves valid IDs to stored URLs, chunk IDs, source versions, hashes, headings and licenses. Empty lists produce `unverified`. The status `citation_validated` only confirms provenance. Without an approved semantic verifier, a plausible but unsupported claim can still pass. The model has no tools or database access.
 
-## Planned audit workflow
+## Phase 5 specialist workflow
+
+The audit service routes only `multi_agent_rag` to the compiled LangGraph graph. Three independent nodes start from the same proposal. A request-local runtime carries the provider, deadline and capacity controls. The graph state accumulates reviewer results through a list reducer. No checkpointer, conversation memory, remote tracing or supervisor generation call is used.
+
+The role definition supplies both the prompt and retrieval focus. Security searches OWASP. Scalability/database and reliability/cost use separate queries over PostgreSQL and Kubernetes. Each branch ranks five passages, tries to fit context into 1,200 estimated input tokens, then permits up to 1,600 if nothing fits. The shared embedding runtime is accessed serially per audit to avoid concurrent cold loads. At most two branches hold execution slots. Calls may overlap while awaiting Groq.
+
+Each reviewer can return up to two findings and two questions. Each observation and citation is checked against that branch's own proposal and included passages. The aggregator processes successful branches in configured role order and sorts by severity. It merges findings only when all review fields match after whitespace normalization, unions citations by chunk ID and retains contributor names. Distinct impacts, recommendations and disagreements stay visible. No extra model call rewrites the report.
+
+The shared 60-second deadline reserves up to half a second for branch cleanup and aggregation. Each branch handles expected retrieval, validation and provider failures independently. A provider cooldown prevents new dispatches. Already dispatched calls may finish. Zero successful branches raises a controlled error. A hard graph timeout returns 504. Native database or embedding work already running in a worker thread can finish after cancellation.
+
+All modes share process-local rolling request and token reservations. A synchronous reservation on the event loop charges estimated input and maximum completion before dispatch. Provider-reported totals replace this charge when known. Failed attempts without usage retain their reservation. One specialist workflow can use one shared transient retry, four calls maximum. Retry accounting reports unknown token totals if a failed attempt lacks usage. Retrieval time in the report sums per-role measurements. End-to-end service latency is elapsed wall time, including concurrent work only once.
+
+After a transient failure the reviewer releases its generation slot, waits at least 500 ms and waits for all first reviews to finish or be skipped. Only then can it compete for the retry. This protects initial coverage when capacity is tight. A slow peer can use up the remaining retry window.
+
+## Target audit workflow
 
 1. Validate input and capture incomplete requirements as unknowns. Enforce request and token budgets before reserving capacity for an audit.
 2. For the baseline, use one reviewer with or without retrieval. For the multi-review workflow, dispatch three reviews within provider quotas and a shared deadline.

@@ -42,6 +42,36 @@ Freeze evaluation fixtures, corpus snapshots, prompt versions, model IDs and inf
 
 Compare embeddings and rerankers by Recall@K, MRR, latency, resource consumption and deployment feasibility. Tune parameters with development data before running held-out experiments. Record unsuccessful experiments and performance costs as well as improvements.
 
+## Phase 5 specialist comparison
+
+On 2026-12-30 we compared the three workflows on Windows, Python 3.12, the Phase 4 corpus and MiniLM. [Cases](../backend/evaluation/workflow_cases.json) and [closed-label rules](../backend/evaluation/workflow_rubric.md) were committed before inference in `199feb6`. Each workflow received the same six synthetic proposals without the expected labels. The generation model was Groq Free `openai/gpt-oss-120b` at temperature 0.2 and low reasoning effort. The baseline and RAG prompts were baseline-v4 and rag-v1. The specialists used specialists-v1 with separate filtered retrieval and a 1,000-token completion cap per role. Single reviews retained their 2,500-token cap.
+
+The [live runner](../backend/evaluation/compare_workflows.py) writes private JSONL files under `backend/.cache/`. Reproduce only with a fresh allowance, an initialized index and explicit live opt-in. From `backend/` run `uv run --locked python -m evaluation.compare_workflows controls --remaining 12`, then wait at least 61 seconds after the last request before running `uv run --locked python -m evaluation.compare_workflows specialists --remaining 18`. The groups share a 30-attempt target. The runner refuses to overwrite existing files. After a cooldown, use `--resume` with the actual remaining allowance to skip cases with a recorded outbound attempt. Account for other activity separately. The first control pair was run during development before adding resume support. The final implementation is in `b3c814d`.
+
+For offline reproduction run `uv run --locked python -m evaluation.score_workflows` against the [reviewed observations](../backend/evaluation/results/workflows.json). Label numbers are one-based within a case. A repeated label contributes an unmatched prediction and a duplicate. An unlisted finding has a null label. Scoring is manual matching by the development assistant with deterministic arithmetic. No independent adjudication or statistical significance is claimed.
+
+### Phase 5 results
+
+| Mode | Complete | Matched / predicted | Precision | Recall | F1 | Median service ms | Known tokens (reports) | Calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Single LLM | 5/6 | 6/6 | 1.000 | 0.857 | 0.923 | 3,844 | 5,875 (5) | 6 |
+| Single LLM + RAG | 6/6 | 7/8 | 0.875 | 1.000 | 0.933 | 2,937.5 | 10,359 (6) | 6 |
+| Three specialists + RAG | 5/6 | 6/17 | 0.353 | 0.857 | 0.500 | 6,984 | 15,517 (5) | 18 |
+
+Seventeen specialist predictions included three repeated matches (index, volatile orders and overspending) and eight unmatched predictions. Five unmatched findings came from the control alone, including hypothetical growth beyond the CDN allowance. The budget case also elicited unsupported security and recovery assumptions. Counted duplicates here are repeated matches to expected issues. Unlabeled predictions may also overlap. No exact text merges occurred.
+
+The single RAG reviewer cited four passages across two of eight findings. Specialists cited six passages across six of seventeen findings. All emitted references resolved to supplied passages. Semantic accuracy was not scored. There were no partial live reports. Failed runs counted toward label misses and attempts. Latencies cover returned reports only. Token counts for failed calls were unavailable. Each mode ran once per case with varying provider latency. These observations support retaining the simpler option and testing abstention and semantic duplication before increasing orchestration complexity.
+
+### Phase 5 limitations
+
+The plain baseline's lookup request received Groq HTTP 400 and surfaced as 502. The cause was unconfirmed. Its unknown usage kept the conservative reservation, so the next RAG attempt returned a local 429 before dispatch. After the cooldown we ran that unattempted case once. The blocked request consumed no provider quota. The failed baseline contributes a missed label, and its unreported usage and service time are excluded from totals and latency statistics.
+
+The specialist lookup report flagged the same index twice. Both reviewers described slow full scans and recommended the same B-tree index. They used different impact and trade-off text, so the conservative merger kept both. The second prediction counts as a duplicate. The single-review RAG control raised a speculative free-tier overrun despite explicit usage within limits.
+
+In the live specialist failover case two reviewers experienced transient provider failures. A retry took the third reservation, the remaining reviewer was blocked by local capacity and no reviewer succeeded. The API returned 429 after three outbound attempts. This case counts as a miss with unknown usage. It motivated a change to retry scheduling after the live run. The recorded measurements describe the original scheduling policy.
+
+Offline failure injection covers one transient error followed by success and two simultaneous transient errors competing for one retry. One of these two workflows recovered fully and the other returned a partial report. This tiny controlled test checks policy behavior only. No provider reliability estimate follows from it. The later regression test in `541c3ff` confirms that three available attempts now reach three distinct roles before retries. This scheduling change was tested offline after using the full 30-attempt allowance.
+
 ## Phase 4 retrieval experiment
 
 Local Windows run on 2026-12-27 with Python 3.12, two ONNX CPU threads per session, PostgreSQL 17 and pgvector 0.8.1. Reproduce with implementation `a99637c` and the [setup steps](../README.md#set-up-local-retrieval). The [18 sources](../knowledge/sources.json) yielded 678 chunks, maximum 240 tokens, and 1,356 embeddings. The embedding and insertion stages took 40.93 s for BGE and 19.99 s for MiniLM. Repeating ingestion generated zero new vectors. Total relation size including indexes after the repeat was 3,891,200 bytes.
