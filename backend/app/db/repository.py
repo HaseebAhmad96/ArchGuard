@@ -56,7 +56,9 @@ def store_vectors(db: psycopg.Connection, model: str, rows: list[tuple[str, list
         )
 
 
-def search(db: psycopg.Connection, model: str, vector: list[float]) -> list[Passage]:
+def search(
+    db: psycopg.Connection, model: str, vector: list[float], sources: tuple[str, ...] = ()
+) -> list[Passage]:
     name, revision, _ = MODELS[model]
     with db.cursor(row_factory=dict_row) as cur:
         cur.execute(
@@ -65,7 +67,8 @@ def search(db: psycopg.Connection, model: str, vector: list[float]) -> list[Pass
             FROM archguard.embeddings e JOIN archguard.chunks c ON c.id=e.chunk_id
             JOIN archguard.documents d ON d.id=c.document_id
             WHERE e.model=%s AND e.revision=%s
+            AND (%s OR split_part(c.document_id,'-',1) = ANY(%s::text[]))
             ORDER BY e.embedding <=> %s::vector,c.id LIMIT 5""",
-            (name, revision, json.dumps(vector, allow_nan=False)),
+            (name, revision, not sources, list(sources), json.dumps(vector, allow_nan=False)),
         )
         return [Passage(**row) for row in cur.fetchall()]

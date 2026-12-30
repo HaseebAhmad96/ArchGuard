@@ -20,7 +20,9 @@ class GroqProvider:
         self.api_key = api_key
         self.model = model
 
-    async def generate(self, system: str, user: str, schema: dict) -> Completion:
+    async def generate(
+        self, system: str, user: str, schema: dict, *, max_tokens: int = MAX_COMPLETION_TOKENS
+    ) -> Completion:
         payload = {
             "model": self.model,
             "messages": [
@@ -31,7 +33,7 @@ class GroqProvider:
                 "type": "json_schema",
                 "json_schema": {"name": "architecture_review", "strict": True, "schema": schema},
             },
-            "max_completion_tokens": MAX_COMPLETION_TOKENS,
+            "max_completion_tokens": max_tokens,
             "reasoning_effort": "low",
             "include_reasoning": False,
             "temperature": 0.2,

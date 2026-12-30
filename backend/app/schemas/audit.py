@@ -3,6 +3,9 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from app.schemas.evidence import Citation
+from app.schemas.reviewer import ReviewerMetrics, Role
+
+Mode = Literal["single_llm", "single_llm_rag", "multi_agent_rag"]
 
 
 class StrictModel(BaseModel):
@@ -23,7 +26,7 @@ class ArchitectureRequirements(StrictModel):
 
 
 class ArchitectureProposal(StrictModel):
-    mode: Literal["single_llm", "single_llm_rag"] = "single_llm"
+    mode: Mode = "single_llm"
     description: str = Field(min_length=1, max_length=6000)
     requirements: ArchitectureRequirements | None = None
 
@@ -86,8 +89,9 @@ class ReferencedDraft(ReviewDraft):
 
 
 class Finding(ReviewFinding):
+    reviewers: list[Role] = Field(default_factory=list)
     evidence_status: Literal["unverified", "citation_validated"] = "unverified"
-    citations: list[Citation] = Field(default_factory=list, max_length=3)
+    citations: list[Citation] = Field(default_factory=list, max_length=9)
 
 
 class AuditRunMetrics(StrictModel):
@@ -105,7 +109,10 @@ class AuditRunMetrics(StrictModel):
 
 
 class AuditReport(StrictModel):
-    mode: Literal["single_llm", "single_llm_rag"] = "single_llm"
+    mode: Mode = "single_llm"
+    status: Literal["completed", "partial"] = "completed"
+    reviewers: list[ReviewerMetrics] = Field(default_factory=list)
+    duplicates_removed: int = 0
     summary: str
     findings: list[Finding]
     open_questions: list[str]

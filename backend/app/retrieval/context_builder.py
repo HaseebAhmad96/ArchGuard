@@ -15,9 +15,16 @@ def estimate(text: str) -> float:
     return ascii_bytes / 2.5 + len(text.encode()) - ascii_bytes
 
 
-def pack(user: str, hits: list[Passage]) -> tuple[str, dict[str, Passage]]:
+def pack(
+    user: str,
+    hits: list[Passage],
+    *,
+    system: str = PROMPT,
+    schema: dict = RAG_SCHEMA,
+    budget: int = MAX_INPUT_TOKENS,
+) -> tuple[str, dict[str, Passage]]:
     proposal = json.loads(user)
-    prefix = estimate(PROMPT + json.dumps(RAG_SCHEMA)) + 128
+    prefix = estimate(system + json.dumps(schema)) + 128
     included = {}
     records = []
     for hit in hits:
@@ -27,7 +34,7 @@ def pack(user: str, hits: list[Passage]) -> tuple[str, dict[str, Passage]]:
         ]
         evidence = json.dumps(candidate, ensure_ascii=False)
         body = json.dumps({"proposal": proposal, "evidence": candidate}, ensure_ascii=False)
-        if estimate(evidence) > MAX_EVIDENCE_TOKENS or prefix + estimate(body) > MAX_INPUT_TOKENS:
+        if estimate(evidence) > MAX_EVIDENCE_TOKENS or prefix + estimate(body) > budget:
             continue
         included[key] = hit
         records = candidate

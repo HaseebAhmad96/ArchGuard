@@ -27,4 +27,6 @@ class LLMProvider(Protocol):
     name: str
     model: str
 
-    async def generate(self, system: str, user: str, schema: dict) -> Completion: ...
+    async def generate(
+        self, system: str, user: str, schema: dict, *, max_tokens: int = 2500
+    ) -> Completion: ...

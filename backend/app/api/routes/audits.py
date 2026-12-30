@@ -28,7 +28,11 @@ async def audit(
     request: Request,
     provider: Annotated[LLMProvider | None, Depends(get_provider)],
 ) -> AuditReport:
-    """Review a non-sensitive proposal with Groq. Findings lack external verification."""
+    """Review a non-sensitive proposal with Groq.
+
+    Check status and reviewers for partial multi-agent coverage, even on HTTP 200.
+    Citation validation checks provenance only. Review recommendation support manually.
+    """
     if provider is None:
         raise AuditError(503, "live_audits_unavailable")
     return await run_audit(

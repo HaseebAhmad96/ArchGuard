@@ -1,9 +1,8 @@
 import asyncio
 import json
 import logging
+import math
 from time import monotonic
-
-from pydantic import ValidationError
 
 from app.core.rate_limits import AuditLimits
 from app.prompts.architecture_review import PROMPT_VERSION, SYSTEM_PROMPT
@@ -16,14 +15,13 @@ from app.schemas.audit import (
     ArchitectureProposal,
     AuditReport,
     AuditRunMetrics,
-    ReferencedDraft,
     ReviewDraft,
 )
+from app.services.validation import SEVERITIES, validate_review
 
 logger = logging.getLogger(__name__)
 REVIEW_SCHEMA = ReviewDraft.model_json_schema()
 AUDIT_TIMEOUT = 30
-SEVERITIES = ("critical", "high", "medium", "low")
 
 
 def build_input(proposal: ArchitectureProposal) -> str:
@@ -36,22 +34,16 @@ def build_input(proposal: ArchitectureProposal) -> str:
     return user
 
 
-def validate_review(content: str, description: str, rag: bool = False) -> ReviewDraft:
-    try:
-        draft = (ReferencedDraft if rag else ReviewDraft).model_validate_json(content)
-    except ValidationError:
-        raise AuditError(502, "invalid_provider_response") from None
-    if any(item.observation not in description for item in draft.findings):
-        raise AuditError(502, "ungrounded_observation")
-    return draft
-
-
 async def run_audit(
     proposal: ArchitectureProposal,
     provider: LLMProvider,
     limits: AuditLimits,
     model: str = "minilm",
 ) -> AuditReport:
+    if proposal.mode == "multi_agent_rag":
+        from app.workflows.audit_graph import run_graph
+
+        return await run_graph(proposal, provider, limits, model)
     started = monotonic()
     attempts = 0
     completion: Completion | None = None
@@ -69,10 +61,13 @@ async def run_audit(
                     hits, retrieval_ms = await asyncio.to_thread(retrieve, proposal, model)
                     user, passages = pack(user, hits)
                 for attempt in range(2):
-                    limits.reserve()
+                    reservation = limits.reserve(
+                        math.ceil(estimate(system + user + json.dumps(schema))) + 128 + 2500
+                    )
                     attempts += 1
                     try:
                         completion = await provider.generate(system, user, schema)
+                        reservation.settle(completion.input_tokens, completion.output_tokens)
                         break
                     except TransientError:
                         if attempt == 1:
