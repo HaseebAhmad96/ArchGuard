@@ -179,6 +179,21 @@ def test_retry_recovers_full_report(graph):
     assert result.reviewers[0].api_attempts == 2
 
 
+def test_first_attempts_have_priority_over_retries(graph):
+    fake, limits, run = graph
+    limits.daily_limit = 3
+    # Two simultaneous failures leave room for only one more outbound call.
+    fake.behavior = {
+        role: [TransientError(503, "provider_unavailable")]
+        for role in ("reliability_cost", "scalability_database")
+    }
+    report = run()
+    assert report.status == "partial"
+    assert len({role for role, _ in fake.calls}) == 3
+    assert report.reviewers[0].status == "completed"
+    assert report.metrics.api_attempts == 3
+
+
 def test_daily_limit_skips_queued_review(graph):
     fake, limits, run = graph
     limits.daily_limit = 2

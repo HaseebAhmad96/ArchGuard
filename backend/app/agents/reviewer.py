@@ -35,7 +35,7 @@ async def review(run: Run, role: Reviewer) -> ReviewResult:
     stats = ReviewerMetrics(role=role.role)
     result = ReviewResult(stats)
     try:
-        async with asyncio.timeout_at(run.deadline), run.slots:
+        async with asyncio.timeout_at(run.deadline):
             if run.budget.stopped:
                 raise run.budget.stopped
             # Serialize CPU work to avoid two concurrent cold model loads.
@@ -49,18 +49,22 @@ async def review(run: Run, role: Reviewer) -> ReviewResult:
             for attempt in range(2):
                 if asyncio.get_running_loop().time() >= run.deadline:
                     raise TimeoutError
-                reservation = run.budget.reserve(tokens, retry=bool(attempt))
-                stats.api_attempts += 1
-                stats.input_tokens = stats.output_tokens = None
                 try:
-                    completion = await run.provider.generate(
-                        role.prompt, message, RAG_SCHEMA, max_tokens=OUTPUT_CAP
-                    )
+                    async with run.slots:
+                        reservation = run.budget.reserve(tokens, retry=bool(attempt))
+                        stats.api_attempts += 1
+                        stats.input_tokens = stats.output_tokens = None
+                        completion = await run.provider.generate(
+                            role.prompt, message, RAG_SCHEMA, max_tokens=OUTPUT_CAP
+                        )
                     break
                 except TransientError:
                     if attempt or run.budget.retried:
                         raise
+                    # Give every role its first opportunity before spending spare capacity.
+                    run.finish_initial(role.role)
                     await asyncio.sleep(0.5)
+                    await run.initial_done.wait()
             reservation.settle(completion.input_tokens, completion.output_tokens)
             if stats.api_attempts == 1:
                 stats.input_tokens = completion.input_tokens
@@ -89,6 +93,7 @@ async def review(run: Run, role: Reviewer) -> ReviewResult:
         if error.code in ("provider_rate_limited", "provider_access_denied"):
             run.budget.stop(error)
     finally:
+        run.finish_initial(role.role)
         stats.latency_ms = round((monotonic() - started) * 1000)
     if stats.error and stats.api_attempts:
         stats.status = "failed"
