@@ -1,0 +1,60 @@
+[
+  {
+    "id": "sessions",
+    "description": "Our billing portal issues session cookies without the Secure flag. Clients can connect over plain HTTP.",
+    "requirements": {},
+    "expected": [
+      "Session disclosure over HTTP (missing Secure and HTTP transport are the same risk)"
+    ]
+  },
+  {
+    "id": "lookup",
+    "description": "Every customer lookup scans all 20 million PostgreSQL rows because customer_id has no index. Lookups take five seconds.",
+    "requirements": {
+      "performance_requirements": "Customer lookups must finish within 200 ms."
+    },
+    "expected": [
+      "Missing index causes slow full scans"
+    ]
+  },
+  {
+    "id": "failover",
+    "description": "The only API instance runs on one VM. A VM failure causes eight hours of downtime while we rebuild manually.",
+    "requirements": {
+      "availability_percent": 99.99
+    },
+    "expected": [
+      "Single instance and slow recovery threaten availability"
+    ]
+  },
+  {
+    "id": "combined",
+    "description": "The API logs raw customer passwords. Each product search scans every row and misses its latency target because the search column lacks an index. Orders exist only in RAM and vanish on restart.",
+    "requirements": {},
+    "expected": [
+      "Password exposure in logs",
+      "Unindexed full scans",
+      "Loss of volatile orders"
+    ]
+  },
+  {
+    "id": "budget",
+    "description": "Our student club publishes one static page for 25 members. Its dedicated server costs 80 USD per month and cannot be downsized.",
+    "requirements": {
+      "monthly_budget_usd": 5,
+      "expected_users": 25
+    },
+    "expected": [
+      "Hosting exceeds budget"
+    ]
+  },
+  {
+    "id": "control",
+    "description": "A public read-only course timetable is served by a static CDN within its free limits. Signed builds use versioned files, automated rollback and tested restoration from Git. There are no accounts or private records.",
+    "requirements": {
+      "expected_users": 40,
+      "monthly_budget_usd": 0
+    },
+    "expected": []
+  }
+]
