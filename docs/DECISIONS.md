@@ -68,6 +68,13 @@ The following official sources were reviewed during initial planning. Limits can
 
 Render is deferred unless card-free deployment is established and Vercel proves unsuitable. Do not activate paid plans or provide payment card information for any service.
 
+## Phase 6 decisions
+
+- Keep the baseline default and offer advanced retrieval explicitly. A small local BM25 index avoids another service. RRF combines ranks without calibrating two unrelated raw score scales. A larger corpus would warrant measuring index refresh cost and database-side lexical alternatives.
+- The public [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a) model card declares Apache 2.0. The pinned ONNX file (91,011,230 bytes) and tokenizer (711,396 bytes) downloaded anonymously from Hugging Face without a payment method. Verify both SHA-256 values on download. No hosted inference, account, new dependency or model redistribution. Hugging Face receives artifact requests only. The model is trained for search relevance and cannot establish technical truth.
+- The local reranker improved packed passage recall but increased memory and latency. Keep it optional pending deployment measurements. The -6 logit cutoff is model-specific and requires reevaluation with a new model or domain.
+- Shadow verification reuses the approved Groq Free model. Avoid automatic suppression because self-review can reproduce generation errors. The user explicitly approved the additional batched request. Keep raw runs private and publish scores for synthetic material only.
+
 ## Models and sources to evaluate
 
 - [BGE Small English v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5), MIT model license. A local embedding candidate; measure quality, CPU latency, RAM and bundle size.

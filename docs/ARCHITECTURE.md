@@ -1,6 +1,6 @@
 # System architecture
 
-The API, health screen, single-LLM and dense retrieval baselines and specialist workflow are implemented. Semantic verification is planned.
+The API, health screen, single-LLM and dense retrieval baselines and specialist workflow are implemented. Advanced modes offer hybrid retrieval and optional advisory verification.
 
 ## Component overview
 
@@ -19,6 +19,10 @@ flowchart TD
     SCALE --> RET
     REL --> RET
     RET --> PG[(PostgreSQL and pgvector)]
+    RET -. Advanced .-> LEX[Local BM25 index]
+    PG --> RRF[Rank fusion]
+    LEX --> RRF
+    RRF --> RANK[Local reranker and relevance threshold]
     BASE --> LLM[LLM provider abstraction]
     SEC --> LLM
     SCALE --> LLM
@@ -30,6 +34,8 @@ flowchart TD
     REL --> AGG
     AGG --> VERIFY[Citation provenance checks]
     VERIFY --> REPORT[Structured report]
+    VERIFY -. Advanced opt-in .-> SHADOW[Batch support check]
+    SHADOW --> REPORT
 ```
 
 The backend is a modular monolith. The API handles transport and validation, audit services coordinate business logic, provider adapters isolate model APIs, and retrieval services manage evidence access. The frontend currently shows health only. Use Swagger for audits.
@@ -78,13 +84,25 @@ All modes share process-local rolling request and token reservations. A synchron
 
 After a transient failure the reviewer releases its generation slot, waits at least 500 ms and waits for all first reviews to finish or be skipped. Only then can it compete for the retry. This protects initial coverage when capacity is tight. A slow peer can use up the remaining retry window.
 
+## Phase 6 advanced modes
+
+The original modes retain their prompts and dense retrieval behavior. The two new modes use the proposal and requirements as the query. They omit the specialist focus prefix to avoid retrieving generic guidance solely because a reviewer mentioned a topic. Specialist source allowlists still apply to both rankings. A single reviewer searches all sources. A missing dense index remains an operational failure.
+
+1. Search exact pgvector neighbors and the local BM25 index for ten candidates each. BM25 case-folds words, preserves underscores, uses unique query terms and scores headings plus content with k1 = 1.2 and b = 0.75. The index caches one corpus revision per process. Its change detector scans sorted chunk IDs, source hashes and versions. Run ingestion separately between service runs.
+2. Add reciprocal ranks with constant 60 and break ties by chunk ID. Run up to ten query-passage pairs sequentially on two ONNX CPU threads. The pair limit is 512 tokens, with query text shortened for reranking if it exceeds 256 tokens. The existing embedding limit still applies. Rank by raw logit and retain up to five above or equal to -6. Pack up to three passages within the existing prompt budget.
+3. If all scores fall below the cutoff, send an empty evidence array. Resolve only in-scope IDs. A passage that exceeds the prompt budget can still cause a 422. The multi-review workflow uses the existing graph with stricter instructions to avoid unsupported risks.
+4. Merge exact duplicates and union provenance. Advanced reviewers may also merge titles with cosine similarity at least 0.90 when observation, severity, category, recommendation, rationale, impact and trade-offs agree exactly. For the same severity and observation, flag remaining title/action similarities of at least 0.90/0.65 for human review. These exploratory cutoffs can miss paraphrases. Conflicting recommendations stay separate.
+5. When requested, batch at most six findings in report order. Use only previously resolved passages. One 25-second verification attempt has a 4,000 estimated input limit and 1,000 completion limit. This stage follows generation and can extend total service time. It shares the process's daily and rolling token/request limits. No additional retry. A missing citation forces unverified support. A failed or misaligned batch returns an unverified check with no judgments. When the report contains no findings, verification makes no call.
+
+The verifier uses the same model as generation. It distinguishes the design premise, technical support and action consistency. Provenance remains separate. Report metrics include verification, reviewer metrics exclude it. Optional calls may exhaust remaining capacity after a successful review. Live requests stay off by default.
+
 ## Target audit workflow
 
 1. Validate input and capture incomplete requirements as unknowns. Enforce request and token budgets before reserving capacity for an audit.
 2. For the baseline, use one reviewer with or without retrieval. For the multi-review workflow, dispatch three reviews within provider quotas and a shared deadline.
 3. Use structured model outputs and validate each finding. Record per-review status and usage, including failed attempts.
 4. Aggregate duplicates, prioritize severity using stated context and retain uncertainty or conflicting assessments.
-5. Verify all references against supplied evidence. Semantic support checks will be evaluated in a subsequent phase.
+5. Verify all references against supplied evidence. Advanced modes can request an advisory semantic check.
 6. Build a structured report with prioritized actions, citations, limitations and audit status. Return partial findings explicitly when permitted by the workflow.
 
 ### Reviewer responsibilities
@@ -95,13 +113,13 @@ Security covers authentication, authorization, trust boundaries and data protect
 
 Perform offline ingestion from a license-approved allowlist. Normalize content, split by document structure and record chunk IDs, source URLs, headings, versions and licenses. Store document chunks and embeddings in PostgreSQL with pgvector. Start with dense retrieval and compare against BM25 in the advanced retrieval phase.
 
-Hybrid retrieval retrieves independent semantic and lexical candidate sets, combines rankings with RRF and optionally reranks a bounded shortlist. Metadata filters constrain results to relevant source categories or technologies. PostgreSQL text ranking is not assumed to be BM25. A small-corpus BM25 implementation or suitable licensed extension will be evaluated before selection.
+Hybrid retrieval retrieves independent semantic and lexical candidate sets, combines rankings with RRF and optionally reranks a bounded shortlist. Metadata filters constrain results to relevant source categories or technologies. PostgreSQL text ranking is not assumed to be BM25. The current small corpus uses an in-process Python BM25 index.
 
 Embedding providers require consistent query and corpus models, dimensions and preprocessing. Switching models requires a separate compatible index or re-indexing. Model artifacts and runtime dependencies will be measured against local and hosted constraints.
 
 ## Data and contracts
 
-`ArchitectureProposal` accepts a description and optional `ArchitectureRequirements`. `AuditReport` contains a summary, prioritized `Finding` objects, open questions and `AuditRunMetrics`. Each finding includes category, severity, rationale, impact, recommendation, trade-offs and evidence status. The planned `EvidenceReference` will resolve stable chunk IDs to source metadata.
+`ArchitectureProposal` accepts a description and optional `ArchitectureRequirements`. `AuditReport` contains a summary, prioritized `Finding` objects, open questions and `AuditRunMetrics`. Each finding includes category, severity, rationale, impact, recommendation, trade-offs and evidence status. Each `Citation` resolves a stable chunk ID to server-owned source metadata.
 
 PostgreSQL stores the corpus and evaluation metadata as needed. Live proposals should be transient initially. Revision comparison may store revisions only after its persistence and privacy design is approved.
 

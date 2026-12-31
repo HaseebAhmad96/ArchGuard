@@ -42,6 +42,82 @@ Freeze evaluation fixtures, corpus snapshots, prompt versions, model IDs and inf
 
 Compare embeddings and rerankers by Recall@K, MRR, latency, resource consumption and deployment feasibility. Tune parameters with development data before running held-out experiments. Record unsuccessful experiments and performance costs as well as improvements.
 
+## Phase 6 advanced retrieval and evidence verification
+
+Windows, Python 3.12, PostgreSQL 17 and pgvector 0.8.1 on 2026-12-31. Same corpus and MiniLM as Phase 4. Commit `67f3802` froze [44 queries](../backend/evaluation/advanced_retrieval_cases.json) and [30 claim examples](../backend/evaluation/verification_cases.json) before inference. Commit `a67e6dc` contains the implementation used for the advanced audit run. All samples are development data. The earlier six workflow cases remain unchanged.
+
+### Passage retrieval
+
+Each of 36 positive queries targets one or more specific chunk IDs. The last eight characters uniquely identify chunks within this snapshot, checked before ranking. Targets are illustrative, so alternative useful passages may be missed by this metric. Eight negative queries test abstention separately. Use mean per-query recall and first relevant reciprocal rank within five. Packed recall uses the single-review prompt budget. Phase 4 source-level scores are not comparable.
+
+| Configuration | R@1 | R@3 | R@5 | MRR@5 | Packed | Warm median ms | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A dense | .361 | .653 | .750 | .567 | .583 | 12.44 | 221.2 |
+| B BM25 | .486 | .778 | .806 | .678 | .722 | 8.24 | 82.8 |
+| C fused | .417 | .750 | .861 | .662 | .736 | 17.86 | 220.8 |
+| D fused + reranker | .569 | .861 | .875 | .759 | .833 | 422.76 | 324.6 |
+| E fused + source filter | .417 | .750 | .875 | .662 | .736 | 14.59 | 221.0 |
+| F fused + filter + reranker | .569 | .861 | .875 | .759 | .833 | 384.29 | 325.0 |
+
+One fresh process per configuration, one query pass, two ONNX threads, reused DB connection. Median excludes the first query and measures ranking before context packing. First queries took 649.8, 167.23, 473.36, 983.85, 332.51 and 1377.48 ms respectively, including lazy initialization. Peak working set is for Python only. Each E/F filter uses the fixture's designated source family, an optimistic routing assumption. In the application the specialist determines the allowlist. Filtering added little here. BM25 alone beat fusion on first rank. Reranking helped packed recall at a substantial CPU and memory cost.
+
+All six returned material for 8/8 negatives before abstention. We used the highest integer logit cutoff in [-9, 4] giving zero tuning errors (-6, D and F). Every other query was reserved for a development check. Both splits were visible during analysis. On the check split both D and F retained 17/18 positive queries and abstained on 3/4 negatives (20/22 decisions correct). They missed the idle-core throttling question and accepted a PostgreSQL trademark question. Across all 36 positives packed recall after the gate was .819. This small calibration cannot guarantee relevance.
+
+From `backend/` use `uv run --locked python -m evaluation.evaluate_hybrid ABCDEF --read` to summarize the committed [result files](../backend/evaluation/results). To remeasure after retrieval setup and the reranker download use PowerShell below. New measurements go to ignored cache files.
+
+```powershell
+foreach ($variant in 'A','B','C','D','E','F') {
+    uv run --locked python -m evaluation.evaluate_hybrid $variant
+}
+```
+
+### Shadow verifier
+
+Groq Free `openai/gpt-oss-120b`, temperature 0.2, low reasoning, one 1,000-token completion per five claims. The [support rubric](../backend/evaluation/evidence_rubric.md) separates citation support from the applicability of the finding. [Recorded judgments](../backend/evaluation/results/verification.json) include the failed third batch. The initial run scored 25/30 claims with 25 correct. One separate retrial recovered the five unavailable claims. Across seven attempts, six successful batches used 9,652 known tokens and took a median 1,414.5 ms. The failed request had unknown usage.
+
+All 24 supplied-passage labels matched after recovery, including 12/12 unsupported or contradictory cases and no false rejection of six supported cases. Six absent passages were forced to unverified in code. These were highly regular five-item groups in a fixed label order around just six passages. This makes pattern matching possible. The grounding flag was false throughout the first group, even for the explicit bill amount. Other groups showed similar within-batch uniformity. The two booleans lack frozen independent labels. Avoid using these judgments to remove findings. Vary order and include more subtle cases before drawing conclusions.
+
+### Duplicate detection
+
+A retrospective offline replay of the returned Phase 5 specialist reports flagged the repeated index and volatile-order pairs for human review. The third repeated label concerned overspending and had conflicting severities. No automatic semantic merge was made. Thresholds were informed by these examples. Candidate reporting was added after launching the live comparison and is excluded from its performance claims.
+
+### Phase 6 audit comparison
+
+Use the [reviewed observations](../backend/evaluation/results/advanced.json) with the existing workflow rubric. Run `uv run --locked python -m evaluation.score_advanced` offline from `backend/`. It prints both sets of review scores on matching subsets and counts accurate citations using [manual labels](../backend/evaluation/evidence_rubric.md). Time and token figures include shadow verification when requested. No independent review or held-out assessment has occurred.
+
+With explicit process-only live opt-in, sufficient remaining daily quota, an initialized corpus, downloaded reranker and unused output filenames, run `uv run --locked python -m evaluation.evaluate_verification` then `uv run --locked python -m evaluation.compare_advanced`. These use real Groq Free capacity. The first runner permits six attempts and the second up to 24 including one optional connection retrial. Both write private JSONL in the ignored cache using exclusive creation. The process limits do not persist across restarts. Account for other traffic before running. Do not publish the raw files.
+
+The single reviewer used rag-v1 across six cases. It scored 6 matches in 7 predictions against 7 expected issues (precision, recall and F1 each .857). Five reports returned. The lookup case received HTTP 400 from Groq, surfaced as 502 with unknown provider usage. No root cause was confirmed. The control again raised a speculative CDN limit despite no retrieved evidence. Shadow verification labeled the premise grounded even though this prediction was outside the expected issues. These failures matter more than the easy fixture score.
+
+| Six-case configuration | Complete | F1 | Median ms | Known tokens | Requests |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Phase 5 plain | 5/6 | .923 | 3,844 | 5,875 | 6 |
+| Phase 5 basic RAG | 6/6 | .933 | 2,937.5 | 10,359 | 6 |
+| Advanced, generation stage | 5/6 | .857 | 3,500 | 8,316 | 6 |
+| Same reports including shadow check | 5/6 | .857 | 4,844 | 12,441 | 11 |
+
+Generation latency uses the service logs before verification. The five shadow calls used 4,125 tokens and preserved every finding. No extra generation was performed to estimate this overhead. The earlier controls were collected in another session. The cold first run, provider variation and one failed request limit conclusions.
+
+Basic single had 2/8 findings cited, 4/4 relevant citations and 1/2 fully backed recommendations. Advanced single had 3/7 findings cited, 3/4 relevant citations and 1/3 fully backed recommendations. Cookie transport and HSTS were supported. The Kubernetes disruption passage described machine failure without covering the suggested load balancing and failover. The index passage supported an index but lacked plan evaluation guidance. Shadow verification correctly flagged the failover gap but marked the indexing fix supported. Provenance alone missed both limitations.
+
+### Specialist run boundaries
+
+The advanced specialists used the sessions, lookup, combined and control cases with specialists-v2, source allowlists and no verifier. These conditions change the prompt and retrieval together. Compare the same four cases from Phase 5, with no attribution to individual changes.
+
+The first case (sessions) failed before returning a report. I changed the output schema during the comparison. The long-running process had imported the old schema, then lazily loaded a graph returning a new field. All three provider requests had succeeded. Logs showed 2,426 input tokens, 485 output tokens and 2,453 ms before validation. The failure is included as a miss with known token usage, excluded from returned-report latency. The raw runner exited before saving this case, so the reviewed row comes from the failure log. The runner now preloads the graph alongside the schema and records internal failures without private exception text. A simulated HTTP 500 regression test covers this behavior. Do not edit code during a run. A fresh interpreter with the matching schema and graph from `93d2360` ran only the remaining three cases with the nine remaining attempts. No replacement run for sessions was made.
+
+Lookup returned HTTP 200 but was partial. Two reviewers encountered transient failures and the remaining token budget blocked retries. The reliability reviewer found the missing index and inferred missing backups from silence. Its passage discussed ANALYZE but did not specify a B-tree. Usage for the two failed calls was unavailable. The surviving review consumed 1,280 tokens. Rows with incomplete aggregate usage are omitted from known report totals.
+
+| Four matched cases | Complete / partial / failed | Precision | Recall | F1 | Median report ms | Known tokens in rows with complete usage | Attempts |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phase 5 basic single | 4 / 0 / 0 | .833 | 1 | .909 | 2,937.5 | 7,071 | 4 |
+| Phase 5 basic specialists | 4 / 0 / 0 | .417 | 1 | .588 | 6,961 | 11,946 | 12 |
+| Phase 6 advanced specialists | 2 / 1 / 1 | .571 | .800 | .667 | 3,640 | 8,828 | 12 |
+
+Advanced specialists matched 4/5 labels in seven predictions. The control elicited two unsupported risks about credentials and capacity. Three of seven findings cited documentation. All three citations covered a material part of the fix. Only the index recommendation in the combined case was fully supported. The password guidance advised avoiding credential leakage through URLs and logs, without prescribing masking, hashing or the specific access controls. The matched Phase 5 specialist subset had 4/12 findings cited, 2/4 relevant citations and no fully supported recommendation. Results are sensitive to the missing report and incomplete review. Avoid inferring a latency or accuracy improvement from this comparison.
+
+The experiment used all 30 local attempts (seven fixture calls including recovery, eleven single-review calls including verification and twelve specialist attempts). Keep basic single RAG as the leading demo candidate. Compare stable versions on independent cases before changing defaults.
+
 ## Phase 5 specialist comparison
 
 On 2026-12-30 we compared the three workflows on Windows, Python 3.12, the Phase 4 corpus and MiniLM. [Cases](../backend/evaluation/workflow_cases.json) and [closed-label rules](../backend/evaluation/workflow_rubric.md) were committed before inference in `199feb6`. Each workflow received the same six synthetic proposals without the expected labels. The generation model was Groq Free `openai/gpt-oss-120b` at temperature 0.2 and low reasoning effort. The baseline and RAG prompts were baseline-v4 and rag-v1. The specialists used specialists-v1 with separate filtered retrieval and a 1,000-token completion cap per role. Single reviews retained their 2,500-token cap.

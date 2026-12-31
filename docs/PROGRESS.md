@@ -69,14 +69,24 @@ The `feat/multi-agent-review` branch builds on `feat/basic-rag`. It retains both
 - The final local suite passed 83 tests including PostgreSQL integration. Ruff lint and formatting passed. Verified the locked environment and dependency compatibility.
 - The three modes used 30 provider attempts in total. Single-review RAG scored 0.933 F1 and specialists scored 0.500 under the [development rubric](EVALUATION.md#phase-5-specialist-comparison). No independent held-out benchmark has run.
 
+## Phase 6 verification
+
+Branch `feat/advanced-rag-verification` builds on Phase 5. It adds local BM25, RRF, source filtering, ONNX reranking, abstention, duplicate review and opt-in batched verification. No new provider or secret. See the [measured trade-offs](EVALUATION.md#phase-6-advanced-retrieval-and-evidence-verification).
+
+- Froze 44 retrieval cases and 30 evidence labels before inference. Ran six local configurations. Reranking improved passage recall at substantial cost. Keep the baseline default and basic single-review RAG as the leading demo candidate.
+- Recorded a failed verifier request and successful retrial, provider rejection on lookup and a report assembly failure during the transition between schema revisions. Run comparisons from a stable checkout.
+- Verified 104 tests including PostgreSQL, Ruff lint and formatting, locked dependencies and installed package compatibility. GitHub Actions passed for the implementation and retrieval measurements at `93d2360`.
+
+The single advanced review scored .857 F1 across six cases. Specialist F1 was .667 on the four-case subset with one partial report and one failure. All 30 local attempts were used. Check remaining allowance before future live calls. Phase 7 has not started.
+
 ## Pending
 
 - Review shared rate limits, model packaging and free hosting before deployment.
-- Build advanced retrieval, verifier, revision comparison, frontend and held-out evaluation as described in the roadmap.
+- Build revision comparison, frontend and held-out evaluation as described in the roadmap.
 
 ## Next milestone
 
-Present the Phase 6 advanced retrieval and evidence verification plan for approval before implementation.
+Present the Phase 7 revision comparison plan for approval before implementation.
 
 ## Evaluation status
 

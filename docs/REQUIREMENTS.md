@@ -33,6 +33,13 @@ Develop a maintainable, original system that assists architecture decisions and 
 - Keep code maintainable, typed and testable. Use deterministic tests for critical paths, including provider failure, citation checks and quota enforcement.
 - Respect free-tier storage, CPU, memory, execution and request quotas. Test deployment compatibility before committing to a hosting or model choice.
 
+## Advanced evidence requirements
+
+- Preserve the original three audit modes. Advanced modes must combine both retrieval methods, respect source filters and distinguish abstention from a failed index.
+- Keep citations tied to supplied passages. Expose advisory judgments separately from provenance. Reject unknown citation IDs and prevent unsupported verifier output from dropping findings.
+- Preserve reviewer attribution and evidence on merges. Keep ambiguous matches available for inspection.
+- Measure the quality and operational impact of each configuration, including unanswered queries, failed calls and unavailable usage.
+
 ## Acceptance criteria for the MVP
 
 - A visitor can enter a valid proposal, get a report, and open citations for supported findings; invalid input produces actionable errors.

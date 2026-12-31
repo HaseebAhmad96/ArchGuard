@@ -8,7 +8,7 @@ The MVP focuses on web applications, REST APIs and database-backed systems. A su
 
 ## Planned capabilities
 
-- Hybrid retrieval, reranking, citation validation and revision comparison.
+- Architecture revision comparison.
 - Reproducible evaluation of audit quality, retrieval quality, latency, token consumption and failure recovery.
 - Public portfolio demonstration with sample reports and bounded live audits.
 
@@ -113,6 +113,26 @@ Complete the local retrieval setup and enable live audits for the server process
 Check `status` before interpreting any HTTP 200 report. A `partial` report lists the omitted reviewers in its summary. Each entry in `reviewers` records its outcome, error code, elapsed time, usage and summary. Each finding lists its contributing reviewers. A failed review does not mean that area is safe. No usable reviews produces an HTTP error.
 
 The local application admits one audit at a time and reserves at most 30 provider attempts in a rolling day per process. A full six-case comparison can use the entire allowance. See [evaluation instructions and results](docs/EVALUATION.md#phase-5-specialist-comparison). No additional account is needed for LangGraph. Tracing is disabled.
+
+### Advanced retrieval and shadow verification
+
+After local retrieval setup, run `uv run --locked python -m scripts.download_models --reranker` from `backend/`. This downloads the pinned Apache 2.0 [MS MARCO MiniLM cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) and tokenizer to the ignored cache. Keep the index offline during ingestion. Use MiniLM to reproduce our measurements.
+
+With process-only live opt-in, send this example to the same audit endpoint.
+
+```json
+{
+  "mode": "single_llm_advanced",
+  "shadow_verify": true,
+  "description": "Our billing portal issues session cookies without the Secure flag. Clients can connect over plain HTTP."
+}
+```
+
+Use `multi_agent_advanced` for three reviewers. Both advanced modes combine dense and keyword rankings, rerank locally and can return an empty evidence list. An `evidence_gap` means at least one completed review received no passages. Check citations per finding even when this is false. Long proposals remain subject to embedding and prompt limits.
+
+`shadow_verify` defaults to false. Enabling it in an advanced mode permits one extra Groq call containing the proposal, findings and cited text. Read `verification.judgments` by zero-based finding index. Check `grounded`, `support` and `consistent` separately. No finding is discarded on these judgments. Check `verification.status` and `error` if the verifier is unavailable. The report's aggregate metrics include the extra call. Each pair in `possible_duplicates` refers to zero-based finding positions for manual review.
+
+See [retrieval and verification measurements](docs/EVALUATION.md#phase-6-advanced-retrieval-and-evidence-verification) for offline scoring and resource costs. The default stays `single_llm` with live access disabled until explicitly enabled.
 
 ### Quality checks
 
