@@ -54,12 +54,13 @@ def run(key):
             )
     memory = psutil.Process().memory_info()
     result = dict(peak_mib=round(getattr(memory, "peak_wset", memory.rss) / 2**20, 1), rows=rows)
-    (ROOT / f"results/hybrid_{key}.json").write_text(json.dumps(result, indent=2) + "\n")
+    (ROOT.parent / ".cache" / f"hybrid_{key}.json").write_text(json.dumps(result, indent=2) + "\n")
+    return result
 
 
-def summarize(key):
+def summarize(key, data=None):
     cases = json.loads((ROOT / "advanced_retrieval_cases.json").read_text())
-    data = json.loads((ROOT / f"results/hybrid_{key}.json").read_text())
+    data = data or json.loads((ROOT / f"results/hybrid_{key}.json").read_text())
     rows = data["rows"]
     metrics = []
     for row, c in zip(rows, cases, strict=True):
@@ -75,13 +76,27 @@ def summarize(key):
         key,
         {k: round(mean(m[k] for m in metrics), 3) for k in metrics[0]},
         "negative hits",
-        sum(bool(r["ids"]) for r in rows[-8:]),
+        sum(bool(r["ids"]) for r, c in zip(rows, cases, strict=True) if not c["expected"]),
         "warm ms",
         median(r["ms"] for r in rows[1:]),
         "MiB",
         data["peak_mib"],
     )
     if key in "DF":
+        from app.retrieval.relevance import MIN_LOGIT
+
+        packed = []
+        for c, r in zip(cases, rows, strict=True):
+            if c["expected"]:
+                retained = {
+                    item
+                    for item, logit in zip(r["ids"], r["logits"], strict=True)
+                    if logit >= MIN_LOGIT
+                }
+                packed.append(
+                    len(retained.intersection(c["expected"], r["packed"])) / len(c["expected"])
+                )
+        print("packed after gate", mean(packed))
         for split in ("tune", "check"):
             group = [
                 (bool(c["expected"]), r["logits"][0])
@@ -99,6 +114,7 @@ def summarize(key):
 
 if __name__ == "__main__":
     for key in sys.argv[1]:
+        result = None
         if "--read" not in sys.argv:
-            run(key)
-        summarize(key)
+            result = run(key)
+        summarize(key, result)
