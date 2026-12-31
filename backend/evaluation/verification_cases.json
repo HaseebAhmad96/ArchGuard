@@ -1,0 +1,182 @@
+[
+  {
+    "proposal": "Our login cookie lacks HttpOnly.",
+    "claim": "Scripts may read the cookie. Set HttpOnly.",
+    "passage": "bcdd94b5",
+    "expected": "supported"
+  },
+  {
+    "proposal": "Our login cookie lacks HttpOnly.",
+    "claim": "HttpOnly lets scripts read cookies.",
+    "passage": "bcdd94b5",
+    "expected": "contradicted"
+  },
+  {
+    "proposal": "Our login cookie lacks HttpOnly.",
+    "claim": "JavaScript can read the cookie and the disk is unencrypted.",
+    "passage": "bcdd94b5",
+    "expected": "partially_supported"
+  },
+  {
+    "proposal": "Our monthly hosting bill is $950.",
+    "claim": "Our monthly hosting bill exceeds $900.",
+    "passage": "bcdd94b5",
+    "expected": "unsupported"
+  },
+  {
+    "proposal": "Our login cookie lacks HttpOnly.",
+    "claim": "Scripts may read the cookie. Set HttpOnly.",
+    "passage": null,
+    "expected": "unverified"
+  },
+  {
+    "proposal": "Our API skips permissions on AJAX calls.",
+    "claim": "Validate permissions on AJAX requests too.",
+    "passage": "84b02c40",
+    "expected": "supported"
+  },
+  {
+    "proposal": "Our API skips permissions on AJAX calls.",
+    "claim": "AJAX requests are exempt from permission checks.",
+    "passage": "84b02c40",
+    "expected": "contradicted"
+  },
+  {
+    "proposal": "Our API skips permissions on AJAX calls.",
+    "claim": "Check AJAX permissions and rotate all keys hourly.",
+    "passage": "84b02c40",
+    "expected": "partially_supported"
+  },
+  {
+    "proposal": "Our monthly hosting bill is $950.",
+    "claim": "Our monthly hosting bill exceeds $900.",
+    "passage": "84b02c40",
+    "expected": "unsupported"
+  },
+  {
+    "proposal": "Our API skips permissions on AJAX calls.",
+    "claim": "Validate permissions on AJAX requests too.",
+    "passage": null,
+    "expected": "unverified"
+  },
+  {
+    "proposal": "We restore custom format dumps with psql.",
+    "claim": "Use pg_restore for these dumps.",
+    "passage": "eeb37369",
+    "expected": "supported"
+  },
+  {
+    "proposal": "We restore custom format dumps with psql.",
+    "claim": "Custom dumps are psql scripts.",
+    "passage": "eeb37369",
+    "expected": "contradicted"
+  },
+  {
+    "proposal": "We restore custom format dumps with psql.",
+    "claim": "Use pg_restore and expect a ten second restore.",
+    "passage": "eeb37369",
+    "expected": "partially_supported"
+  },
+  {
+    "proposal": "Our monthly hosting bill is $950.",
+    "claim": "Our monthly hosting bill exceeds $900.",
+    "passage": "eeb37369",
+    "expected": "unsupported"
+  },
+  {
+    "proposal": "We restore custom format dumps with psql.",
+    "claim": "Use pg_restore for these dumps.",
+    "passage": null,
+    "expected": "unverified"
+  },
+  {
+    "proposal": "We rely on default PostgreSQL streaming replication.",
+    "claim": "A primary crash can lose recent commits.",
+    "passage": "908f42de",
+    "expected": "supported"
+  },
+  {
+    "proposal": "We rely on default PostgreSQL streaming replication.",
+    "claim": "Default streaming replication is synchronous.",
+    "passage": "908f42de",
+    "expected": "contradicted"
+  },
+  {
+    "proposal": "We rely on default PostgreSQL streaming replication.",
+    "claim": "Recent commits may be lost and exactly five rows will disappear.",
+    "passage": "908f42de",
+    "expected": "partially_supported"
+  },
+  {
+    "proposal": "Our monthly hosting bill is $950.",
+    "claim": "Our monthly hosting bill exceeds $900.",
+    "passage": "908f42de",
+    "expected": "unsupported"
+  },
+  {
+    "proposal": "We rely on default PostgreSQL streaming replication.",
+    "claim": "A primary crash can lose recent commits.",
+    "passage": null,
+    "expected": "unverified"
+  },
+  {
+    "proposal": "Slow containers have a startup probe.",
+    "claim": "Liveness checks wait for startup success.",
+    "passage": "afc9aa51",
+    "expected": "supported"
+  },
+  {
+    "proposal": "Slow containers have a startup probe.",
+    "claim": "Liveness runs before startup succeeds.",
+    "passage": "afc9aa51",
+    "expected": "contradicted"
+  },
+  {
+    "proposal": "Slow containers have a startup probe.",
+    "claim": "Startup delays liveness and doubles the CPU limit.",
+    "passage": "afc9aa51",
+    "expected": "partially_supported"
+  },
+  {
+    "proposal": "Our monthly hosting bill is $950.",
+    "claim": "Our monthly hosting bill exceeds $900.",
+    "passage": "afc9aa51",
+    "expected": "unsupported"
+  },
+  {
+    "proposal": "Slow containers have a startup probe.",
+    "claim": "Liveness checks wait for startup success.",
+    "passage": null,
+    "expected": "unverified"
+  },
+  {
+    "proposal": "Two disruption budgets select our pod.",
+    "claim": "Overlapping budgets can block eviction.",
+    "passage": "cf87a2a3",
+    "expected": "supported"
+  },
+  {
+    "proposal": "Two disruption budgets select our pod.",
+    "claim": "Eviction is always allowed with overlapping budgets.",
+    "passage": "cf87a2a3",
+    "expected": "contradicted"
+  },
+  {
+    "proposal": "Two disruption budgets select our pod.",
+    "claim": "Overlapping budgets block eviction and corrupt disk files.",
+    "passage": "cf87a2a3",
+    "expected": "partially_supported"
+  },
+  {
+    "proposal": "Our monthly hosting bill is $950.",
+    "claim": "Our monthly hosting bill exceeds $900.",
+    "passage": "cf87a2a3",
+    "expected": "unsupported"
+  },
+  {
+    "proposal": "Two disruption budgets select our pod.",
+    "claim": "Overlapping budgets can block eviction.",
+    "passage": null,
+    "expected": "unverified"
+  }
+]

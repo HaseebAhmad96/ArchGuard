@@ -1,0 +1,348 @@
+[
+  {
+    "query": "Which eviction policy lets a drain proceed despite broken pods?",
+    "source": "k8s",
+    "expected": [
+      "46e2b1f4"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Two PDB selectors overlap on a single replica. Why might eviction fail?",
+    "source": "k8s",
+    "expected": [
+      "cf87a2a3"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Stop routing requests to a live container while it loads configuration",
+    "source": "k8s",
+    "expected": [
+      "23cbb70b",
+      "31b14b8e"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Why is compute throttled even when the node has idle cores?",
+    "source": "k8s",
+    "expected": [
+      "92b401f5"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Distinguish traffic eligibility from deadlock recovery in Kubernetes",
+    "source": "k8s",
+    "expected": [
+      "31b14b8e",
+      "177ad59e"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Which probe can restart a hung process?",
+    "source": "k8s",
+    "expected": [
+      "177ad59e"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Prevent liveness checks until initialization finishes",
+    "source": "k8s",
+    "expected": [
+      "afc9aa51"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Can targetPort reference the name of a backend port?",
+    "source": "k8s",
+    "expected": [
+      "e17656d8"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Where does the default Service get its virtual IP?",
+    "source": "k8s",
+    "expected": [
+      "fb4ab360"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Let clients pick specific pod endpoints without a load balancer",
+    "source": "k8s",
+    "expected": [
+      "faf11165"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Does enabling MFA affect minimum password length?",
+    "source": "owasp",
+    "expected": [
+      "4ca51d94"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Are server permissions needed even for AJAX actions?",
+    "source": "owasp",
+    "expected": [
+      "84b02c40"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Should a JWT header decide the verification algorithm?",
+    "source": "owasp",
+    "expected": [
+      "dfbcf1e7"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Where should a browser avoid persisting refresh tokens?",
+    "source": "owasp",
+    "expected": [
+      "95d53f9b"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Restrict cookies on cross-site navigation",
+    "source": "owasp",
+    "expected": [
+      "a6a2bbf4"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Block JavaScript from reading the login cookie",
+    "source": "owasp",
+    "expected": [
+      "bcdd94b5"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Which CLI consumes a custom format database export?",
+    "source": "pg",
+    "expected": [
+      "eeb37369"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Preserve roles and tablespaces while exporting all databases",
+    "source": "pg",
+    "expected": [
+      "924b97d7",
+      "36dbf5a2"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "How does pg_dumpall invoke pg_dump?",
+    "source": "pg",
+    "expected": [
+      "36dbf5a2"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Which wal_level and archive_mode enable WAL archiving?",
+    "source": "pg",
+    "expected": [
+      "491ea239"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Can logical exports seed continuous recovery?",
+    "source": "pg",
+    "expected": [
+      "54525b68"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Why did writes get more expensive after adding indexes?",
+    "source": "pg",
+    "expected": [
+      "3ac38d96"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Keep connection slots available to superusers at saturation",
+    "source": "pg",
+    "expected": [
+      "9a8b7cdd"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "What privilege is used by non-superuser reserved connections?",
+    "source": "pg",
+    "expected": [
+      "cffc6e7f"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Use a replica to forward logs to downstream replicas",
+    "source": "pg",
+    "expected": [
+      "8ffa6cc1"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Reduce lag compared with shipping completed WAL files",
+    "source": "pg",
+    "expected": [
+      "ba0f85d5"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Can acknowledged transactions vanish after default streaming failover?",
+    "source": "pg",
+    "expected": [
+      "908f42de"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Prevent early WAL recycling before a standby receives segments",
+    "source": "pg",
+    "expected": [
+      "4d336ac4"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Protect a slow boot while still detecting later deadlocks",
+    "source": "k8s",
+    "expected": [
+      "afc9aa51",
+      "177ad59e"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Which flags limit script access and cross-site cookie transmission?",
+    "source": "owasp",
+    "expected": [
+      "bcdd94b5",
+      "a6a2bbf4"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Why replace pg_dump with WAL archiving and which settings enable it?",
+    "source": "pg",
+    "expected": [
+      "54525b68",
+      "491ea239"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Restore a custom pg_dump and identify missing cluster objects",
+    "source": "pg",
+    "expected": [
+      "eeb37369",
+      "924b97d7"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "Replace localStorage session keys with cookies inaccessible to scripts",
+    "source": "owasp",
+    "expected": [
+      "95d53f9b",
+      "bcdd94b5"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "How does cascading work and is default replication synchronous?",
+    "source": "pg",
+    "expected": [
+      "908f42de",
+      "8ffa6cc1"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "PDB overlap and unhealthy pods are blocking a node drain",
+    "source": "k8s",
+    "expected": [
+      "cf87a2a3",
+      "46e2b1f4"
+    ],
+    "split": "tune"
+  },
+  {
+    "query": "Do unused indexes still impose maintenance work?",
+    "source": "pg",
+    "expected": [
+      "3ac38d96"
+    ],
+    "split": "check"
+  },
+  {
+    "query": "PostgreSQL managed storage price per GB in Lahore",
+    "source": "pg",
+    "expected": [],
+    "split": "tune"
+  },
+  {
+    "query": "Kubernetes certification exam registration fee",
+    "source": "k8s",
+    "expected": [],
+    "split": "check"
+  },
+  {
+    "query": "Which brand of USB token has the cheapest shipping?",
+    "source": "owasp",
+    "expected": [],
+    "split": "tune"
+  },
+  {
+    "query": "PostgreSQL operator trademark registration process",
+    "source": "pg",
+    "expected": [],
+    "split": "check"
+  },
+  {
+    "query": "What is the price of an Azure GPU in Japan?",
+    "source": "k8s",
+    "expected": [],
+    "split": "tune"
+  },
+  {
+    "query": "Calculate my insurance deductible",
+    "source": "owasp",
+    "expected": [],
+    "split": "check"
+  },
+  {
+    "query": "How to make sourdough starter",
+    "source": "pg",
+    "expected": [],
+    "split": "tune"
+  },
+  {
+    "query": "Predict next quarter container shipping freight rates",
+    "source": "k8s",
+    "expected": [],
+    "split": "check"
+  }
+]
