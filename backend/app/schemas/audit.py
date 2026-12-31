@@ -124,6 +124,7 @@ class AuditReport(StrictModel):
     status: Literal["completed", "partial"] = "completed"
     reviewers: list[ReviewerMetrics] = Field(default_factory=list)
     duplicates_removed: int = 0
+    possible_duplicates: list[tuple[int, int]] = Field(default_factory=list)
     summary: str
     findings: list[Finding]
     open_questions: list[str]

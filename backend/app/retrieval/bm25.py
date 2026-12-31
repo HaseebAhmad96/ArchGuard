@@ -6,7 +6,7 @@ from functools import lru_cache
 from app.schemas.evidence import Passage
 
 
-def terms(text):
+def terms(text: str) -> list[str]:
     return re.findall(r"\w+", text.casefold())
 
 
@@ -39,7 +39,8 @@ class BM25:
 
 
 @lru_cache(maxsize=1)
-def index(revision: str):
+def index(revision: str) -> BM25:
+    """The revision is the cache key. Ingestion runs offline between audits."""
     from app.db.repository import corpus
 
     return BM25(corpus())

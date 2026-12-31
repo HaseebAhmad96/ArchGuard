@@ -10,7 +10,9 @@ def merge(target: Finding, other: Finding) -> None:
         target.evidence_status = "citation_validated"
 
 
-def deduplicate(items: list[Finding], model: str) -> list[Finding]:
+def deduplicate(
+    items: list[Finding], model: str, candidates: list[tuple[int, int]] | None = None
+) -> list[Finding]:
     from app.retrieval.embeddings import get_encoder
 
     kept = []
@@ -41,4 +43,18 @@ def deduplicate(items: list[Finding], model: str) -> list[Finding]:
                     continue
         else:
             kept.append(item)
+    if candidates is not None:
+        # Index the final report. Keep all wording and provenance for human review.
+        for j, right in enumerate(kept):
+            for i, left in enumerate(kept[:j]):
+                if left.observation != right.observation or left.severity != right.severity:
+                    continue
+                try:
+                    if (
+                        similarity(left.title, right.title) >= 0.90
+                        and similarity(left.recommendation, right.recommendation) >= 0.65
+                    ):
+                        candidates.append((i, j))
+                except (ValueError, RuntimeError, OSError):
+                    continue
     return kept

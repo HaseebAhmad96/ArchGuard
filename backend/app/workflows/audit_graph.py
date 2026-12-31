@@ -77,12 +77,13 @@ async def run_graph(
     findings, removed = aggregate(complete)
     if evidence is not None:
         evidence.update(run.evidence)
+    candidates = []
     if proposal.advanced:
         from app.services.deduplication import deduplicate
 
         count = len(findings)
         with limits.slot():
-            findings = await asyncio.to_thread(deduplicate, findings, model)
+            findings = await asyncio.to_thread(deduplicate, findings, model, candidates)
         removed += count - len(findings)
     questions = list(dict.fromkeys(q for result in complete for q in result.questions))
     missing = [s.role for s in reviewers if s.status != "completed"]
@@ -116,6 +117,7 @@ async def run_graph(
         summary=summary,
         findings=findings,
         duplicates_removed=removed,
+        possible_duplicates=candidates,
         open_questions=questions,
         metrics=metrics,
     )

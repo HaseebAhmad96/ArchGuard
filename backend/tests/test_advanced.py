@@ -39,11 +39,40 @@ def test_exact_terms_sources_and_empty():
     assert not index.search("archive") and not BM25([]).search("query")
 
 
+def test_filter_applies_to_both_rankings(monkeypatch):
+    from app.retrieval import hybrid
+
+    def dense(db, model, vector, sources, *, limit):
+        assert sources == ("pg",) and limit == 10
+        return [hit("dense")]
+
+    monkeypatch.setattr(hybrid, "get_encoder", lambda _: SimpleNamespace(encode=lambda *a, **k: []))
+    monkeypatch.setattr(hybrid, "search", dense)
+    monkeypatch.setattr(hybrid, "revision", lambda _: "1")
+    monkeypatch.setattr(hybrid, "index", lambda _: BM25([hit("lexical"), hit("other", "owasp")]))
+    ranked = hybrid.rank(None, "backup", "minilm", ("pg",))
+    assert [p.chunk_id for _, p in ranked] == ["dense", "lexical"]
+    monkeypatch.setattr(hybrid, "search", lambda *a, **k: [])
+    with pytest.raises(AuditError, match="empty_index"):
+        hybrid.rank(None, "backup", "minilm")
+
+
 def test_rrf_stable_unique_and_limited():
     a, b, c = hit("a"), hit("b"), hit("c")
     assert fuse([a, b], [b, c]) == [b, a, c]
     assert fuse([b, a], [a, b], limit=1) == [a]
     assert fuse([a, b, b]) == [a, b]
+
+
+def test_flag_ambiguous_duplicates(draft, monkeypatch):
+    encoder = SimpleNamespace(encode=lambda text: [1, 0])
+    monkeypatch.setattr(embeddings, "get_encoder", lambda _: encoder)
+    a = Finding(**draft["findings"][0])
+    b = a.model_copy(update=dict(impact="Different wording", category="database"))
+    c = b.model_copy(update=dict(severity="low"))
+    flags = []
+    assert deduplicate([a, b, c], "minilm", flags) == [a, b, c]
+    assert flags == [(0, 1)]
 
 
 def test_gate():

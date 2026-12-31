@@ -93,6 +93,29 @@ def graph(proposal):
     return fake, limits, run
 
 
+def test_advanced_graph_shadow(graph, proposal, draft):
+    provider, limits, _ = graph
+    draft["findings"][0].update(category="database", evidence_ids=["E1"])
+    provider.behavior = {"scalability_database": [draft], "reliability_cost": [draft]}
+    generate = provider.generate
+
+    async def dispatch(system, user, schema, *, max_tokens):
+        if "judgments" not in str(schema):
+            return await generate(system, user, schema, max_tokens=max_tokens)
+        entries = json.loads(user)
+        assert len(entries) == 1 and entries[0]["passages"] == ["Advice", "Advice"]
+        judgment = dict(index=0, grounded=True, support="unsupported", consistent=True)
+        return Completion(json.dumps({"judgments": [judgment]}), 100, 50)
+
+    provider.generate = dispatch
+    body = ArchitectureProposal(**proposal, mode="multi_agent_advanced", shadow_verify=True)
+    report = asyncio.run(run_audit(body, provider, limits))
+    assert report.metrics.api_attempts == len(limits.attempts) == 4
+    assert report.metrics.input_tokens == 700
+    assert report.verification.judgments[0].support == "unsupported"
+    assert len(report.findings) == 1 and len(report.findings[0].reviewers) == 2
+
+
 def test_http_graph(monkeypatch, graph, proposal):
     provider, limits, _ = graph
     monkeypatch.setitem(app.dependency_overrides, get_provider, lambda: provider)
