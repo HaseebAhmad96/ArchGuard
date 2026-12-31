@@ -32,6 +32,10 @@ def prepare(run: Run, role: Reviewer, hits: list[Passage]) -> tuple[str, dict[st
 
 async def review(run: Run, role: Reviewer) -> ReviewResult:
     started = monotonic()
+    if run.proposal.advanced:
+        from dataclasses import replace
+
+        role = replace(role, strict=True)
     stats = ReviewerMetrics(role=role.role)
     result = ReviewResult(stats)
     try:
@@ -80,6 +84,7 @@ async def review(run: Run, role: Reviewer) -> ReviewResult:
             for finding in findings:
                 finding.reviewers = [role.role]
             result.findings = findings
+            run.evidence.update({p.chunk_id: p.content for p in passages.values()})
             result.questions = draft.open_questions
             stats.status = "completed"
             stats.summary = draft.summary

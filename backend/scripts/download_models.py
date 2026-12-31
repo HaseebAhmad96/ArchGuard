@@ -1,19 +1,21 @@
 import hashlib
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 
-from app.retrieval.models import MODELS, ROOT
+from app.retrieval.models import MODELS, RANKER, ROOT
 
 
 def download(model):
-    name, revision, checksum = MODELS[model]
+    name, revision, checksum = RANKER if model == "reranker" else MODELS[model]
     folder = ROOT / revision
     folder.mkdir(parents=True, exist_ok=True)
     for filename in ["tokenizer.json", "onnx/model.onnx"]:
         if filename == "tokenizer.json":
             expected = {
+                "reranker": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
                 "bge": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
                 "minilm": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
             }[model]
@@ -50,4 +52,4 @@ def download(model):
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(2) as pool:
-        list(pool.map(download, MODELS))
+        list(pool.map(download, ["reranker"] if "--reranker" in sys.argv else MODELS))

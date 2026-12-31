@@ -26,6 +26,7 @@ class Run:
     model: str
     budget: WorkflowBudget
     deadline: float
+    evidence: dict[str, str] = field(default_factory=dict)
     slots: asyncio.Semaphore = field(default_factory=lambda: asyncio.Semaphore(2))
     retrieval_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     pending: set[str] = field(default_factory=lambda: {role.role for role in REVIEWERS})

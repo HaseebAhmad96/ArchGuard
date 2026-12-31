@@ -57,7 +57,12 @@ def store_vectors(db: psycopg.Connection, model: str, rows: list[tuple[str, list
 
 
 def search(
-    db: psycopg.Connection, model: str, vector: list[float], sources: tuple[str, ...] = ()
+    db: psycopg.Connection,
+    model: str,
+    vector: list[float],
+    sources: tuple[str, ...] = (),
+    *,
+    limit: int = 5,
 ) -> list[Passage]:
     name, revision, _ = MODELS[model]
     with db.cursor(row_factory=dict_row) as cur:
@@ -68,7 +73,28 @@ def search(
             JOIN archguard.documents d ON d.id=c.document_id
             WHERE e.model=%s AND e.revision=%s
             AND (%s OR split_part(c.document_id,'-',1) = ANY(%s::text[]))
-            ORDER BY e.embedding <=> %s::vector,c.id LIMIT 5""",
-            (name, revision, not sources, list(sources), json.dumps(vector, allow_nan=False)),
+            ORDER BY e.embedding <=> %s::vector,c.id LIMIT %s""",
+            (
+                name,
+                revision,
+                not sources,
+                list(sources),
+                json.dumps(vector, allow_nan=False),
+                limit,
+            ),
         )
+        return [Passage(**row) for row in cur.fetchall()]
+
+
+def revision(db):
+    return db.execute("""SELECT md5(string_agg(c.id || d.sha256 || d.version, ',' ORDER BY c.id))
+        FROM archguard.chunks c JOIN archguard.documents d ON d.id=c.document_id""").fetchone()[0]
+
+
+def corpus() -> list[Passage]:
+    with connect() as db, db.cursor(row_factory=dict_row) as cur:
+        cur.execute("""SELECT c.id AS chunk_id,c.document_id,c.heading,c.content,
+            d.url,d.title,d.license,d.version,d.sha256
+            FROM archguard.chunks c JOIN archguard.documents d ON d.id=c.document_id
+            ORDER BY c.id""")
         return [Passage(**row) for row in cur.fetchall()]

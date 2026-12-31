@@ -4,8 +4,11 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_vali
 
 from app.schemas.evidence import Citation
 from app.schemas.reviewer import ReviewerMetrics, Role
+from app.schemas.verification import Shadow
 
-Mode = Literal["single_llm", "single_llm_rag", "multi_agent_rag"]
+Mode = Literal[
+    "single_llm", "single_llm_rag", "multi_agent_rag", "single_llm_advanced", "multi_agent_advanced"
+]
 
 
 class StrictModel(BaseModel):
@@ -26,6 +29,12 @@ class ArchitectureRequirements(StrictModel):
 
 
 class ArchitectureProposal(StrictModel):
+    shadow_verify: bool = Field(default=False, exclude=True)
+
+    @property
+    def advanced(self) -> bool:
+        return self.mode in ("single_llm_advanced", "multi_agent_advanced")
+
     mode: Mode = "single_llm"
     description: str = Field(min_length=1, max_length=6000)
     requirements: ArchitectureRequirements | None = None
@@ -109,6 +118,8 @@ class AuditRunMetrics(StrictModel):
 
 
 class AuditReport(StrictModel):
+    verification: Shadow | None = None
+    evidence_gap: bool = False
     mode: Mode = "single_llm"
     status: Literal["completed", "partial"] = "completed"
     reviewers: list[ReviewerMetrics] = Field(default_factory=list)

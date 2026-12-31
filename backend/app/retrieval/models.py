@@ -1,6 +1,11 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / ".cache"
+RANKER = (
+    "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a",
+)
 MODELS = {
     "bge": (
         "BAAI/bge-small-en-v1.5",

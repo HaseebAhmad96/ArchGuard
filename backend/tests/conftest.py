@@ -41,7 +41,7 @@ class FakeProvider:
         self.calls = []
         self.outcomes = [Completion(json.dumps(draft), 100, 75)]
 
-    async def generate(self, system, user, schema):
+    async def generate(self, system, user, schema, *, max_tokens=2500):
         self.calls.append((system, user, schema))
         result = self.outcomes.pop(0)
         if isinstance(result, Exception):

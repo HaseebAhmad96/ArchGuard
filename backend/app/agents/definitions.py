@@ -11,6 +11,7 @@ class Reviewer:
     categories: tuple[str, ...]
     focus: str
     sources: tuple[str, ...]
+    strict: bool = False
 
     @property
     def prompt(self) -> str:
@@ -22,7 +23,13 @@ Copy observation verbatim from proposal.description without added quotes.
 Use only evidence_ids that directly support the fix, otherwise []. No URLs or scores.
 Respect budget and scale. Explain impact, severity and trade-offs briefly.
 Critical means imminent severe loss, high major harm, medium contained harm, low minor.
-Avoid invented numbers. Keep each field to one short sentence."""
+Avoid invented numbers. Keep each field to one short sentence.""" + (
+            """
+Return zero findings when requirements are met. No hypothetical growth, failure modes
+without stated impact or missing controls inferred from silence. Ask instead."""
+            if self.strict
+            else ""
+        )
 
 
 REVIEWERS = (

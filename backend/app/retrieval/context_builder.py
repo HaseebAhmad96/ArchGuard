@@ -25,6 +25,11 @@ def pack(
 ) -> tuple[str, dict[str, Passage]]:
     proposal = json.loads(user)
     prefix = estimate(system + json.dumps(schema)) + 128
+    if not hits:
+        message = json.dumps({"proposal": proposal, "evidence": []}, ensure_ascii=False)
+        if prefix + estimate(message) > budget:
+            raise AuditError(422, "evidence_budget_exceeded")
+        return message, {}
     included = {}
     records = []
     for hit in hits:

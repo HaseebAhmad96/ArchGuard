@@ -39,7 +39,11 @@ GRAPH = build_graph()
 
 
 async def run_graph(
-    proposal: ArchitectureProposal, provider: LLMProvider, limits: AuditLimits, model: str
+    proposal: ArchitectureProposal,
+    provider: LLMProvider,
+    limits: AuditLimits,
+    model: str,
+    evidence: dict[str, str] | None = None,
 ) -> AuditReport:
     started = monotonic()
     deadline = asyncio.get_running_loop().time() + DEADLINE
@@ -71,6 +75,15 @@ async def run_graph(
             retry_after=failure.retry_after,
         )
     findings, removed = aggregate(complete)
+    if evidence is not None:
+        evidence.update(run.evidence)
+    if proposal.advanced:
+        from app.services.deduplication import deduplicate
+
+        count = len(findings)
+        with limits.slot():
+            findings = await asyncio.to_thread(deduplicate, findings, model)
+        removed += count - len(findings)
     questions = list(dict.fromkeys(q for result in complete for q in result.questions))
     missing = [s.role for s in reviewers if s.status != "completed"]
     summary = f"{len(complete)} of {len(results)} reviews completed. {len(findings)} findings."
@@ -84,7 +97,7 @@ async def run_graph(
     metrics = AuditRunMetrics(
         provider=provider.name,
         model=provider.model,
-        prompt_version=VERSION,
+        prompt_version="specialists-v2" if proposal.advanced else VERSION,
         embedding_model=model,
         retrieval_ms=total("retrieval_ms"),
         retrieved_count=total("retrieved_count"),
@@ -97,6 +110,7 @@ async def run_graph(
     logger.info("multi_agent metrics=%s", metrics.model_dump_json())
     return AuditReport(
         mode=proposal.mode,
+        evidence_gap=any(not r.metrics.included_count for r in complete),
         status="partial" if missing else "completed",
         reviewers=reviewers,
         summary=summary,

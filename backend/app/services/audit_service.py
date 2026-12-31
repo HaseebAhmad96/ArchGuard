@@ -40,15 +40,53 @@ async def run_audit(
     limits: AuditLimits,
     model: str = "minilm",
 ) -> AuditReport:
-    if proposal.mode == "multi_agent_rag":
+    if proposal.shadow_verify and not proposal.advanced:
+        raise AuditError(422, "verification_requires_advanced")
+    started = monotonic()
+    evidence = {}
+    if proposal.mode in ("multi_agent_rag", "multi_agent_advanced"):
         from app.workflows.audit_graph import run_graph
 
-        return await run_graph(proposal, provider, limits, model)
+        report = await run_graph(proposal, provider, limits, model, evidence)
+    else:
+        report = await run_single(proposal, provider, limits, model, evidence)
+    if proposal.shadow_verify:
+        from app.verification.verifier import verify
+
+        entries = [
+            dict(
+                proposal=proposal.model_dump(exclude={"mode"}, exclude_none=True),
+                observation=f.observation,
+                claim=f.title + " " + f.impact,
+                recommendation=f.recommendation,
+                passages=[evidence[c.chunk_id] for c in f.citations],
+            )
+            for f in report.findings
+        ]
+        with limits.slot():
+            shadow = await verify(entries, provider, limits)
+        report.verification = shadow
+        report.metrics.latency_ms = round((monotonic() - started) * 1000)
+        report.metrics.api_attempts += shadow.attempts
+        if shadow.attempts:
+            for field in ("input_tokens", "output_tokens"):
+                values = [getattr(obj, field) for obj in (report.metrics, shadow)]
+                setattr(report.metrics, field, None if None in values else sum(values))
+    return report
+
+
+async def run_single(
+    proposal: ArchitectureProposal,
+    provider: LLMProvider,
+    limits: AuditLimits,
+    model: str,
+    evidence: dict[str, str],
+) -> AuditReport:
     started = monotonic()
     attempts = 0
     completion: Completion | None = None
     outcome = "cancelled"
-    rag = proposal.mode == "single_llm_rag"
+    rag = proposal.mode != "single_llm"
     system, schema = (PROMPT, RAG_SCHEMA) if rag else (SYSTEM_PROMPT, REVIEW_SCHEMA)
     passages = {}
     hits = []
@@ -60,6 +98,7 @@ async def run_audit(
                 if rag:
                     hits, retrieval_ms = await asyncio.to_thread(retrieve, proposal, model)
                     user, passages = pack(user, hits)
+                    evidence.update({p.chunk_id: p.content for p in passages.values()})
                 for attempt in range(2):
                     reservation = limits.reserve(
                         math.ceil(estimate(system + user + json.dumps(schema))) + 128 + 2500
@@ -106,6 +145,7 @@ async def run_audit(
     ordered = sorted(findings, key=lambda finding: SEVERITIES.index(finding.severity))
     return AuditReport(
         mode=proposal.mode,
+        evidence_gap=rag and not passages,
         summary=draft.summary,
         findings=ordered,
         open_questions=draft.open_questions,

@@ -19,10 +19,19 @@ def retrieve(
         from app.db.repository import connect, search
         from app.retrieval.embeddings import get_encoder
 
+        if proposal.advanced:
+            from app.retrieval.hybrid import rank
+            from app.retrieval.relevance import select
+
+            with connect() as db:
+                ranked = rank(db, query_text(proposal), model, sources, rescore=True)
+            return select(ranked), round((perf_counter() - started) * 1000)
         encoder = get_encoder(model)
         vector = encoder.encode((focus + " " + query_text(proposal)).strip(), query=True)
         with connect() as db:
             hits = search(db, model, vector, sources)
+    except AuditError:
+        raise
     except ValueError as error:
         if str(error) == "embedding_input_too_long":
             raise AuditError(422, "retrieval_query_too_long") from None

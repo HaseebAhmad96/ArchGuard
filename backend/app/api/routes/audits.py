@@ -31,7 +31,8 @@ async def audit(
     """Review a non-sensitive proposal with Groq.
 
     Check status and reviewers for partial multi-agent coverage, even on HTTP 200.
-    Citation validation checks provenance only. Review recommendation support manually.
+    Advanced modes optionally accept shadow_verify for one advisory verification batch.
+    Check evidence_gap and verification status before relying on citations.
     """
     if provider is None:
         raise AuditError(503, "live_audits_unavailable")
