@@ -4,6 +4,7 @@ import asyncio
 import json
 import time
 from datetime import UTC, datetime
+from importlib import import_module
 from pathlib import Path
 
 import httpx
@@ -15,6 +16,8 @@ from evaluation.compare_workflows import CASES
 
 
 async def main():
+    # Load the graph alongside the report schema before the first provider call.
+    import_module("app.workflows.audit_graph")
     limits = app.state.audit_limits
     history = Path(".cache/verification.jsonl")
     batches = [json.loads(line) for line in history.read_text().splitlines()]
@@ -27,7 +30,10 @@ async def main():
     cases = json.loads(CASES.read_text())
     async with (
         app.router.lifespan_context(app),
-        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
+        httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
+            base_url="http://test",
+        ) as client,
     ):
         if not app.state.provider:
             raise SystemExit("Live opt-in required")
@@ -77,11 +83,13 @@ async def main():
                         http=response.status_code,
                         utc=datetime.now(UTC).isoformat(),
                         attempts=len(limits.attempts) - before,
-                        report=response.json(),
+                        report=response.json()
+                        if response.status_code != 500
+                        else {"detail": "internal_error"},
                     )
                     print(json.dumps(row), file=stream, flush=True)
                     print(case["id"], mode, row["http"], row["attempts"], flush=True)
-                    if row["http"] in (429, 503):
+                    if row["http"] in (429, 500, 503):
                         return
 
 
