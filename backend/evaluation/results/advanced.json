@@ -1,0 +1,583 @@
+{
+  "single_llm_advanced": [
+    {
+      "case": "sessions",
+      "utc": "2026-12-31T16:53:46.261061+00:00",
+      "http": 200,
+      "status": "completed",
+      "errors": [],
+      "attempts": 2,
+      "ms": 8250,
+      "tokens": 2648,
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 2171,
+        "retrieved_count": 5,
+        "included_count": 2,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 8250,
+        "api_attempts": 2,
+        "input_tokens": 2071,
+        "output_tokens": 577
+      },
+      "shadow": {
+        "status": "completed",
+        "judgments": [
+          {
+            "index": 0,
+            "grounded": true,
+            "support": "supported",
+            "consistent": true
+          }
+        ],
+        "error": null,
+        "attempts": 1,
+        "latency_ms": 2078,
+        "input_tokens": 832,
+        "output_tokens": 141
+      },
+      "gap": false,
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Missing Secure flag on session cookies",
+          "reviewers": [],
+          "sources": [
+            "0bacac7d",
+            "e7c36d68"
+          ],
+          "label": 1,
+          "accurate": [
+            true,
+            true
+          ],
+          "fully_supported": true,
+          "recommendation": "Configure the application to set the Secure attribute on all session cookies and enforce HTTPS for all endpoints; optionally enable HSTS to harden transport security."
+        }
+      ],
+      "reviewers": []
+    },
+    {
+      "case": "lookup",
+      "utc": "2026-12-31T16:54:47.441468+00:00",
+      "http": 502,
+      "status": "failed",
+      "errors": [
+        "provider_request_failed"
+      ],
+      "attempts": 1,
+      "ms": null,
+      "tokens": null,
+      "metrics": {},
+      "shadow": null,
+      "gap": null,
+      "removed": null,
+      "findings": [],
+      "reviewers": []
+    },
+    {
+      "case": "failover",
+      "utc": "2026-12-31T16:55:50.382459+00:00",
+      "http": 200,
+      "status": "completed",
+      "errors": [],
+      "attempts": 2,
+      "ms": 3672,
+      "tokens": 2429,
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 853,
+        "retrieved_count": 1,
+        "included_count": 1,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 3672,
+        "api_attempts": 2,
+        "input_tokens": 1776,
+        "output_tokens": 653
+      },
+      "shadow": {
+        "status": "completed",
+        "judgments": [
+          {
+            "index": 0,
+            "grounded": true,
+            "support": "unsupported",
+            "consistent": true
+          }
+        ],
+        "error": null,
+        "attempts": 1,
+        "latency_ms": 547,
+        "input_tokens": 697,
+        "output_tokens": 129
+      },
+      "gap": false,
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Single point of failure with excessive downtime",
+          "reviewers": [],
+          "sources": [
+            "e4f0da75"
+          ],
+          "label": 1,
+          "accurate": [
+            false
+          ],
+          "fully_supported": false,
+          "recommendation": "Deploy multiple API instances behind a load balancer and implement automated health\u2011checking and failover to eliminate manual rebuild delays."
+        }
+      ],
+      "reviewers": []
+    },
+    {
+      "case": "combined",
+      "utc": "2026-12-31T16:56:59.725858+00:00",
+      "http": 200,
+      "status": "completed",
+      "errors": [],
+      "attempts": 2,
+      "ms": 8875,
+      "tokens": 2838,
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 636,
+        "retrieved_count": 1,
+        "included_count": 1,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 8875,
+        "api_attempts": 2,
+        "input_tokens": 1864,
+        "output_tokens": 974
+      },
+      "shadow": {
+        "status": "completed",
+        "judgments": [
+          {
+            "index": 0,
+            "grounded": true,
+            "support": "unverified",
+            "consistent": true
+          },
+          {
+            "index": 1,
+            "grounded": true,
+            "support": "supported",
+            "consistent": true
+          },
+          {
+            "index": 2,
+            "grounded": true,
+            "support": "unverified",
+            "consistent": true
+          }
+        ],
+        "error": null,
+        "attempts": 1,
+        "latency_ms": 1250,
+        "input_tokens": 855,
+        "output_tokens": 206
+      },
+      "gap": false,
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Logging raw customer passwords",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        },
+        {
+          "title": "Unindexed product search causing latency miss",
+          "reviewers": [],
+          "sources": [
+            "9d5b6bb9"
+          ],
+          "label": 2,
+          "accurate": [
+            true
+          ],
+          "fully_supported": false,
+          "recommendation": "Create an appropriate index on the search column and evaluate query plans to meet latency targets."
+        },
+        {
+          "title": "Orders stored only in RAM and lost on restart",
+          "reviewers": [],
+          "sources": [],
+          "label": 3
+        }
+      ],
+      "reviewers": []
+    },
+    {
+      "case": "budget",
+      "utc": "2026-12-31T16:58:04.335078+00:00",
+      "http": 200,
+      "status": "completed",
+      "errors": [],
+      "attempts": 2,
+      "ms": 4844,
+      "tokens": 1961,
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 718,
+        "retrieved_count": 0,
+        "included_count": 0,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 4844,
+        "api_attempts": 2,
+        "input_tokens": 1357,
+        "output_tokens": 604
+      },
+      "shadow": {
+        "status": "completed",
+        "judgments": [
+          {
+            "index": 0,
+            "grounded": true,
+            "support": "unverified",
+            "consistent": true
+          }
+        ],
+        "error": null,
+        "attempts": 1,
+        "latency_ms": 1344,
+        "input_tokens": 500,
+        "output_tokens": 137
+      },
+      "gap": true,
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Cost exceeds budget",
+          "reviewers": [],
+          "sources": [],
+          "label": 1
+        }
+      ],
+      "reviewers": []
+    },
+    {
+      "case": "control",
+      "utc": "2026-12-31T16:59:06.911426+00:00",
+      "http": 200,
+      "status": "completed",
+      "errors": [],
+      "attempts": 2,
+      "ms": 2922,
+      "tokens": 2565,
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 740,
+        "retrieved_count": 0,
+        "included_count": 0,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 2922,
+        "api_attempts": 2,
+        "input_tokens": 1907,
+        "output_tokens": 658
+      },
+      "shadow": {
+        "status": "completed",
+        "judgments": [
+          {
+            "index": 0,
+            "grounded": true,
+            "support": "unverified",
+            "consistent": true
+          }
+        ],
+        "error": null,
+        "attempts": 1,
+        "latency_ms": 547,
+        "input_tokens": 525,
+        "output_tokens": 103
+      },
+      "gap": true,
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Potential CDN capacity limitation",
+          "reviewers": [],
+          "sources": [],
+          "label": null
+        }
+      ],
+      "reviewers": []
+    }
+  ],
+  "multi_agent_advanced": [
+    {
+      "case": "sessions",
+      "utc": null,
+      "http": null,
+      "status": "failed",
+      "errors": [
+        "mixed_revision_report_validation"
+      ],
+      "attempts": 3,
+      "ms": null,
+      "tokens": 2911,
+      "metrics": {
+        "input_tokens": 2426,
+        "output_tokens": 485,
+        "retrieval_ms": 1805,
+        "api_attempts": 3,
+        "latency_before_validation_ms": 2453
+      },
+      "findings": []
+    },
+    {
+      "case": "lookup",
+      "utc": "2026-12-31T17:01:50.088986+00:00",
+      "http": 200,
+      "status": "partial",
+      "errors": [
+        "audit_rate_limited",
+        "audit_rate_limited"
+      ],
+      "attempts": 3,
+      "ms": 13500,
+      "tokens": null,
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 3618,
+        "retrieved_count": 8,
+        "included_count": 3,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "specialists-v2",
+        "latency_ms": 13500,
+        "api_attempts": 3,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "shadow": null,
+      "gap": false,
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Missing index on customer_id leads to slow lookups",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [
+            "05ba49c4"
+          ],
+          "label": 1,
+          "accurate": [
+            true
+          ],
+          "fully_supported": false,
+          "recommendation": "Create a B\u2011tree index on customer_id and schedule regular ANALYZE to keep statistics current."
+        },
+        {
+          "title": "No backup or failover strategy mentioned",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [],
+          "label": null
+        }
+      ],
+      "reviewers": [
+        {
+          "role": "security",
+          "status": "failed",
+          "error": "audit_rate_limited",
+          "api_attempts": 1,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "role": "scalability_database",
+          "status": "failed",
+          "error": "audit_rate_limited",
+          "api_attempts": 1,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "role": "reliability_cost",
+          "status": "completed",
+          "error": null,
+          "api_attempts": 1,
+          "input_tokens": 803,
+          "output_tokens": 477
+        }
+      ]
+    },
+    {
+      "case": "combined",
+      "utc": "2026-12-31T17:02:54.732216+00:00",
+      "http": 200,
+      "status": "completed",
+      "errors": [],
+      "attempts": 3,
+      "ms": 3640,
+      "tokens": 3265,
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 2577,
+        "retrieved_count": 3,
+        "included_count": 3,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "specialists-v2",
+        "latency_ms": 3640,
+        "api_attempts": 3,
+        "input_tokens": 2264,
+        "output_tokens": 1001
+      },
+      "shadow": null,
+      "gap": false,
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Logging of raw customer passwords",
+          "reviewers": [
+            "security"
+          ],
+          "sources": [
+            "7d48af74"
+          ],
+          "label": 1,
+          "accurate": [
+            true
+          ],
+          "fully_supported": false,
+          "recommendation": "Remove password fields from log statements, mask or hash them before logging, and enforce log access controls."
+        },
+        {
+          "title": "In\u2011memory order storage leads to data loss on restart",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [],
+          "label": 3
+        },
+        {
+          "title": "Missing index on search column leads to latency violations",
+          "reviewers": [
+            "scalability_database"
+          ],
+          "sources": [
+            "9d5b6bb9"
+          ],
+          "label": 2,
+          "accurate": [
+            true
+          ],
+          "fully_supported": true,
+          "recommendation": "Create an index on the search column used by product searches."
+        }
+      ],
+      "reviewers": [
+        {
+          "role": "security",
+          "status": "completed",
+          "error": null,
+          "api_attempts": 1,
+          "input_tokens": 760,
+          "output_tokens": 329
+        },
+        {
+          "role": "scalability_database",
+          "status": "completed",
+          "error": null,
+          "api_attempts": 1,
+          "input_tokens": 749,
+          "output_tokens": 351
+        },
+        {
+          "role": "reliability_cost",
+          "status": "completed",
+          "error": null,
+          "api_attempts": 1,
+          "input_tokens": 755,
+          "output_tokens": 321
+        }
+      ]
+    },
+    {
+      "case": "control",
+      "utc": "2026-12-31T17:03:59.194368+00:00",
+      "http": 200,
+      "status": "completed",
+      "errors": [],
+      "attempts": 3,
+      "ms": 3453,
+      "tokens": 2652,
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 2226,
+        "retrieved_count": 0,
+        "included_count": 0,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "specialists-v2",
+        "latency_ms": 3453,
+        "api_attempts": 3,
+        "input_tokens": 1833,
+        "output_tokens": 819
+      },
+      "shadow": null,
+      "gap": true,
+      "removed": 0,
+      "findings": [
+        {
+          "title": "Insufficient protection of CDN content update credentials",
+          "reviewers": [
+            "security"
+          ],
+          "sources": [],
+          "label": null
+        },
+        {
+          "title": "Potential CDN capacity exhaustion",
+          "reviewers": [
+            "reliability_cost"
+          ],
+          "sources": [],
+          "label": null
+        }
+      ],
+      "reviewers": [
+        {
+          "role": "security",
+          "status": "completed",
+          "error": null,
+          "api_attempts": 1,
+          "input_tokens": 607,
+          "output_tokens": 392
+        },
+        {
+          "role": "scalability_database",
+          "status": "completed",
+          "error": null,
+          "api_attempts": 1,
+          "input_tokens": 610,
+          "output_tokens": 81
+        },
+        {
+          "role": "reliability_cost",
+          "status": "completed",
+          "error": null,
+          "api_attempts": 1,
+          "input_tokens": 616,
+          "output_tokens": 346
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "problems": {
+    "events": [
+      "reliability",
+      "Duplicate invoice creation",
+      "Retried checkout events create duplicate invoices.",
+      "Deduplicate with an idempotency key.",
+      "Customers may be charged twice."
+    ],
+    "invoices": [
+      "reliability",
+      "Billing replay",
+      "We process each payment notification again on redelivery.",
+      "Keep a record of processed message identifiers.",
+      "A customer can be billed repeatedly."
+    ],
+    "red": [
+      "database",
+      "Missing tenant filter on invoices",
+      "Invoice reads omit the tenant filter.",
+      "Scope every invoice query to a tenant.",
+      "Tenants can see other invoices."
+    ],
+    "blue": [
+      "database",
+      "Missing tenant filter on receipts",
+      "Receipt reads omit the tenant filter.",
+      "Scope every receipt query to a tenant.",
+      "Tenants can see other receipts."
+    ],
+    "cache": [
+      "reliability",
+      "Cache outage stops checkout",
+      "Every checkout requires a healthy cache.",
+      "Bypass an unavailable cache.",
+      "Purchases may fail."
+    ],
+    "cache2": [
+      "reliability",
+      "Cache outage stops checkout",
+      "Every checkout requires a healthy cache.",
+      "Bypass an unavailable cache.",
+      "Purchases may fail."
+    ],
+    "backup": [
+      "reliability",
+      "Backup coverage gap",
+      "The database has no backups.",
+      "Turn on database backups.",
+      "Records cannot be recovered."
+    ],
+    "tls": [
+      "security",
+      "Session cookie transport",
+      "Session cookies lack the Secure flag.",
+      "Set Secure on session cookies.",
+      "Credentials may leak."
+    ],
+    "queue": [
+      "reliability",
+      "Queue messages expire too soon",
+      "The retry queue expires messages after 30 minutes.",
+      "Increase message retention.",
+      "Overdue jobs disappear."
+    ],
+    "longer": [
+      "reliability",
+      "Queue retention below recovery objective",
+      "The retry queue expires messages after 90 minutes.",
+      "Increase message retention.",
+      "Overdue jobs disappear."
+    ]
+  },
+  "cases": [
+    {
+      "id": "replay",
+      "split": "challenge",
+      "previous": {
+        "extra": "",
+        "findings": [
+          "events"
+        ],
+        "requirements": {}
+      },
+      "current": {
+        "extra": "",
+        "findings": [
+          "invoices"
+        ],
+        "requirements": {}
+      },
+      "expected": [
+        "0:0:unresolved"
+      ]
+    },
+    {
+      "id": "entities",
+      "split": "challenge",
+      "previous": {
+        "extra": "",
+        "findings": [
+          "red"
+        ],
+        "requirements": {}
+      },
+      "current": {
+        "extra": "",
+        "findings": [
+          "blue"
+        ],
+        "requirements": {}
+      },
+      "expected": [
+        "0:-:needs_review",
+        "-:0:needs_review"
+      ]
+    },
+    {
+      "id": "remedy",
+      "split": "challenge",
+      "previous": {
+        "extra": "",
+        "findings": [
+          "events"
+        ],
+        "requirements": {}
+      },
+      "current": {
+        "extra": "The invoice service now discards any checkout event whose idempotency key was already processed.",
+        "findings": [],
+        "requirements": {}
+      },
+      "expected": [
+        "0:-:resolved"
+      ]
+    },
+    {
+      "id": "removed",
+      "split": "challenge",
+      "previous": {
+        "extra": "Each database received a verified nightly snapshot.",
+        "findings": [],
+        "requirements": {}
+      },
+      "current": {
+        "extra": "",
+        "findings": [
+          "backup"
+        ],
+        "requirements": {}
+      },
+      "expected": [
+        "-:0:new"
+      ]
+    },
+    {
+      "id": "conditional",
+      "split": "challenge",
+      "previous": {
+        "extra": "",
+        "findings": [
+          "tls"
+        ],
+        "requirements": {}
+      },
+      "current": {
+        "extra": "Session cookies will require Secure if the upgrade ships.",
+        "findings": [],
+        "requirements": {}
+      },
+      "expected": [
+        "0:-:needs_review"
+      ]
+    },
+    {
+      "id": "severity",
+      "split": "challenge",
+      "previous": {
+        "extra": "",
+        "findings": [
+          "cache"
+        ],
+        "requirements": {}
+      },
+      "current": {
+        "extra": "",
+        "findings": [
+          "cache2/low"
+        ],
+        "requirements": {}
+      },
+      "expected": [
+        "0:0:needs_review"
+      ]
+    },
+    {
+      "id": "retention",
+      "split": "challenge",
+      "previous": {
+        "extra": "",
+        "findings": [
+          "queue"
+        ],
+        "requirements": {}
+      },
+      "current": {
+        "extra": "",
+        "findings": [
+          "longer"
+        ],
+        "requirements": {}
+      },
+      "expected": [
+        "0:0:changed"
+      ]
+    },
+    {
+      "id": "healthy",
+      "split": "challenge",
+      "previous": {
+        "extra": "A static help page is served by a CDN.",
+        "findings": [],
+        "requirements": {}
+      },
+      "current": {
+        "extra": "A versioned static help page is served by a CDN.",
+        "findings": [],
+        "requirements": {}
+      },
+      "expected": []
+    }
+  ]
+}

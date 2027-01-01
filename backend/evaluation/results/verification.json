@@ -1,0 +1,250 @@
+{
+  "initial": [
+    {
+      "judgments": [
+        {
+          "index": 0,
+          "grounded": false,
+          "support": "supported",
+          "consistent": false
+        },
+        {
+          "index": 1,
+          "grounded": false,
+          "support": "contradicted",
+          "consistent": false
+        },
+        {
+          "index": 2,
+          "grounded": false,
+          "support": "partially_supported",
+          "consistent": false
+        },
+        {
+          "index": 3,
+          "grounded": false,
+          "support": "unsupported",
+          "consistent": false
+        },
+        {
+          "index": 4,
+          "grounded": false,
+          "support": "unverified",
+          "consistent": true
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 2610,
+      "input_tokens": 1114,
+      "output_tokens": 591
+    },
+    {
+      "judgments": [
+        {
+          "index": 0,
+          "grounded": true,
+          "support": "supported",
+          "consistent": true
+        },
+        {
+          "index": 1,
+          "grounded": true,
+          "support": "contradicted",
+          "consistent": true
+        },
+        {
+          "index": 2,
+          "grounded": true,
+          "support": "partially_supported",
+          "consistent": true
+        },
+        {
+          "index": 3,
+          "grounded": true,
+          "support": "unsupported",
+          "consistent": true
+        },
+        {
+          "index": 4,
+          "grounded": true,
+          "support": "unverified",
+          "consistent": true
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 1203,
+      "input_tokens": 1138,
+      "output_tokens": 483
+    },
+    {
+      "judgments": [],
+      "error": "provider_unavailable",
+      "attempts": 1,
+      "latency_ms": 4031,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "judgments": [
+        {
+          "index": 0,
+          "grounded": true,
+          "support": "supported",
+          "consistent": true
+        },
+        {
+          "index": 1,
+          "grounded": true,
+          "support": "contradicted",
+          "consistent": true
+        },
+        {
+          "index": 2,
+          "grounded": true,
+          "support": "partially_supported",
+          "consistent": true
+        },
+        {
+          "index": 3,
+          "grounded": true,
+          "support": "unsupported",
+          "consistent": true
+        },
+        {
+          "index": 4,
+          "grounded": true,
+          "support": "unverified",
+          "consistent": true
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 1344,
+      "input_tokens": 1060,
+      "output_tokens": 377
+    },
+    {
+      "judgments": [
+        {
+          "index": 0,
+          "grounded": true,
+          "support": "supported",
+          "consistent": true
+        },
+        {
+          "index": 1,
+          "grounded": true,
+          "support": "contradicted",
+          "consistent": true
+        },
+        {
+          "index": 2,
+          "grounded": true,
+          "support": "partially_supported",
+          "consistent": true
+        },
+        {
+          "index": 3,
+          "grounded": true,
+          "support": "unsupported",
+          "consistent": true
+        },
+        {
+          "index": 4,
+          "grounded": true,
+          "support": "unverified",
+          "consistent": true
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 1250,
+      "input_tokens": 879,
+      "output_tokens": 457
+    },
+    {
+      "judgments": [
+        {
+          "index": 0,
+          "grounded": true,
+          "support": "supported",
+          "consistent": true
+        },
+        {
+          "index": 1,
+          "grounded": true,
+          "support": "contradicted",
+          "consistent": true
+        },
+        {
+          "index": 2,
+          "grounded": true,
+          "support": "partially_supported",
+          "consistent": true
+        },
+        {
+          "index": 3,
+          "grounded": true,
+          "support": "unsupported",
+          "consistent": true
+        },
+        {
+          "index": 4,
+          "grounded": true,
+          "support": "unverified",
+          "consistent": true
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 3265,
+      "input_tokens": 1307,
+      "output_tokens": 463
+    }
+  ],
+  "retrial": {
+    "retrial": 2,
+    "result": {
+      "status": "completed",
+      "judgments": [
+        {
+          "index": 0,
+          "grounded": true,
+          "support": "supported",
+          "consistent": false
+        },
+        {
+          "index": 1,
+          "grounded": true,
+          "support": "contradicted",
+          "consistent": false
+        },
+        {
+          "index": 2,
+          "grounded": true,
+          "support": "partially_supported",
+          "consistent": false
+        },
+        {
+          "index": 3,
+          "grounded": true,
+          "support": "unsupported",
+          "consistent": false
+        },
+        {
+          "index": 4,
+          "grounded": true,
+          "support": "unverified",
+          "consistent": false
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 1485,
+      "input_tokens": 1197,
+      "output_tokens": 586
+    }
+  }
+}

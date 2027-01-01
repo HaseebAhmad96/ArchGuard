@@ -23,7 +23,10 @@ jobs:
           version: '0.12.19'
           enable-cache: false
       - run: uv sync --locked
+      - run: uv run --locked python -m scripts.setup_db
       - run: uv run --locked pytest
+        env:
+          TEST_POSTGRES: "1"
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
   frontend:

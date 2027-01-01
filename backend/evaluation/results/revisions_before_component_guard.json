@@ -1,0 +1,922 @@
+{
+  "exact": {
+    "threshold": 0.6,
+    "rows": [
+      {
+        "id": "password",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 1.897
+      },
+      {
+        "id": "backups",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.808
+      },
+      {
+        "id": "index",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.61
+      },
+      {
+        "id": "tls",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.692
+      },
+      {
+        "id": "rephrased",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.199
+      },
+      {
+        "id": "recategorized",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.198
+      },
+      {
+        "id": "same",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 0.536
+      },
+      {
+        "id": "rename",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.373
+      },
+      {
+        "id": "lost-backups",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.117
+      },
+      {
+        "id": "lost-index",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.455
+      },
+      {
+        "id": "lost-cookie",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.11
+      },
+      {
+        "id": "lost-orders",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.343
+      },
+      {
+        "id": "mitigation",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.14
+      },
+      {
+        "id": "budget",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 0.181
+      },
+      {
+        "id": "stricter",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 0.172
+      },
+      {
+        "id": "users",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.149
+      },
+      {
+        "id": "silent",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.103
+      },
+      {
+        "id": "negated",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.12
+      },
+      {
+        "id": "partial",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.067
+      },
+      {
+        "id": "omission",
+        "events": [
+          "-:0:needs_review"
+        ],
+        "ms": 0.335
+      },
+      {
+        "id": "mixed",
+        "events": [
+          "0:-:resolved",
+          "1:-:needs_review",
+          "-:0:needs_review",
+          "-:1:new"
+        ],
+        "ms": 0.369
+      },
+      {
+        "id": "duplicates",
+        "events": [
+          "0:-:needs_review",
+          "1:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.243
+      },
+      {
+        "id": "different-key",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.193
+      },
+      {
+        "id": "reorder",
+        "events": [
+          "0:-:resolved",
+          "1:-:needs_review",
+          "2:-:needs_review",
+          "-:0:needs_review",
+          "-:1:needs_review"
+        ],
+        "ms": 0.469
+      },
+      {
+        "id": "replay",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.165
+      },
+      {
+        "id": "entities",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.143
+      },
+      {
+        "id": "remedy",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.094
+      },
+      {
+        "id": "removed",
+        "events": [
+          "-:0:needs_review"
+        ],
+        "ms": 0.111
+      },
+      {
+        "id": "conditional",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.109
+      },
+      {
+        "id": "severity",
+        "events": [
+          "0:0:needs_review"
+        ],
+        "ms": 0.15
+      },
+      {
+        "id": "retention",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 0.145
+      },
+      {
+        "id": "healthy",
+        "events": [],
+        "ms": 0.038
+      }
+    ],
+    "tune": {
+      "pairs": 12,
+      "expected_links": 5,
+      "predicted_links": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "recall": 0.2,
+      "matching_f1": 0.3333333333333333,
+      "by_class": {
+        "resolved": 1.0,
+        "unresolved": 0.0,
+        "changed": 0.6666666666666666,
+        "new": 1.0,
+        "needs_review": 0.5555555555555556
+      },
+      "macro_f1": 0.6444444444444445,
+      "false_rates": {
+        "resolved": 0.0,
+        "new": 0.0
+      },
+      "review_rate": 0.65,
+      "median_ms": 0.1985
+    },
+    "check": {
+      "pairs": 12,
+      "expected_links": 6,
+      "predicted_links": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "matching_f1": 0.5,
+      "by_class": {
+        "resolved": 1.0,
+        "unresolved": 0.4,
+        "changed": 0.6666666666666666,
+        "new": 1.0,
+        "needs_review": 0.5
+      },
+      "macro_f1": 0.7133333333333333,
+      "false_rates": {
+        "resolved": 0.0,
+        "new": 0.0
+      },
+      "review_rate": 0.631578947368421,
+      "median_ms": 0.339
+    },
+    "challenge": {
+      "pairs": 8,
+      "expected_links": 3,
+      "predicted_links": 1,
+      "correct": 1,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "matching_f1": 0.5,
+      "by_class": {
+        "resolved": 0.0,
+        "unresolved": 0.0,
+        "changed": 0.0,
+        "new": 0.0,
+        "needs_review": 0.5714285714285714
+      },
+      "macro_f1": 0.11428571428571428,
+      "false_rates": {
+        "resolved": null,
+        "new": null
+      },
+      "review_rate": 1.0,
+      "median_ms": 0.127
+    }
+  },
+  "semantic": {
+    "threshold": 0.6,
+    "rows": [
+      {
+        "id": "password",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.123
+      },
+      {
+        "id": "backups",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.107
+      },
+      {
+        "id": "index",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.173
+      },
+      {
+        "id": "tls",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.149
+      },
+      {
+        "id": "rephrased",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 933.653
+      },
+      {
+        "id": "recategorized",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 25.934
+      },
+      {
+        "id": "same",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 22.501
+      },
+      {
+        "id": "rename",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 23.563
+      },
+      {
+        "id": "lost-backups",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.143
+      },
+      {
+        "id": "lost-index",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.163
+      },
+      {
+        "id": "lost-cookie",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.133
+      },
+      {
+        "id": "lost-orders",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.131
+      },
+      {
+        "id": "mitigation",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 20.815
+      },
+      {
+        "id": "budget",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 18.414
+      },
+      {
+        "id": "stricter",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 23.24
+      },
+      {
+        "id": "users",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 20.74
+      },
+      {
+        "id": "silent",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.184
+      },
+      {
+        "id": "negated",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.149
+      },
+      {
+        "id": "partial",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.083
+      },
+      {
+        "id": "omission",
+        "events": [
+          "-:0:needs_review"
+        ],
+        "ms": 0.134
+      },
+      {
+        "id": "mixed",
+        "events": [
+          "0:-:resolved",
+          "1:0:unresolved",
+          "-:1:new"
+        ],
+        "ms": 42.317
+      },
+      {
+        "id": "duplicates",
+        "events": [
+          "0:-:needs_review",
+          "1:0:unresolved"
+        ],
+        "ms": 36.356
+      },
+      {
+        "id": "different-key",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 19.047
+      },
+      {
+        "id": "reorder",
+        "events": [
+          "0:-:resolved",
+          "1:1:unresolved",
+          "2:0:unresolved"
+        ],
+        "ms": 52.593
+      },
+      {
+        "id": "replay",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 20.839
+      },
+      {
+        "id": "entities",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 20.004
+      },
+      {
+        "id": "remedy",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.134
+      },
+      {
+        "id": "removed",
+        "events": [
+          "-:0:needs_review"
+        ],
+        "ms": 0.153
+      },
+      {
+        "id": "conditional",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.148
+      },
+      {
+        "id": "severity",
+        "events": [
+          "0:0:needs_review"
+        ],
+        "ms": 21.675
+      },
+      {
+        "id": "retention",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 20.401
+      },
+      {
+        "id": "healthy",
+        "events": [],
+        "ms": 0.046
+      }
+    ],
+    "tune": {
+      "pairs": 12,
+      "expected_links": 5,
+      "predicted_links": 6,
+      "correct": 5,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "matching_f1": 0.9090909090909091,
+      "by_class": {
+        "resolved": 1.0,
+        "unresolved": 0.8571428571428571,
+        "changed": 1.0,
+        "new": 1.0,
+        "needs_review": 0.75
+      },
+      "macro_f1": 0.9214285714285714,
+      "false_rates": {
+        "resolved": 0.0,
+        "new": 0.0
+      },
+      "review_rate": 0.2,
+      "median_ms": 9.299000000000001
+    },
+    "check": {
+      "pairs": 12,
+      "expected_links": 6,
+      "predicted_links": 7,
+      "correct": 6,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "matching_f1": 0.9230769230769231,
+      "by_class": {
+        "resolved": 1.0,
+        "unresolved": 0.8888888888888888,
+        "changed": 1.0,
+        "new": 1.0,
+        "needs_review": 0.6666666666666666
+      },
+      "macro_f1": 0.9111111111111111,
+      "false_rates": {
+        "resolved": 0.0,
+        "new": 0.0
+      },
+      "review_rate": 0.14285714285714285,
+      "median_ms": 9.61
+    },
+    "challenge": {
+      "pairs": 8,
+      "expected_links": 3,
+      "predicted_links": 3,
+      "correct": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "matching_f1": 0.6666666666666666,
+      "by_class": {
+        "resolved": 0.0,
+        "unresolved": 0.0,
+        "changed": 1.0,
+        "new": 0.0,
+        "needs_review": 0.4
+      },
+      "macro_f1": 0.27999999999999997,
+      "false_rates": {
+        "resolved": null,
+        "new": null
+      },
+      "review_rate": 0.75,
+      "median_ms": 10.0785
+    }
+  },
+  "hybrid": {
+    "threshold": 0.6,
+    "rows": [
+      {
+        "id": "password",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.197
+      },
+      {
+        "id": "backups",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.143
+      },
+      {
+        "id": "index",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.141
+      },
+      {
+        "id": "tls",
+        "events": [
+          "0:-:resolved"
+        ],
+        "ms": 0.195
+      },
+      {
+        "id": "rephrased",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 26.058
+      },
+      {
+        "id": "recategorized",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 26.67
+      },
+      {
+        "id": "same",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 20.628
+      },
+      {
+        "id": "rename",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 19.668
+      },
+      {
+        "id": "lost-backups",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.121
+      },
+      {
+        "id": "lost-index",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.152
+      },
+      {
+        "id": "lost-cookie",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.11
+      },
+      {
+        "id": "lost-orders",
+        "events": [
+          "-:0:new"
+        ],
+        "ms": 0.123
+      },
+      {
+        "id": "mitigation",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 21.141
+      },
+      {
+        "id": "budget",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 20.336
+      },
+      {
+        "id": "stricter",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 24.305
+      },
+      {
+        "id": "users",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 17.801
+      },
+      {
+        "id": "silent",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.123
+      },
+      {
+        "id": "negated",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.174
+      },
+      {
+        "id": "partial",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.144
+      },
+      {
+        "id": "omission",
+        "events": [
+          "-:0:needs_review"
+        ],
+        "ms": 0.163
+      },
+      {
+        "id": "mixed",
+        "events": [
+          "0:-:resolved",
+          "1:0:unresolved",
+          "-:1:new"
+        ],
+        "ms": 39.845
+      },
+      {
+        "id": "duplicates",
+        "events": [
+          "0:-:needs_review",
+          "1:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 28.646
+      },
+      {
+        "id": "different-key",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 17.709
+      },
+      {
+        "id": "reorder",
+        "events": [
+          "0:-:resolved",
+          "1:1:unresolved",
+          "2:0:unresolved"
+        ],
+        "ms": 50.183
+      },
+      {
+        "id": "replay",
+        "events": [
+          "0:-:needs_review",
+          "-:0:needs_review"
+        ],
+        "ms": 24.356
+      },
+      {
+        "id": "entities",
+        "events": [
+          "0:0:unresolved"
+        ],
+        "ms": 19.918
+      },
+      {
+        "id": "remedy",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.131
+      },
+      {
+        "id": "removed",
+        "events": [
+          "-:0:needs_review"
+        ],
+        "ms": 0.113
+      },
+      {
+        "id": "conditional",
+        "events": [
+          "0:-:needs_review"
+        ],
+        "ms": 0.117
+      },
+      {
+        "id": "severity",
+        "events": [
+          "0:0:needs_review"
+        ],
+        "ms": 20.493
+      },
+      {
+        "id": "retention",
+        "events": [
+          "0:0:changed"
+        ],
+        "ms": 20.844
+      },
+      {
+        "id": "healthy",
+        "events": [],
+        "ms": 0.092
+      }
+    ],
+    "tune": {
+      "pairs": 12,
+      "expected_links": 5,
+      "predicted_links": 5,
+      "correct": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "matching_f1": 1.0,
+      "by_class": {
+        "resolved": 1.0,
+        "unresolved": 1.0,
+        "changed": 1.0,
+        "new": 1.0,
+        "needs_review": 1.0
+      },
+      "macro_f1": 1.0,
+      "false_rates": {
+        "resolved": 0.0,
+        "new": 0.0
+      },
+      "review_rate": 0.3125,
+      "median_ms": 10.266499999999999
+    },
+    "check": {
+      "pairs": 12,
+      "expected_links": 6,
+      "predicted_links": 6,
+      "correct": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "matching_f1": 1.0,
+      "by_class": {
+        "resolved": 1.0,
+        "unresolved": 1.0,
+        "changed": 1.0,
+        "new": 1.0,
+        "needs_review": 1.0
+      },
+      "macro_f1": 1.0,
+      "false_rates": {
+        "resolved": 0.0,
+        "new": 0.0
+      },
+      "review_rate": 0.26666666666666666,
+      "median_ms": 8.952
+    },
+    "challenge": {
+      "pairs": 8,
+      "expected_links": 3,
+      "predicted_links": 3,
+      "correct": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "matching_f1": 0.6666666666666666,
+      "by_class": {
+        "resolved": 0.0,
+        "unresolved": 0.0,
+        "changed": 1.0,
+        "new": 0.0,
+        "needs_review": 0.4
+      },
+      "macro_f1": 0.27999999999999997,
+      "false_rates": {
+        "resolved": null,
+        "new": null
+      },
+      "review_rate": 0.75,
+      "median_ms": 10.0245
+    }
+  }
+}
