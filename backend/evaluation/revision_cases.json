@@ -1,0 +1,647 @@
+{
+  "problems": {
+    "password": [
+      "security",
+      "Plaintext password storage",
+      "Passwords are stored in plaintext.",
+      "Use Argon2id for password hashes.",
+      "Account credentials may leak."
+    ],
+    "hash": [
+      "security",
+      "Unhashed credentials",
+      "We store passwords as plain text.",
+      "Hash passwords with Argon2id.",
+      "A database leak exposes passwords."
+    ],
+    "backup": [
+      "reliability",
+      "No database backups",
+      "Database backups are disabled.",
+      "Enable database backups.",
+      "Data may be lost after failure."
+    ],
+    "copy": [
+      "reliability",
+      "Missing recovery copies",
+      "The database has no backups.",
+      "Create recoverable database snapshots.",
+      "Failure can destroy all records."
+    ],
+    "index": [
+      "database",
+      "Missing customer_id index",
+      "The customer_id column has no index.",
+      "Index customer_id.",
+      "Lookups scan every customer."
+    ],
+    "scan": [
+      "scalability",
+      "Slow customer_id lookups",
+      "Queries scan every row because customer_id is unindexed.",
+      "Create an index on customer_id.",
+      "Customer lookups exceed latency targets."
+    ],
+    "other": [
+      "database",
+      "Missing product_id index",
+      "The product_id column has no index.",
+      "Index product_id.",
+      "Lookups scan every product."
+    ],
+    "cookies": [
+      "security",
+      "Insecure session cookie",
+      "Session cookies lack the Secure flag.",
+      "Set the Secure flag.",
+      "Cookies may travel over HTTP."
+    ],
+    "session": [
+      "security",
+      "Cookies sent over HTTP",
+      "Session cookies omit Secure.",
+      "Require Secure on session cookies.",
+      "Traffic exposes the session token."
+    ],
+    "vm": [
+      "reliability",
+      "Single API instance",
+      "The API runs on one VM.",
+      "Replicate the API.",
+      "A VM failure stops the API."
+    ],
+    "vm2": [
+      "reliability",
+      "No API redundancy",
+      "One server hosts the entire API.",
+      "Use redundant API instances.",
+      "A server outage stops the API."
+    ],
+    "cost": [
+      "cost",
+      "Hosting above budget",
+      "Hosting costs $80 per month.",
+      "Reduce hosting expense.",
+      "Monthly cost exceeds the limit."
+    ],
+    "ram": [
+      "reliability",
+      "Volatile orders",
+      "Orders exist only in RAM.",
+      "Persist orders on disk.",
+      "Restart loses every order."
+    ],
+    "logs": [
+      "security",
+      "Passwords written to logs",
+      "The API logs raw passwords.",
+      "Remove passwords from logs.",
+      "Log access reveals credentials."
+    ],
+    "lag": [
+      "reliability",
+      "Long recovery delay",
+      "API recovery takes eight hours.",
+      "Automate API recovery.",
+      "Extended API downtime."
+    ],
+    "short": [
+      "reliability",
+      "Slow API recovery",
+      "API recovery takes two hours.",
+      "Automate API recovery.",
+      "Two hours of downtime."
+    ]
+  },
+  "cases": [
+    {
+      "id": "password",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "password"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [],
+        "extra": "Passwords are hashed with Argon2id.",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:resolved"
+      ]
+    },
+    {
+      "id": "backups",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "backup"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [],
+        "extra": "Database backups are enabled.",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:resolved"
+      ]
+    },
+    {
+      "id": "index",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "index"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [],
+        "extra": "We created an index on customer_id.",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:resolved"
+      ]
+    },
+    {
+      "id": "tls",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "cookies"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [],
+        "extra": "All session cookies now require Secure.",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:resolved"
+      ]
+    },
+    {
+      "id": "rephrased",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "password"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "hash"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:0:unresolved"
+      ]
+    },
+    {
+      "id": "recategorized",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "index"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "scan"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:0:unresolved"
+      ]
+    },
+    {
+      "id": "same",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "backup"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "backup"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:0:unresolved"
+      ]
+    },
+    {
+      "id": "rename",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "vm"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "vm2"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:0:unresolved"
+      ]
+    },
+    {
+      "id": "lost-backups",
+      "split": "tune",
+      "previous": {
+        "findings": [],
+        "extra": "Database backups are enabled.",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "backup"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "-:0:new"
+      ]
+    },
+    {
+      "id": "lost-index",
+      "split": "tune",
+      "previous": {
+        "findings": [],
+        "extra": "The product_id column is indexed.",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "other"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "-:0:new"
+      ]
+    },
+    {
+      "id": "lost-cookie",
+      "split": "check",
+      "previous": {
+        "findings": [],
+        "extra": "Session cookies have the Secure flag.",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "cookies"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "-:0:new"
+      ]
+    },
+    {
+      "id": "lost-orders",
+      "split": "check",
+      "previous": {
+        "findings": [],
+        "extra": "Orders are persisted to disk.",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "ram"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "-:0:new"
+      ]
+    },
+    {
+      "id": "mitigation",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "lag"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "short/medium"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:0:changed"
+      ]
+    },
+    {
+      "id": "budget",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "cost"
+        ],
+        "extra": "",
+        "requirements": {
+          "monthly_budget_usd": 5
+        }
+      },
+      "current": {
+        "findings": [
+          "cost/medium"
+        ],
+        "extra": "",
+        "requirements": {
+          "monthly_budget_usd": 60
+        },
+        "status": "completed"
+      },
+      "expected": [
+        "0:0:changed"
+      ]
+    },
+    {
+      "id": "stricter",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "vm/medium"
+        ],
+        "extra": "",
+        "requirements": {
+          "availability_percent": 95
+        }
+      },
+      "current": {
+        "findings": [
+          "vm"
+        ],
+        "extra": "",
+        "requirements": {
+          "availability_percent": 99.99
+        },
+        "status": "completed"
+      },
+      "expected": [
+        "0:0:changed"
+      ]
+    },
+    {
+      "id": "users",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "cookies/medium"
+        ],
+        "extra": "",
+        "requirements": {
+          "expected_users": 40
+        }
+      },
+      "current": {
+        "findings": [
+          "session"
+        ],
+        "extra": "",
+        "requirements": {
+          "expected_users": 100000
+        },
+        "status": "completed"
+      },
+      "expected": [
+        "0:0:changed"
+      ]
+    },
+    {
+      "id": "silent",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "backup"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [],
+        "extra": "We use PostgreSQL.",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:needs_review"
+      ]
+    },
+    {
+      "id": "negated",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "password"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [],
+        "extra": "Passwords are not hashed with Argon2id.",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:needs_review"
+      ]
+    },
+    {
+      "id": "partial",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "cookies"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [],
+        "extra": "Session cookies have the Secure flag.",
+        "requirements": {},
+        "status": "partial"
+      },
+      "expected": [
+        "0:-:needs_review"
+      ]
+    },
+    {
+      "id": "omission",
+      "split": "check",
+      "previous": {
+        "findings": [],
+        "extra": "An API serves requests.",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "logs"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "-:0:needs_review"
+      ]
+    },
+    {
+      "id": "mixed",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "backup",
+          "index"
+        ],
+        "extra": "The API never logs passwords.",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "scan",
+          "logs"
+        ],
+        "extra": "Database backups are enabled.",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:resolved",
+        "1:0:unresolved",
+        "-:1:new"
+      ]
+    },
+    {
+      "id": "duplicates",
+      "split": "tune",
+      "previous": {
+        "findings": [
+          "index",
+          "index"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "scan"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:needs_review",
+        "1:-:needs_review",
+        "-:0:needs_review"
+      ]
+    },
+    {
+      "id": "different-key",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "index"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "other"
+        ],
+        "extra": "",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:needs_review",
+        "-:0:needs_review"
+      ]
+    },
+    {
+      "id": "reorder",
+      "split": "check",
+      "previous": {
+        "findings": [
+          "password",
+          "backup",
+          "vm"
+        ],
+        "extra": "",
+        "requirements": {}
+      },
+      "current": {
+        "findings": [
+          "vm2",
+          "copy"
+        ],
+        "extra": "Passwords are hashed with Argon2id.",
+        "requirements": {},
+        "status": "completed"
+      },
+      "expected": [
+        "0:-:resolved",
+        "1:1:unresolved",
+        "2:0:unresolved"
+      ]
+    }
+  ]
+}
