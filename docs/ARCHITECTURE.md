@@ -121,7 +121,18 @@ Embedding providers require consistent query and corpus models, dimensions and p
 
 `ArchitectureProposal` accepts a description and optional `ArchitectureRequirements`. `AuditReport` contains a summary, prioritized `Finding` objects, open questions and `AuditRunMetrics`. Each finding includes category, severity, rationale, impact, recommendation, trade-offs and evidence status. Each `Citation` resolves a stable chunk ID to server-owned source metadata.
 
-PostgreSQL stores the corpus and evaluation metadata as needed. Live proposals should be transient initially. Revision comparison may store revisions only after its persistence and privacy design is approved.
+PostgreSQL stores the corpus and evaluation metadata as needed. Live proposals should be transient initially. Revision comparison runs entirely within a request. Any future persistence requires approval.
+
+## Phase 7 revision comparison
+
+`POST /api/v1/comparisons` accepts two snapshots. Each carries its own proposal and submitted audit report. Validation bounds the report to six findings and 128,000 serialized bytes, checks duplicate references, reviewer attribution, matching modes and verbatim observations. These are structural checks. Treat all submitted metadata as untrusted, including HTTPS citation links. No URL is fetched. The response embeds the original findings including citations and reviewer roles, plus a deterministic reference derived from the finding and its index. IDs are local to an ordered report.
+
+1. Run CPU work on a worker thread under the existing single-audit slot. MiniLM embeds the normalized title, observation, recommendation and impact. Long findings use mean pooling over windows. Empty sides skip encoding. The service returns 503 when required weights are unavailable.
+2. Compare normalized vectors with cosine similarity. For compatible categories add 0.05 each for an identical observation or action, capped at 1. Database and scalability categories can match each other. Block conflicting underscored identifiers and near-identical titles that swap a subject repeated in the observation and recommendation. Hold out declared duplicates and competing candidates within 0.04 of the best score.
+3. Maximize eligible weight with memoized dynamic programming over the previous index and the set of used current positions. Each side can remain unmatched. Six findings per side bound the search to at most seven rows of 64 masks. Scores never appear as confidence estimates.
+4. Matched concerns default to unresolved. Compare severity separately. Category-related requirement differences and changed durations or machine counts can indicate changed risk. These are heuristics. A changed constraint does not prove that impact increased. A severity disagreement without a measured change requires review.
+5. Require an explicit pair of English risk and safeguard statements for resolved or new. Current rules cover selected password, cookie, backup, persistence, API redundancy and column-index cases. Unsupported wording, missing text, partial reviews and configuration mismatches block definitive one-sided labels. Ambiguous splits or merges remain separate. More complex contradictions and cross-component scope require human review.
+6. Optional verification selects at most two overlapping current sentences per unmatched old concern. Use one batch under the shared quotas with 4,000 estimated input tokens, 1,000 maximum output tokens and a 25-second timeout. Check every returned index and excerpt against its supplied sentences. Unclear responses require an empty excerpt. Reject an invalid batch as a whole. Failure or missing credentials preserve local results. No automatic retries.
 
 ## Deployment
 

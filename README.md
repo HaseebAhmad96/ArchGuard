@@ -8,7 +8,7 @@ The MVP focuses on web applications, REST APIs and database-backed systems. A su
 
 ## Planned capabilities
 
-- Architecture revision comparison.
+- Interactive portfolio views for architecture revision comparison.
 - Reproducible evaluation of audit quality, retrieval quality, latency, token consumption and failure recovery.
 - Public portfolio demonstration with sample reports and bounded live audits.
 
@@ -133,6 +133,24 @@ Use `multi_agent_advanced` for three reviewers. Both advanced modes combine dens
 `shadow_verify` defaults to false. Enabling it in an advanced mode permits one extra Groq call containing the proposal, findings and cited text. Read `verification.judgments` by zero-based finding index. Check `grounded`, `support` and `consistent` separately. No finding is discarded on these judgments. Check `verification.status` and `error` if the verifier is unavailable. The report's aggregate metrics include the extra call. Each pair in `possible_duplicates` refers to zero-based finding positions for manual review.
 
 See [retrieval and verification measurements](docs/EVALUATION.md#phase-6-advanced-retrieval-and-evidence-verification) for offline scoring and resource costs. The default stays `single_llm` with live access disabled until explicitly enabled.
+
+### Compare two architecture revisions
+
+Run the backend with the local MiniLM weights installed using the model download step above. Comparison accepts existing reports, so this example needs no database or live key. With the server running, use PowerShell from `backend/`.
+
+```powershell
+$comparison = Invoke-RestMethod -Uri http://127.0.0.1:8000/api/v1/comparisons -Method Post -ContentType application/json -InFile examples/comparison.json
+$comparison.summary
+$comparison.changes | Select-Object status,reason,previous_excerpt,current_excerpt
+```
+
+The [example](backend/examples/comparison.json) restores backups, leaves the customer lookup unindexed and introduces password logging. Expect one resolved, one unresolved and one new finding. The interactive API exposes the same endpoint under Comparisons.
+
+For real use, supply `previous` and `current`, each containing the original `proposal` and its `report` from the audits endpoint. Include the original mode on each side. Reports are supplied by the caller. The service validates structure and quotations but cannot authenticate report origins or independently verify the implementation. It stores neither revision. Use comparable settings and the same system for both snapshots.
+
+Read `warnings`, `requirement_changes`, the paired findings and excerpts. A change in severity alone requires review. Unrecognized fixes often remain `needs_review`. The rules recognize a limited set of English safeguards. See [development results and failure cases](docs/EVALUATION.md#phase-7-revision-comparison).
+
+`verify_ambiguous` defaults to false. Setting it to true when live audits are enabled permits one call to Groq with selected observations, finding titles and proposed revision excerpts. Use only non-sensitive data. Check `metrics.verification` and individual advice. Advice never changes the local status.
 
 ### Quality checks
 

@@ -77,16 +77,22 @@ Branch `feat/advanced-rag-verification` builds on Phase 5. It adds local BM25, R
 - Recorded a failed verifier request and successful retrial, provider rejection on lookup and a report assembly failure during the transition between schema revisions. Run comparisons from a stable checkout.
 - Verified 104 tests including PostgreSQL, Ruff lint and formatting, locked dependencies and installed package compatibility. GitHub Actions passed for the implementation and retrieval measurements at `93d2360`.
 
-The single advanced review scored .857 F1 across six cases. Specialist F1 was .667 on the four-case subset with one partial report and one failure. All 30 local attempts were used. Check remaining allowance before future live calls. Phase 7 has not started.
+The single advanced review scored .857 F1 across six cases. Specialist F1 was .667 on the four-case subset with one partial report and one failure. All 30 local attempts were used. Check remaining allowance before future live calls.
+
+## Phase 7 verification
+
+- Implemented stateless POST /api/v1/comparisons on `feat/revision-comparison`, with local MiniLM, maximum-weight matching, five statuses, revision excerpts and optional advisory verification.
+- Verified 147 tests including PostgreSQL, Ruff, formatting, locked dependencies and the shipped example. Checked 24 cached synthetic reports from all five audit modes against themselves.
+- Compared three local configurations across 32 development pairs. Documented the initial misses and later corrections in [evaluation](EVALUATION.md#phase-7-revision-comparison). Simulated advisory routing only. No live verification calls were available within the rolling allowance.
 
 ## Pending
 
 - Review shared rate limits, model packaging and free hosting before deployment.
-- Build revision comparison, frontend and held-out evaluation as described in the roadmap.
+- Build frontend and held-out evaluation as described in the roadmap.
 
 ## Next milestone
 
-Present the Phase 7 revision comparison plan for approval before implementation.
+Present the Phase 8 portfolio frontend plan for approval before implementation.
 
 ## Evaluation status
 

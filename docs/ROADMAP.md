@@ -10,7 +10,7 @@ Each implementation phase requires a purpose, approach, alternatives, planned fi
 | 4 | Basic RAG | Licensed corpus, reproducible ingestion, stable chunk IDs, dense retrieval, citation validation and initial retrieval measurements. |
 | 5 | Multi-agent workflow | Three specialized reviewers, aggregation, partial failure behavior and request accounting through LangGraph. |
 | 6 | [Advanced retrieval and evidence verification](EVALUATION.md#phase-6-advanced-retrieval-and-evidence-verification) | BM25, RRF, reranking and metadata filtering evaluated individually; semantic citation support checked and measured. |
-| 7 | Revision comparison | Validated classification of resolved, unresolved, new and changed findings on paired proposals. |
+| 7 | [Revision comparison](EVALUATION.md#phase-7-revision-comparison) | Validated classification of resolved, unresolved, new and changed findings on paired proposals. |
 | 8 | Portfolio frontend | Accessible proposal form, examples, understandable reports and clear progress, error and quota states. |
 | 9 | Evaluation and optimization | Reproducible benchmark of three configurations, retrieval ablations, performance/error analysis and documented actual results. |
 | 10 | Deployment and portfolio documentation | Card-free, zero-cost deployment verified with live smoke tests, CI and a public demonstration; publish a meaningful milestone release. |

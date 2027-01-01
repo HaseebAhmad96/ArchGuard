@@ -42,6 +42,36 @@ Freeze evaluation fixtures, corpus snapshots, prompt versions, model IDs and inf
 
 Compare embeddings and rerankers by Recall@K, MRR, latency, resource consumption and deployment feasibility. Tune parameters with development data before running held-out experiments. Record unsuccessful experiments and performance costs as well as improvements.
 
+## Phase 7 revision comparison
+
+On 2027-01-01 we tested comparison on Windows with Python 3.12 and the existing pinned MiniLM ONNX encoder, using two CPU threads and synthetic reports. [24 pairs](../backend/evaluation/revision_cases.json) and [scoring rules](../backend/evaluation/revision_rubric.md) were frozen in `083be12`. [Eight additional pairs](../backend/evaluation/revision_challenge.json) were frozen in `94fd12b` before their first run. Labels were authored by the development assistant. This measures finding tracking independently of live report generation.
+
+The [initial run](../backend/evaluation/results/revisions_initial.json) used 0.70, the highest tested cutoff retaining every hybrid tuning link. On the original check split it found 3/6 expected links. Singular and plural differences caused missed safeguards. The revised 0.60 cutoff recovered paraphrases. Normalize equivalent units and count words to avoid treating one VM and one server as a change. The check cases informed these decisions, so they no longer provide independent validation.
+
+On the eight additional cases the [first challenge run](../backend/evaluation/results/revisions_before_component_guard.json) incorrectly linked invoices and receipts. Hybrid link F1 was .667 and event macro-F1 was .280. A subsequent repeated-subject guard removed that link. These cases now also inform development. Reserve new data for Phase 9.
+
+### Final development results
+
+Implementation `11ec87a`. [Machine-readable measurements](../backend/evaluation/results/revisions.json) include rows, timing and split scores. The same status rules apply to all matchers. Exact compares normalized titles. Semantic uses cosine alone. Hybrid adds structured rules and ambiguity handling. Each uses the same one-to-one solver. All three used zero provider calls and zero provider tokens.
+
+| 32 pairs | Correct / predicted links | Precision | Recall | Link F1 | Status macro-F1 | Review rate | Median ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Exact | 4 / 4 | 1.000 | .286 | .444 | .633 | .714 | .238 |
+| Semantic | 13 / 16 | .813 | .929 | .867 | .839 | .297 | 10.732 |
+| Hybrid | 13 / 13 | 1.000 | .929 | .963 | .926 | .425 | 8.516 |
+
+There were 14 expected links. Timing covers one in-process comparison per case in listed order, excluding request validation. Cases without findings on both sides skip encoding. The semantic pass incurred model initialization and the hybrid pass reused the encoder. Do not infer a speed advantage from these medians. A separate cold API example reported 750 ms.
+
+All matchers produced zero false resolutions among six resolved predictions and zero incorrect introductions among five new predictions. Narrow English rules account for much of this outcome. On the eight harder cases alone the revised hybrid matcher reached .800 link F1 and only .333 status macro-F1, sending 8/9 emitted events to review. It missed a paraphrased duplicate billing issue, an idempotency fix and the loss of nightly snapshots. No resolved or new predictions were made on that subset, so its false rates are undefined. No general accuracy claim follows from the combined scores.
+
+A separate HTTP smoke check submitted each of 24 cached synthetic reports from Phases 5 and 6 against itself. All returned 200 and none reported new or resolved issues. An ambiguous specialist report retained four one-sided review events. This checks export compatibility, not tracking quality across edits.
+
+### Reproduction and optional advice
+
+From `backend/` with local model weights, use `uv run --locked python -m evaluation.evaluate_revisions`. This writes `.cache/revisions.json`. Use `--tune` for the threshold sweep and `--simulate` for a deterministic stub with a simulated quota clock. Seven cases triggered advisory batches. All 32 retained the local classifications. No real API requests or provider tokens were used. The stub always reports unclear and cannot estimate verifier accuracy or live latency.
+
+Phase 6 had already used all 30 rolling attempts when this session began. Live advice remains unmeasured. When capacity is available and live generation explicitly enabled, `uv run --locked python -m evaluation.evaluate_revisions --live-remaining 7` permits at most seven requests. Lower this limit to available capacity. The runner writes only to a new ignored `.cache/revision_advice.jsonl`. Inspect index alignment, excerpts, provider usage and failures separately. The current advice cannot change classification scores by design.
+
 ## Phase 6 advanced retrieval and evidence verification
 
 Windows, Python 3.12, PostgreSQL 17 and pgvector 0.8.1 on 2026-12-31. Same corpus and MiniLM as Phase 4. Commit `67f3802` froze [44 queries](../backend/evaluation/advanced_retrieval_cases.json) and [30 claim examples](../backend/evaluation/verification_cases.json) before inference. Commit `a67e6dc` contains the implementation used for the advanced audit run. All samples are development data. The earlier six workflow cases remain unchanged.

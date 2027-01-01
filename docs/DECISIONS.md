@@ -68,6 +68,13 @@ The following official sources were reviewed during initial planning. Limits can
 
 Render is deferred unless card-free deployment is established and Vercel proves unsuitable. Do not activate paid plans or provide payment card information for any service.
 
+## Phase 7 decisions
+
+- Accept caller-supplied snapshots and avoid storing architecture history. This reduces privacy exposure and allows repeatable comparisons without paying the generation cost twice. Callers remain responsible for report authenticity and comparing the same system.
+- Use the existing MiniLM model and a small exact assignment algorithm. Greedy selection can consume another finding's best match. The six-finding limit keeps the assignment search small without installing a solver.
+- Prioritize avoiding false resolutions. Require explicit evidence of remediation or introduction. The cost is frequent abstention on unfamiliar wording. Keep Groq Free advice opt-in, quote-checked and separate from final status.
+- The initial 0.70 threshold missed paraphrases. The revised 0.60 threshold and component checks use development observations. Reassess them on a separate set in Phase 9. No new provider, package, database migration or credential.
+
 ## Phase 6 decisions
 
 - Keep the baseline default and offer advanced retrieval explicitly. A small local BM25 index avoids another service. RRF combines ranks without calibrating two unrelated raw score scales. A larger corpus would warrant measuring index refresh cost and database-side lexical alternatives.
