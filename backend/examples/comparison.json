@@ -1,0 +1,84 @@
+{
+  "previous": {
+    "proposal": {
+      "description": "The API never logs passwords. Database backups are disabled. The customer_id column has no index.",
+      "requirements": {}
+    },
+    "report": {
+      "summary": "Synthetic development review.",
+      "findings": [
+        {
+          "category": "reliability",
+          "severity": "high",
+          "title": "No database backups",
+          "observation": "Database backups are disabled.",
+          "severity_rationale": "Data may be lost after failure.",
+          "impact": "Data may be lost after failure.",
+          "recommendation": "Enable database backups.",
+          "trade_offs": "Implementation and maintenance effort."
+        },
+        {
+          "category": "database",
+          "severity": "high",
+          "title": "Missing customer_id index",
+          "observation": "The customer_id column has no index.",
+          "severity_rationale": "Lookups scan every customer.",
+          "impact": "Lookups scan every customer.",
+          "recommendation": "Index customer_id.",
+          "trade_offs": "Implementation and maintenance effort."
+        }
+      ],
+      "open_questions": [],
+      "metrics": {
+        "provider": "fixture",
+        "model": "synthetic",
+        "prompt_version": "v1",
+        "latency_ms": 0,
+        "api_attempts": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  },
+  "current": {
+    "proposal": {
+      "description": "Database backups are enabled. Queries scan every row because customer_id is unindexed. The API logs raw passwords.",
+      "requirements": {}
+    },
+    "report": {
+      "summary": "Synthetic development review.",
+      "findings": [
+        {
+          "category": "scalability",
+          "severity": "high",
+          "title": "Slow customer_id lookups",
+          "observation": "Queries scan every row because customer_id is unindexed.",
+          "severity_rationale": "Customer lookups exceed latency targets.",
+          "impact": "Customer lookups exceed latency targets.",
+          "recommendation": "Create an index on customer_id.",
+          "trade_offs": "Implementation and maintenance effort."
+        },
+        {
+          "category": "security",
+          "severity": "high",
+          "title": "Passwords written to logs",
+          "observation": "The API logs raw passwords.",
+          "severity_rationale": "Log access reveals credentials.",
+          "impact": "Log access reveals credentials.",
+          "recommendation": "Remove passwords from logs.",
+          "trade_offs": "Implementation and maintenance effort."
+        }
+      ],
+      "open_questions": [],
+      "metrics": {
+        "provider": "fixture",
+        "model": "synthetic",
+        "prompt_version": "v1",
+        "latency_ms": 0,
+        "api_attempts": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  }
+}

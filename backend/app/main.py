@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.routes.audits import router as audits_router
+from app.api.routes.comparisons import router as comparisons_router
 from app.api.routes.health import router as health_router
 from app.core.config import Settings
 from app.core.rate_limits import AuditLimits
@@ -36,6 +37,7 @@ app = FastAPI(title="ArchGuard API", version="0.1.0", lifespan=lifespan)
 app.state.provider = None
 app.state.embedding_model = settings.embedding_model
 app.state.audit_limits = AuditLimits()
+app.include_router(comparisons_router, prefix="/api/v1")
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(audits_router, prefix="/api/v1")
 
