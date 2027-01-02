@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "resolved": 1,
+    "unresolved": 1,
+    "changed": 0,
+    "new": 1,
+    "needs_review": 0
+  },
+  "changes": [
+    {
+      "previous": {
+        "id": "05acb964ae575459dca6",
+        "index": 0,
+        "finding": {
+          "category": "reliability",
+          "severity": "high",
+          "title": "No database backups",
+          "observation": "Database backups are disabled.",
+          "severity_rationale": "Data may be lost after failure.",
+          "impact": "Data may be lost after failure.",
+          "recommendation": "Enable database backups.",
+          "trade_offs": "Implementation and maintenance effort.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        }
+      },
+      "current": null,
+      "status": "resolved",
+      "reason": "The revision explicitly addresses the earlier observation.",
+      "previous_excerpt": "Database backups are disabled.",
+      "current_excerpt": "Database backups are enabled.",
+      "severity_change": null,
+      "advice": null
+    },
+    {
+      "previous": {
+        "id": "dd5e81009f45de0f3900",
+        "index": 1,
+        "finding": {
+          "category": "database",
+          "severity": "high",
+          "title": "Missing customer_id index",
+          "observation": "The customer_id column has no index.",
+          "severity_rationale": "Lookups scan every customer.",
+          "impact": "Lookups scan every customer.",
+          "recommendation": "Index customer_id.",
+          "trade_offs": "Implementation and maintenance effort.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        }
+      },
+      "current": {
+        "id": "714e766387451f118a1f",
+        "index": 0,
+        "finding": {
+          "category": "scalability",
+          "severity": "high",
+          "title": "Slow customer_id lookups",
+          "observation": "Queries scan every row because customer_id is unindexed.",
+          "severity_rationale": "Customer lookups exceed latency targets.",
+          "impact": "Customer lookups exceed latency targets.",
+          "recommendation": "Create an index on customer_id.",
+          "trade_offs": "Implementation and maintenance effort.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        }
+      },
+      "status": "unresolved",
+      "reason": "Both reviews report the same concern. Check the paired observations.",
+      "previous_excerpt": "The customer_id column has no index.",
+      "current_excerpt": "Queries scan every row because customer_id is unindexed.",
+      "severity_change": "unchanged",
+      "advice": null
+    },
+    {
+      "previous": null,
+      "current": {
+        "id": "9d824bbbd8218a3f96a7",
+        "index": 1,
+        "finding": {
+          "category": "security",
+          "severity": "high",
+          "title": "Passwords written to logs",
+          "observation": "The API logs raw passwords.",
+          "severity_rationale": "Log access reveals credentials.",
+          "impact": "Log access reveals credentials.",
+          "recommendation": "Remove passwords from logs.",
+          "trade_offs": "Implementation and maintenance effort.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        }
+      },
+      "status": "new",
+      "reason": "The previous design explicitly had the safeguard now missing.",
+      "previous_excerpt": "The API never logs passwords.",
+      "current_excerpt": "The API logs raw passwords.",
+      "severity_change": null,
+      "advice": null
+    }
+  ],
+  "requirement_changes": {},
+  "warnings": ["Submitted reports and citation provenance are not authenticated."],
+  "metrics": {
+    "comparison_latency_ms": 0,
+    "api_attempts": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "verification": "off"
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "combined": {
+    "proposal": {
+      "mode": "single_llm_rag",
+      "description": "The API logs raw customer passwords. Each product search scans every row and misses its latency target because the search column lacks an index. Orders exist only in RAM and vanish on restart.",
+      "requirements": {
+        "application_type": null,
+        "expected_users": null,
+        "peak_requests_per_second": null,
+        "availability_percent": null,
+        "monthly_budget_usd": null,
+        "technology_stack": null,
+        "performance_requirements": null
+      }
+    },
+    "report": {
+      "verification": null,
+      "evidence_gap": false,
+      "mode": "single_llm_rag",
+      "status": "completed",
+      "reviewers": [],
+      "duplicates_removed": 0,
+      "possible_duplicates": [],
+      "summary": "The proposal contains several concrete weaknesses: logging raw passwords, unindexed search causing latency misses, and in\u2011memory order storage that is lost on restart.",
+      "findings": [
+        {
+          "category": "security",
+          "severity": "critical",
+          "title": "Logging raw customer passwords",
+          "observation": "The API logs raw customer passwords.",
+          "severity_rationale": "Direct exposure of passwords is an immediate and severe security breach.",
+          "impact": "Exposes sensitive credentials in logs, enabling credential theft and compliance violations.",
+          "recommendation": "Remove password logging and replace with masked or hashed entries; ensure logs contain no plaintext secrets.",
+          "trade_offs": "May reduce debugging detail, but protects user data and regulatory compliance.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        },
+        {
+          "category": "scalability",
+          "severity": "high",
+          "title": "Search latency misses due to missing index",
+          "observation": "Each product search scans every row and misses its latency target because the search column lacks an index.",
+          "severity_rationale": "Performance shortfall directly violates latency requirements and will worsen with scale.",
+          "impact": "Full table scans degrade performance as data grows, risking missed SLAs for search response time.",
+          "recommendation": "Create an appropriate index on the search column and evaluate query plans; consider covering indexes if needed.",
+          "trade_offs": "Adds storage overhead and write\u2011cost for index maintenance, but restores query speed.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        },
+        {
+          "category": "reliability",
+          "severity": "high",
+          "title": "Orders lost on restart",
+          "observation": "Orders exist only in RAM and vanish on restart.",
+          "severity_rationale": "Data loss on restart is a material reliability failure for core business functionality.",
+          "impact": "Loss of order data leads to revenue loss, customer dissatisfaction, and potential regulatory issues.",
+          "recommendation": "Persist orders to durable storage (e.g., database or durable queue) and implement graceful shutdown handling.",
+          "trade_offs": "Introduces persistence latency and storage cost, but ensures data durability and business continuity.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        }
+      ],
+      "open_questions": [
+        "What is the expected total user population and peak concurrency for the API?",
+        "What availability target (e.g., % uptime) is required for order processing?",
+        "Is there a budget constraint that limits the choice of persistent storage solutions?",
+        "What is the required measurement window for search latency SLAs?",
+        "Are there any compliance or audit logging requirements beyond the current logging approach?"
+      ],
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 82,
+        "retrieved_count": 5,
+        "included_count": 3,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 1875,
+        "api_attempts": 1,
+        "input_tokens": 1145,
+        "output_tokens": 728
+      }
+    }
+  },
+  "sessions": {
+    "proposal": {
+      "mode": "single_llm_rag",
+      "description": "Our billing portal issues session cookies without the Secure flag. Clients can connect over plain HTTP.",
+      "requirements": {
+        "application_type": null,
+        "expected_users": null,
+        "peak_requests_per_second": null,
+        "availability_percent": null,
+        "monthly_budget_usd": null,
+        "technology_stack": null,
+        "performance_requirements": null
+      }
+    },
+    "report": {
+      "verification": null,
+      "evidence_gap": false,
+      "mode": "single_llm_rag",
+      "status": "completed",
+      "reviewers": [],
+      "duplicates_removed": 0,
+      "possible_duplicates": [],
+      "summary": "The proposal reveals that session cookies are issued without the Secure flag and that clients may use plain HTTP, exposing session IDs to interception.",
+      "findings": [
+        {
+          "category": "security",
+          "severity": "high",
+          "title": "Session cookies lack Secure flag and allow HTTP",
+          "observation": "Our billing portal issues session cookies without the Secure flag. Clients can connect over plain HTTP.",
+          "severity_rationale": "Without the Secure attribute and HTTPS, session IDs can be captured via man\u2011in\u2011the\u2011middle attacks, leading to potential account takeover.",
+          "impact": "Attackers could hijack user sessions, compromising billing data and user privacy.",
+          "recommendation": "Configure the application to set the Secure attribute on all session cookies and enforce HTTPS for all traffic, including HSTS to prevent protocol downgrade.",
+          "trade_offs": "Requires TLS certificates and may need redirects or load\u2011balancer termination; minimal performance impact but adds operational overhead for certificate management.",
+          "reviewers": [],
+          "evidence_status": "citation_validated",
+          "citations": [
+            {
+              "chunk_id": "owasp-session-management-1a28a87001e50a7d0bacac7d",
+              "document_id": "owasp-session-management",
+              "title": "Session Management",
+              "heading": "Secure Attribute",
+              "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/e26f3cfd2131f36621a594f626fcba6ab6babfe3/cheatsheets/Session_Management_Cheat_Sheet.md",
+              "license": "CC BY-SA 4.0",
+              "version": "e26f3cfd2131f36621a594f626fcba6ab6babfe3",
+              "sha256": "1018bc5674515576c302f9576da3e9e65e0cc8c22ead94853bb05b2b642a1831"
+            },
+            {
+              "chunk_id": "owasp-session-management-9960594f42d59547f689d42e",
+              "document_id": "owasp-session-management",
+              "title": "Session Management",
+              "heading": "Transport Layer Security",
+              "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/e26f3cfd2131f36621a594f626fcba6ab6babfe3/cheatsheets/Session_Management_Cheat_Sheet.md",
+              "license": "CC BY-SA 4.0",
+              "version": "e26f3cfd2131f36621a594f626fcba6ab6babfe3",
+              "sha256": "1018bc5674515576c302f9576da3e9e65e0cc8c22ead94853bb05b2b642a1831"
+            }
+          ]
+        }
+      ],
+      "open_questions": [
+        "Is HTTP Strict Transport Security (HSTS) already planned or deployed for the billing portal?",
+        "Will TLS termination be handled at a load balancer or within the application server?",
+        "Are there any legacy clients or integrations that require HTTP access?",
+        "What is the target availability SLA for the billing portal, and does it affect TLS rollout timing?",
+        "Is there a defined process for rotating session cookies after a successful HTTPS redirect?"
+      ],
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 1457,
+        "retrieved_count": 5,
+        "included_count": 2,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 4000,
+        "api_attempts": 1,
+        "input_tokens": 1267,
+        "output_tokens": 440
+      }
+    }
+  },
+  "lookup": {
+    "proposal": {
+      "mode": "single_llm_rag",
+      "description": "Every customer lookup scans all 20 million PostgreSQL rows because customer_id has no index. Lookups take five seconds.",
+      "requirements": {
+        "application_type": null,
+        "expected_users": null,
+        "peak_requests_per_second": null,
+        "availability_percent": null,
+        "monthly_budget_usd": null,
+        "technology_stack": null,
+        "performance_requirements": "Customer lookups must finish within 200 ms."
+      }
+    },
+    "report": {
+      "verification": null,
+      "evidence_gap": false,
+      "mode": "single_llm_rag",
+      "status": "completed",
+      "reviewers": [],
+      "duplicates_removed": 0,
+      "possible_duplicates": [],
+      "summary": "The proposal fails to meet the performance requirement for customer lookups, as the current design scans the entire table without an index, resulting in five\u2011second response times.",
+      "findings": [
+        {
+          "category": "scalability",
+          "severity": "high",
+          "title": "Missing index on customer_id causes slow lookups",
+          "observation": "Every customer lookup scans all 20 million PostgreSQL rows because customer_id has no index. Lookups take five seconds.",
+          "severity_rationale": "The observed 5\u202fs latency is 25\u00d7 the required maximum, making the system unable to satisfy its core performance requirement.",
+          "impact": "Lookup latency far exceeds the 200\u202fms target, leading to poor user experience and potential SLA violations.",
+          "recommendation": "Create a B\u2011tree index on the customer_id column and ensure regular ANALYZE runs so the planner uses it.",
+          "trade_offs": "Indexes increase storage and add write overhead; however, the performance gain for reads outweighs these costs for a read\u2011heavy lookup pattern.",
+          "reviewers": [],
+          "evidence_status": "citation_validated",
+          "citations": [
+            {
+              "chunk_id": "pg-indexes-intro-a8a13bbda38e35a19d5b6bb9",
+              "document_id": "pg-indexes-intro",
+              "title": "Indexes Intro",
+              "heading": "11.1. Introduction",
+              "url": "https://www.postgresql.org/docs/17/indexes-intro.html",
+              "license": "PostgreSQL",
+              "version": "17",
+              "sha256": "ee44ba1a18e36b08d127ea57479da99955aefaa4e02da0cc962c71b7827a042f"
+            },
+            {
+              "chunk_id": "pg-indexes-intro-839e4f69e62ec45105ba49c4",
+              "document_id": "pg-indexes-intro",
+              "title": "Indexes Intro",
+              "heading": "11.1. Introduction",
+              "url": "https://www.postgresql.org/docs/17/indexes-intro.html",
+              "license": "PostgreSQL",
+              "version": "17",
+              "sha256": "ee44ba1a18e36b08d127ea57479da99955aefaa4e02da0cc962c71b7827a042f"
+            }
+          ]
+        }
+      ],
+      "open_questions": [
+        "What is the expected write (INSERT/UPDATE/DELETE) rate that could be impacted by the added index?",
+        "Will other query patterns also benefit from additional indexes, or could they cause index bloat?",
+        "Is there a defined maintenance window for running ANALYZE or REINDEX operations?",
+        "What is the budget for additional storage and potential CPU overhead from indexing?",
+        "Are there any existing caching layers that could be leveraged to reduce lookup load?"
+      ],
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 1259,
+        "retrieved_count": 5,
+        "included_count": 3,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 8532,
+        "api_attempts": 1,
+        "input_tokens": 1300,
+        "output_tokens": 491
+      }
+    }
+  },
+  "failover": {
+    "proposal": {
+      "mode": "single_llm_rag",
+      "description": "The only API instance runs on one VM. A VM failure causes eight hours of downtime while we rebuild manually.",
+      "requirements": {
+        "application_type": null,
+        "expected_users": null,
+        "peak_requests_per_second": null,
+        "availability_percent": 99.99,
+        "monthly_budget_usd": null,
+        "technology_stack": null,
+        "performance_requirements": null
+      }
+    },
+    "report": {
+      "verification": null,
+      "evidence_gap": false,
+      "mode": "single_llm_rag",
+      "status": "completed",
+      "reviewers": [],
+      "duplicates_removed": 0,
+      "possible_duplicates": [],
+      "summary": "The proposal relies on a single VM for the API, leading to prolonged downtime on failure, which conflicts with the 99.99% availability requirement.",
+      "findings": [
+        {
+          "category": "reliability",
+          "severity": "critical",
+          "title": "Single\u2011VM API creates extended outage",
+          "observation": "The only API instance runs on one VM. A VM failure causes eight hours of downtime while we rebuild manually.",
+          "severity_rationale": "The outage duration directly violates the stated availability requirement and would cause material business impact.",
+          "impact": "Eight hours of unavailability far exceeds the allowable downtime for a 99.99% availability target, risking breach of SLAs and loss of user trust.",
+          "recommendation": "Deploy multiple API instances behind a load balancer and enable automated health\u2011checking with auto\u2011restart or replacement (e.g., using Kubernetes Deployments or VM scale sets).",
+          "trade_offs": "Increases infrastructure cost and operational complexity, but provides the redundancy needed to meet the availability goal.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        }
+      ],
+      "open_questions": [
+        "What is the budget allocated for additional compute or managed services to add redundancy?",
+        "Is there an existing load\u2011balancing or service\u2011mesh component that can be leveraged?",
+        "What is the expected peak request rate and concurrency to size the redundant instances?",
+        "Do you have a preferred automation/orchestration platform (e.g., Kubernetes, cloud\u2011native VM groups) for auto\u2011recovery?",
+        "What is the acceptable maintenance window for deploying changes to the API infrastructure?"
+      ],
+      "metrics": {
+        "embedding_model": "minilm",
+        "retrieval_ms": 88,
+        "retrieved_count": 5,
+        "included_count": 3,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "rag-v1",
+        "latency_ms": 5156,
+        "api_attempts": 1,
+        "input_tokens": 1226,
+        "output_tokens": 515
+      }
+    }
+  },
+  "previous": {
+    "proposal": {
+      "mode": "single_llm",
+      "description": "The API never logs passwords. Database backups are disabled. The customer_id column has no index.",
+      "requirements": {
+        "application_type": null,
+        "expected_users": null,
+        "peak_requests_per_second": null,
+        "availability_percent": null,
+        "monthly_budget_usd": null,
+        "technology_stack": null,
+        "performance_requirements": null
+      }
+    },
+    "report": {
+      "verification": null,
+      "evidence_gap": false,
+      "mode": "single_llm",
+      "status": "completed",
+      "reviewers": [],
+      "duplicates_removed": 0,
+      "possible_duplicates": [],
+      "summary": "Synthetic development review.",
+      "findings": [
+        {
+          "category": "reliability",
+          "severity": "high",
+          "title": "No database backups",
+          "observation": "Database backups are disabled.",
+          "severity_rationale": "Data may be lost after failure.",
+          "impact": "Data may be lost after failure.",
+          "recommendation": "Enable database backups.",
+          "trade_offs": "Implementation and maintenance effort.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        },
+        {
+          "category": "database",
+          "severity": "high",
+          "title": "Missing customer_id index",
+          "observation": "The customer_id column has no index.",
+          "severity_rationale": "Lookups scan every customer.",
+          "impact": "Lookups scan every customer.",
+          "recommendation": "Index customer_id.",
+          "trade_offs": "Implementation and maintenance effort.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        }
+      ],
+      "open_questions": [],
+      "metrics": {
+        "embedding_model": null,
+        "retrieval_ms": null,
+        "retrieved_count": null,
+        "included_count": null,
+        "provider": "fixture",
+        "model": "synthetic",
+        "prompt_version": "v1",
+        "latency_ms": 0,
+        "api_attempts": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  },
+  "current": {
+    "proposal": {
+      "mode": "single_llm",
+      "description": "Database backups are enabled. Queries scan every row because customer_id is unindexed. The API logs raw passwords.",
+      "requirements": {
+        "application_type": null,
+        "expected_users": null,
+        "peak_requests_per_second": null,
+        "availability_percent": null,
+        "monthly_budget_usd": null,
+        "technology_stack": null,
+        "performance_requirements": null
+      }
+    },
+    "report": {
+      "verification": null,
+      "evidence_gap": false,
+      "mode": "single_llm",
+      "status": "completed",
+      "reviewers": [],
+      "duplicates_removed": 0,
+      "possible_duplicates": [],
+      "summary": "Synthetic development review.",
+      "findings": [
+        {
+          "category": "scalability",
+          "severity": "high",
+          "title": "Slow customer_id lookups",
+          "observation": "Queries scan every row because customer_id is unindexed.",
+          "severity_rationale": "Customer lookups exceed latency targets.",
+          "impact": "Customer lookups exceed latency targets.",
+          "recommendation": "Create an index on customer_id.",
+          "trade_offs": "Implementation and maintenance effort.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        },
+        {
+          "category": "security",
+          "severity": "high",
+          "title": "Passwords written to logs",
+          "observation": "The API logs raw passwords.",
+          "severity_rationale": "Log access reveals credentials.",
+          "impact": "Log access reveals credentials.",
+          "recommendation": "Remove passwords from logs.",
+          "trade_offs": "Implementation and maintenance effort.",
+          "reviewers": [],
+          "evidence_status": "unverified",
+          "citations": []
+        }
+      ],
+      "open_questions": [],
+      "metrics": {
+        "embedding_model": null,
+        "retrieval_ms": null,
+        "retrieved_count": null,
+        "included_count": null,
+        "provider": "fixture",
+        "model": "synthetic",
+        "prompt_version": "v1",
+        "latency_ms": 0,
+        "api_attempts": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  }
+}
