@@ -1,12 +1,14 @@
 # System architecture
 
-The API, health screen, single-LLM and dense retrieval baselines and specialist workflow are implemented. Advanced modes offer hybrid retrieval and optional advisory verification.
+The portfolio workspace connects to the audit and revision APIs. Advanced modes offer hybrid retrieval and optional advisory verification.
 
 ## Component overview
 
 ```mermaid
 flowchart TD
     UI[React and TypeScript] --> API[FastAPI]
+    UI --> EX[Bundled examples and evaluation]
+    API --> COMP[Stateless revision comparison]
     API --> VAL[Validation and usage limits]
     VAL --> AUD[Audit service]
     AUD --> BASE[Single-review baseline]
@@ -38,15 +40,23 @@ flowchart TD
     SHADOW --> REPORT
 ```
 
-The backend is a modular monolith. The API handles transport and validation, audit services coordinate business logic, provider adapters isolate model APIs, and retrieval services manage evidence access. The frontend currently shows health only. Use Swagger for audits.
+The backend is a modular monolith. The API handles transport and validation, audit services coordinate business logic, provider adapters isolate model APIs, and retrieval services manage evidence access. Both the workspace and Swagger use the same API.
 
 ## Phase 2 foundation
 
 `backend/app/main.py` assembles FastAPI and registers API routers. `backend/app/api/routes/` owns HTTP endpoints and `backend/app/core/config.py` owns validated environment settings. The first route, `GET /api/v1/health`, returns a typed liveness response. It requires no database or provider and measures only the API's ability to respond. Tests exercise the HTTP contract and generated API documentation.
 
-`frontend/src/` contains the React and TypeScript shell. The Vite development proxy forwards relative `/api` requests to `http://127.0.0.1:8000`. The health screen validates the response, handles failures and times out after five seconds. The production routing design will be finalized with deployment.
+`frontend/src/` contains the React and TypeScript workspace. The Vite development proxy forwards relative `/api` requests to `http://127.0.0.1:8000`. Production API routing remains a deployment decision.
 
 Backend dependencies are declared in `backend/pyproject.toml`, with Python 3.12 selected in `backend/.python-version`. The frontend uses Node 24 and npm. Each project has its own lockfile. New domain modules and their dependencies will be introduced during approved feature phases.
+
+## Phase 8 workspace
+
+- `App.tsx` owns hash routing, theme and tab-memory reports. The audit page holds the draft. Only local identifiers enter routes. The dashboard loads its chart library on demand. A static deployment needs the generated assets and dependency notices.
+- `api.ts` reads `GET /api/v1/capabilities` with a five-second deadline. The server checks the configured provider, database setting and model files. It does not open a database connection, load weights, disclose credentials or probe quotas. The server remains responsible for enforcing all limits.
+- Audit and comparison POSTs use native fetch, elapsed time, a 90-second client deadline and cancellation. There is no automatic browser retry. Aborting the wait cannot guarantee that server work or quota consumption stops.
+- `contracts.ts` validates responses and imports with Zod. Citations must match the versioned source catalog including their exact URL. This checks source metadata only. The app renders plain text and separates advisory support from attribution. Imported content and claims remain untrusted.
+- The browser only submits a comparison on explicit action. MiniLM classification and optional excerpt advice follow the Phase 7 contract. A bundled response shows a comparison when the API is unavailable.
 
 ## Phase 3 single-LLM baseline
 

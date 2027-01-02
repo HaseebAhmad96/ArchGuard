@@ -250,3 +250,17 @@ The script stops on an error. After the schedule rejection, the remaining two ca
 | v3 | Sparse | 200 | 1,265 | 673 / 191 | No findings. |
 
 The v3 report claimed roughly 52 seconds of downtime per month at 99.99% availability. For a 30-day month the allowance is 30 × 86,400 × 0.0001 = 259.2 seconds. The proposal supplied no period. Version 4 asks for missing periods and avoids model-computed downtime. Earlier prompts were exploratory edits. Only v4 is frozen in the implementation commit. These few observations cannot establish a change in accuracy or reliability.
+
+## Phase 8 workspace checks
+
+The evaluation page transcribes the Phase 5 issue table, Phase 6 chunk retrieval and advisory results, and Phase 7 matcher results from revision `efc9279`. The four recorded examples use completed Phase 5 single-review RAG responses for `combined`, `sessions`, `lookup` and `failover` from [the synthetic proposals](../backend/evaluation/workflow_cases.json). The current snapshot schema supplies missing defaults. The synthetic comparison uses [the Phase 7 request](../backend/examples/comparison.json) with local hybrid classification. Fixture zeros represent no live generation. No new model quality claims follow from UI testing.
+
+| Check | Observed result |
+| --- | --- |
+| Offline backend with PostgreSQL | 149 passed, including two new capability checks. Ruff lint and format passed. |
+| Vitest and Testing Library | 20 passed covering validation, disabled states, mode selection, cancellation, errors, filters, advisories and comparison. |
+| Headless Edge via Playwright | Five passed. Tested 1360, 390 and 320 px widths with API requests blocked, theme and navigation, a mocked audit with export and import, and a real local comparison with zero provider calls. |
+| Local compatibility check | 24 cached synthetic reports normalized with the backend snapshot schema passed frontend validation. This check requires ignored earlier run data. |
+| Node 24 production build | TypeScript and ESLint passed. Main JavaScript 132.56 kB gzip, lazy evaluation chunk 115.80 kB gzip. Rollup discarded two unrecognized optimization comments in Zod. Dependency audit reported zero known vulnerabilities after updating minimatch. |
+
+An early backend test mutated shared app state. Isolating its state fixed the failure. A frontend reset test read a detached field and now looks up the replacement field. Browser checks use simulated viewport sizes on one engine, without an independent accessibility audit. They do not measure public hosting or current Groq latency. No live generation or held-out scoring was performed in Phase 8.

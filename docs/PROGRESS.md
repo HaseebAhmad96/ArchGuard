@@ -85,14 +85,20 @@ The single advanced review scored .857 F1 across six cases. Specialist F1 was .6
 - Verified 147 tests including PostgreSQL, Ruff, formatting, locked dependencies and the shipped example. Checked 24 cached synthetic reports from all five audit modes against themselves.
 - Compared three local configurations across 32 development pairs. Documented the initial misses and later corrections in [evaluation](EVALUATION.md#phase-7-revision-comparison). Simulated advisory routing only. No live verification calls were available within the rolling allowance.
 
+## Phase 8 portfolio frontend
+
+Phases 3–7 merged through PR #1 at `efc9279`. Branch `feat/portfolio-frontend` adds configuration discovery in `8120674` and the workspace in `d9dffd2`. Visitors can explore saved reports, inspect evidence, prepare live audits, compare revisions and review prior measurements. No provider or paid service was added.
+
+Local verification passed 149 backend tests including PostgreSQL, Ruff checks, 20 frontend tests, TypeScript, ESLint, production build and five Edge tests. See [evaluation](EVALUATION.md#phase-8-workspace-checks) for coverage and limits.
+
 ## Pending
 
 - Review shared rate limits, model packaging and free hosting before deployment.
-- Build frontend and held-out evaluation as described in the roadmap.
+- Prepare independent held-out data and benchmark the approved configurations after Phase 9 approval.
 
 ## Next milestone
 
-Present the Phase 8 portfolio frontend plan for approval before implementation.
+Present Phase 9 evaluation and optimization for approval before implementation.
 
 ## Evaluation status
 

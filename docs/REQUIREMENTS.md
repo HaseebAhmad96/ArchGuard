@@ -46,6 +46,14 @@ Develop a maintainable, original system that assists architecture decisions and 
 - Classify resolved, unresolved, new, changed and needs_review. Never infer resolution from absence alone. Report incomplete coverage and incompatible review settings.
 - Keep matching deterministic and one-to-one. Require manual review for ambiguous duplicates. Work without live credentials. Any optional provider advice must be bounded, quote-checked and unable to overwrite local classifications.
 
+## Portfolio frontend requirements
+
+- Support desktop and mobile navigation, keyboard interaction, light and dark themes and four recorded examples plus a saved revision pair. Examples and evaluation must remain usable with the API unavailable.
+- Validate proposal fields, explain the retrieval window and disclose Groq processing. Show all five modes and gate submission on current configuration. Make advisory verification explicitly optional.
+- Display elapsed time, cancellation, actionable errors and retry guidance. Preserve partial reports, missing evidence, open questions, attribution and usage. Allow filtering by severity and category and inspection of individual recommendations.
+- Keep custom designs in memory. Warn about refresh and plaintext exports. Validate imported snapshots, permit only catalog citations and show side-by-side changes, evidence and unresolved uncertainty.
+- Distinguish development measurements from held-out evaluation. Provide tables alongside charts.
+
 ## Acceptance criteria for the MVP
 
 - A visitor can enter a valid proposal, get a report, and open citations for supported findings; invalid input produces actionable errors.

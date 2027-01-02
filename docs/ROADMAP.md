@@ -11,7 +11,7 @@ Each implementation phase requires a purpose, approach, alternatives, planned fi
 | 5 | Multi-agent workflow | Three specialized reviewers, aggregation, partial failure behavior and request accounting through LangGraph. |
 | 6 | [Advanced retrieval and evidence verification](EVALUATION.md#phase-6-advanced-retrieval-and-evidence-verification) | BM25, RRF, reranking and metadata filtering evaluated individually; semantic citation support checked and measured. |
 | 7 | [Revision comparison](EVALUATION.md#phase-7-revision-comparison) | Validated classification of resolved, unresolved, new and changed findings on paired proposals. |
-| 8 | Portfolio frontend | Accessible proposal form, examples, understandable reports and clear progress, error and quota states. |
+| 8 | Portfolio frontend (implemented) | Proposal form, offline examples, report and comparison views, evaluation dashboard, keyboard and responsive checks, progress, error and quota states. |
 | 9 | Evaluation and optimization | Reproducible benchmark of three configurations, retrieval ablations, performance/error analysis and documented actual results. |
 | 10 | Deployment and portfolio documentation | Card-free, zero-cost deployment verified with live smoke tests, CI and a public demonstration; publish a meaningful milestone release. |
 | Later | AI/ML system support and optional features | Dedicated corpus and benchmark cases; authenticate users or persist audits only upon justified benefits and approved scope. |

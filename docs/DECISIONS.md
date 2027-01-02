@@ -90,3 +90,11 @@ Render is deferred unless card-free deployment is established and Vercel proves 
 - [PostgreSQL documentation](https://www.postgresql.org/about/licence/), PostgreSQL License. Preserve the required notices in copies. Record document version and section.
 
 Groq and GPT-OSS 120B are the only approved live baseline configuration. Verify other third-party licenses and terms before adoption and record the outcomes here.
+
+## Phase 8 decisions
+
+- Use React state, React Router hash navigation, Tailwind and CSS variables. Hash navigation supports static hosting without per-page rewrite rules. No browser persistence or hosted analytics. Exported JSON is plaintext and can contain sensitive input.
+- Suggest basic single-review RAG based on the Phase 5 development set. Keep the plain API default, advanced modes experimental and live generation disabled by default. Only explicit requests can send a proposal to Groq. The optional comparison advice switch is independent of audit verification.
+- Bundle four recorded reports on synthetic proposals and a synthetic revision pair. The UI checks exact source metadata from the local catalog, so future corpus changes can invalidate older exports. This avoids opening arbitrary links supplied by imports. Human review is still necessary.
+- Use native fetch with elapsed time and cancellation. The API has no progress event stream. Configuration discovery is intentionally shallow to preserve cheap startup. Process-local limits remain insufficient for a multi-instance public service.
+- The npm registry metadata and lockfile record MIT licenses for React Router, Recharts, React Is, Tailwind, Zod, Testing Library, jsdom, Prettier and Vitest. Lucide React is ISC with upstream notices. Playwright Test is Apache-2.0. These local libraries require no paid API, account or payment card. Vite emits dependency attribution in `dist/licenses.txt`. No new external service was adopted.

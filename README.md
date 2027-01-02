@@ -6,9 +6,16 @@ ArchGuard reviews web architecture proposals against business requirements. Comp
 
 The MVP focuses on web applications, REST APIs and database-backed systems. A subsequent extension will cover AI/ML architecture, inference and data pipelines. The project is designed for a junior AI Engineer portfolio and has a strict PKR 0 budget.
 
-## Planned capabilities
+## Portfolio workspace
 
-- Interactive portfolio views for architecture revision comparison.
+Start with [Examples](http://127.0.0.1:5173/#/examples) after launching the frontend. Open a recorded audit, expand a finding and inspect the observation, impact, recommendation, trade-offs and available sources. Try **Compare** for a saved revision pair, or **Evaluation** for the development results and limitations. These views need no API key, database or backend.
+
+For a custom review, configure the local backend as described below. Choose **New audit**, enter a non-sensitive design and run an enabled mode. The UI suggests single-review RAG based on six development proposals. The API default remains the single LLM. **Revise design** starts a new audit from a report. Use **Compare** on the resulting report to inspect both revisions.
+
+Drafts clear when leaving the form. Session reports clear on refresh. **Export JSON** saves both proposal and report in plaintext. Import an export on **Compare** (256 KiB maximum). Custom comparison requires FastAPI and MiniLM. Advice is optional. Do not include secrets.
+
+## Remaining work
+
 - Reproducible evaluation of audit quality, retrieval quality, latency, token consumption and failure recovery.
 - Public portfolio demonstration with sample reports and bounded live audits.
 
@@ -38,7 +45,7 @@ npm ci
 npm run dev
 ```
 
-Open [the local frontend](http://localhost:5173). It requests the health endpoint through the Vite development proxy and displays the connection status.
+Open [the local frontend](http://localhost:5173). The status button refreshes [API capabilities](http://127.0.0.1:8000/api/v1/capabilities) through the Vite proxy. Demo mode means live generation is disabled. Configured modes can still encounter database, model or provider errors at runtime.
 
 ### Try a live audit locally
 
@@ -167,10 +174,13 @@ Run these commands from `frontend/`:
 ```powershell
 npm run typecheck
 npm run lint
+npm test
 npm run build
 ```
 
-GitHub Actions runs equivalent checks on pushes and pull requests in the [ArchGuard repository](https://github.com/HaseebAhmad96/ArchGuard). Configuration names are listed in [`.env.example`](.env.example); the scaffold runs without credentials. Actual credentials belong in a private root `.env` file or server-side deployment settings. Keep frontend configuration public-safe.
+GitHub Actions runs these checks on pushes and pull requests in the [ArchGuard repository](https://github.com/HaseebAhmad96/ArchGuard). Configuration names are listed in [`.env.example`](.env.example). Keep credentials in the private root `.env` or server settings. No frontend secrets are needed.
+
+For local browser checks run `npm run test:browser` with Microsoft Edge installed or set `BROWSER_CHANNEL` to an installed Playwright-compatible channel. For the fifth check, start FastAPI with MiniLM available and set `$env:TEST_COMPARISON="1"` in PowerShell first. Generation is mocked. The comparison check calls the real local API with advice disabled. The browser suite runs separately from CI.
 
 ## Project documentation
 
